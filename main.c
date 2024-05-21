@@ -13075,7 +13075,9 @@ void flag_status(void)
 	}
 	if(queueIndex > 0 || state != IDLE || uart_done_flag7_pending == 1 || uart7flagclearcount > 0)
 	{
-		log_info("============= Uart7 Information ==================");		
+		log_info("============= Uart7 Information ==================");	
+		if(bootupcount > 1)
+			log_info("bootupcount                                     :      %-6x      ", bootupcount);
 		if(queueIndex > 0)
 			log_info("uart7 queue                                     :      %d  /  %d   ", queueIndex,UART7QUEUE_SIZE);
 		if(state != IDLE)
