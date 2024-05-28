@@ -1242,7 +1242,7 @@ void checkCavliClientChannelStatus(void)
 {
 	time_t Cavlistatusendtime;
 	double hoursElapsed;
-	if(_CavliBootSteps == Cavli_Preliminary_Work_Completed)
+	if(_CavliBootSteps == Cavli_Preliminary_Work_Completed && sendIndex == 0)
 	{
 		Cavlistatusendtime = (uint32_t) now_time + RTC_CNT;
 		hoursElapsed = difftime(Cavlistatusendtime, CAVLISTATUSCHECKSTARTTIME) / (CHECKCAVLITIME * 60);

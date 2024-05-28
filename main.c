@@ -38,9 +38,9 @@
 #include "rtc.h"
 #include "at32f4xx_flash.h"
 #include "at32f4xx_iwdg.h"
-#include "../Libraries/AT32F4xx_StdPeriph_Driver/src/versionLM.h"
 #include "OTA.h"
 #include "APP_Cavli.h"
+#include "../AT32F403_Cavli_RT581_Rafael_Micro_LM/versionLM.h"
 
 
 
@@ -1213,21 +1213,21 @@ void udf_Systick_AMobile2(void)
 			}
 				
 		}
-		if (p->tm_min == 43 && p->tm_sec == 0) // every hour
-		{
-			if (flag_Network_CSQ == 0)
-			{
-					if (p->tm_hour != alt_hh || p->tm_min != alt_mm || p->tm_sec != alt_ss)
-					{
-						flag_Network_CSQ = 1;
-						
-						alt_hh=p->tm_hour;
-						alt_mm=p->tm_min;
-						alt_ss=p->tm_sec;
-					}
-			}
-				
-		}
+//		if (p->tm_min == 43 && p->tm_sec == 0) // every hour
+//		{
+//			if (flag_Network_CSQ == 0)
+//			{
+//					if (p->tm_hour != alt_hh || p->tm_min != alt_mm || p->tm_sec != alt_ss)
+//					{
+//						flag_Network_CSQ = 1;
+//						
+//						alt_hh=p->tm_hour;
+//						alt_mm=p->tm_min;
+//						alt_ss=p->tm_sec;
+//					}
+//			}
+//				
+//		}
 		
 		if (p->tm_hour == 0 ||  p->tm_hour == 2 ||  p->tm_hour == 4  ||  
 			  p->tm_hour == 6 || p->tm_hour == 7 || p->tm_hour == 8) // 0000 touch
@@ -13282,7 +13282,7 @@ void flag_status(void)
 			log_info("RegisterFlag                  :%-21d Timeout                = %-10d Registercount             = %d", RegisterFlag, 3600,(int)countdown);
 			
 		}
-		if(_CavliBootSteps == Cavli_Preliminary_Work_Completed)
+		if(_CavliBootSteps == Cavli_Preliminary_Work_Completed && sendIndex == 0)
 		{
 			Cavlistatusendtime = (uint32_t) now_time + RTC_CNT;
 			countdown = (Cavlistatusendtime -  CAVLISTATUSCHECKSTARTTIME);

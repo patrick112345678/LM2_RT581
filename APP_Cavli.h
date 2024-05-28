@@ -7,7 +7,7 @@
 #define STATUS_4G_Ready		  2	
 #define STATUS_4G_Pending   1
 #define STATUS_4G_Inactive  0
-#define CHECKCAVLITIME      20 //Min
+#define CHECKCAVLITIME      3 //Min
 
 typedef enum
 {

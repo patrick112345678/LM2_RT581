@@ -96,7 +96,6 @@
 .\objects\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
 .\objects\main.o: ..\event.h
 .\objects\main.o: ..\rtc.h
-.\objects\main.o: ..\..\../Libraries/AT32F4xx_StdPeriph_Driver/src/versionLM.h
 .\objects\main.o: ..\OTA.h
 .\objects\main.o: ..\..\..\Libraries\STM32_Cryptographic_Library\inc\crypto.h
 .\objects\main.o: ..\..\..\Libraries\STM32_Cryptographic_Library\inc\AES/aes.h
@@ -108,5 +107,6 @@
 .\objects\main.o: ..\uart.h
 .\objects\main.o: ..\event.h
 .\objects\main.o: ..\APP_Cavli.h
+.\objects\main.o: ..\../AT32F403_Cavli_RT581_Rafael_Micro_LM/versionLM.h
 .\objects\main.o: ..\Delay.h
 .\objects\main.o: ..\function.h
