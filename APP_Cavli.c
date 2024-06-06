@@ -21,7 +21,7 @@ uint8_t cavli_wait = 0;
 uint16_t SOCKET_PORT = 0;
 uint8_t CavliCommandRetryCount = 0;
 uint8_t CavliCFUNCount = 0;
-uint32_t _CavliBootStepsTimeout = 0;
+uint64_t _CavliBootStepsTimeout = 0;
 uint8_t Cavli_ResetCount = 0;
 uint8_t AM2_IP[4];		
 int ce;
@@ -32,7 +32,7 @@ char cavli_databuff[1500];
 uint8_t Client_channel = 0;
 uint8_t CavliReady = 0;
 uint8_t Hardware4GResetCount = 0;
-time_t CAVLISTATUSCHECKSTARTTIME;
+uint64_t CAVLISTATUSCHECKSTARTTIME;
 int Channels[8];
 int ChannelCount;
 uint8_t CAVLISENDCOUNT = 0;
@@ -706,7 +706,7 @@ void udf_Cavli_Command(char *recvbuf)
 	else if (strstr((const char *)recvbuf, "S:0") != NULL)
 	{
 			char expectedString[100]; 
-			CAVLISTATUSCHECKSTARTTIME = (uint32_t) now_time + RTC_CNT;
+			CAVLISTATUSCHECKSTARTTIME = (uint64_t) now_time + RTC_CNT;
 			sprintf(expectedString, "S:0,TCP,%d.%d.%d.%d,0.0.0.0,%d,LISTENING", 
 							AM2_IP[0], AM2_IP[1], AM2_IP[2], AM2_IP[3], SOCKET_PORT);
 
@@ -893,7 +893,7 @@ void udf_Cavli_Bootup(void)
 	GPIO_SetBits(GPIOB, GPIO_Pins_7);
 	Delay2(100);
 	Delay2(1000);
-	
+
 	GPIO_ResetBits(GPIOA, GPIO_Pins_4);
 	Delay2(500);
 	GPIO_SetBits(GPIOA, GPIO_Pins_4);	
@@ -1070,7 +1070,7 @@ void checkCavliBusyFlag(void)
 			{
 					busy_idle=0;
 					CavliCommandRetryCount++;
-					CAVLI_Abnormal_State_Starttime = (uint32_t)now_time + RTC_CNT;
+					CAVLI_Abnormal_State_Starttime = (uint64_t)now_time + RTC_CNT;
 					if(CavliCommandRetryCount >= 2)
 					{
 							
@@ -1093,7 +1093,7 @@ void checkCavliBusyFlag(void)
 			{
 				busy_idle=0;
 				CavliCommandRetryCount++;
-				CAVLI_Abnormal_State_Starttime = (uint32_t)now_time + RTC_CNT;
+				CAVLI_Abnormal_State_Starttime = (uint64_t)now_time + RTC_CNT;
 				if(CavliCommandRetryCount >= 2)
 				{
 						
@@ -1240,11 +1240,11 @@ void checkCavliBootStepsFlag(void)
 }
 void checkCavliClientChannelStatus(void)
 {
-	time_t Cavlistatusendtime;
+	uint64_t Cavlistatusendtime;
 	double hoursElapsed;
-	if(_CavliBootSteps == Cavli_Preliminary_Work_Completed && sendIndex == 0)
+	if(_CavliBootSteps == Cavli_Preliminary_Work_Completed && sendIndex == 0 && Cavli_Send == INIT)
 	{
-		Cavlistatusendtime = (uint32_t) now_time + RTC_CNT;
+		Cavlistatusendtime = (uint64_t) now_time + RTC_CNT;
 		hoursElapsed = difftime(Cavlistatusendtime, CAVLISTATUSCHECKSTARTTIME) / (CHECKCAVLITIME * 60);
 		if(hoursElapsed >= 1.0)
 		{

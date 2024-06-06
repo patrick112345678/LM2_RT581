@@ -15,7 +15,10 @@
 #define STATUS_REGISTRATION_COMPLETE 3 // Status indicating the registration process is complete
 #define  OPEN  1
 #define  CLOSE 0
-
+#define NETWORKKEY_USE 0//0: NO networkkey 1:use networkkey
+#define NETWORKKEY_GROUP 0//0~4
+#define LineDas 1// 0:基地台:台電 1:基地台:6-5
+#define CLOSEWAIT 1
 
 void udf_Check_USART1_IT(void);
 void udf_Check_USART2_IT(void);
@@ -25,16 +28,7 @@ void udf_Check_USART1_MAIN(void); // frank,systick
 void udf_Check_USART2_MAIN(void);
 void udf_Check_USART3_MAIN(void);
 void udf_Check_UART7_MAIN(void);
-#define NETWORKKEY_USE 0//0: NO networkkey 1:use networkkey
-#define LineDas 1// 0:基地台:台電 1:基地台:6-5
-#define CLOSEWAIT 1
-#define log_info_hexdump(name, buf, size)do {\
-                printf("%s:\r\n",\
-                name);\
-                for(int i =0; i < size; i++) \
-                    printf("%02x ", buf[i]);\
-                printf("\r\n"); \
-}while(0)
+
 #define log_info(M, ...) printf(M"\r\n", ##__VA_ARGS__)
 void Delay2(uint32_t nTime);
 void udf_printf(char *msg);
@@ -45,9 +39,10 @@ void udf_Systick_AMobile2(void);
 void RFSTART(void);
 extern uint8_t read_targetpos,target_pos,Leadergetip_Reply,uart_done_flag7;
 extern char Virtual_leader_ipv6[40];
-extern u32 RTC_CNT,now_timer,MAAFlagNot3,Rafael_time,uart_wait_cnt3;
-extern time_t now_time,sendels61busyflagstart;
-extern uint32_t irq_count;
+extern uint64_t RTC_CNT,now_timer,MAAFlagNot3,Rafael_time;
+extern uint32_t uart_wait_cnt3;
+extern uint64_t now_time,sendels61busyflagstart;
+extern uint64_t irq_count;
 extern uint8_t func1, func2,MAA_flag,RFSendFlag,rememberAddressFlag,waitNextBlockFlag, RESTART_FLAG,sendels61busyflag,flag_Power_Off,led_sst;
 extern unsigned char uart_read_data2[1500],uart_read_data7[1500];
 extern uint16_t uart_len1, uart_len2, ic_count,RFCOUNT,WaitBlockCount, RESTART_COUNT,uart_len7,uart_len3;
@@ -59,7 +54,7 @@ extern int printf_off,childdata_len;
 void Set_IP(char *data,u8 len);
 extern int ping_wait;
 extern uint8_t Socket_CONNECT;
-extern time_t Socket_CONNECT_StartTime;
+extern uint64_t Socket_CONNECT_StartTime;
 unsigned short calculate_checksum(char *data, int len);
 #define UART7QUEUE_SIZE 10
 #define COMMAND_LENGTH 1500
@@ -67,6 +62,7 @@ unsigned short calculate_checksum(char *data, int len);
 extern unsigned char Configuration_Page[200];
 extern unsigned char UART7Handler_Queue[UART7QUEUE_SIZE][COMMAND_LENGTH];
 extern uint16_t queueIndex;
+
 void udf_printf(char *msg);
 typedef enum {
     IDLE,
@@ -75,7 +71,22 @@ typedef enum {
     LEN2,
     DATA
 } UART7_State;
-extern uint32_t CAVLI_Abnormal_State_Starttime;
+extern uint64_t CAVLI_Abnormal_State_Starttime;
+typedef struct {
+    int tm_sec;
+    int tm_min;
+    int tm_hour;
+    int tm_mday;
+    int tm_mon;
+    int tm_year;
+    int tm_wday;
+} CustomTm;
+void custom_asctime(const CustomTm *timeptr, char *buffer);
+int is_leap_year(int year);
+int days_in_month(int month, int year);
+uint64_t mktime64(CustomTm  *timeptr);
+void custom_localtime(uint64_t seconds, CustomTm  *time);
+void custom_asctime(const CustomTm *timeptr, char *buffer);
 extern int sendIndex;
 extern UART7_State state;
 extern uint32_t uart_wait_cnt7;

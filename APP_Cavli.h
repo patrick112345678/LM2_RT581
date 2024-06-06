@@ -53,14 +53,14 @@ typedef enum
 	_FAIL
 }CavliSendRespond;
 extern CavliSendRespond CavliSend_Respond;
-extern time_t CAVLISTATUSCHECKSTARTTIME;
+extern uint64_t CAVLISTATUSCHECKSTARTTIME;
 extern int ce;
 extern uint8_t cavli_wait;
 extern uint16_t SOCKET_PORT;
 extern uint8_t CavliCommandRetryCount;
 extern uint8_t CavliCFUNCount;
 extern uint8_t CAVLISENDCOUNT;
-extern uint32_t _CavliBootStepsTimeout;
+extern uint64_t _CavliBootStepsTimeout;
 extern uint8_t Cavli_ResetCount;
 extern uint8_t AM2_IP[4];		
 extern uint8_t CAVLI_BUSY;

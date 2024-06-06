@@ -36,8 +36,8 @@ typedef enum {
 extern _OTASTART OTASTART;
 void FW_MD5Generation(unsigned char *rawDataTXT, uint32_t rawDataLength, uint8_t initialFlag);
 extern unsigned char FWMD5generation[CRL_MD5_SIZE], FWblocksStatus[512];
-extern time_t OTA_STARTTIME,OTA_FCtype_STARTTIME,OTA_CHECK_RT581_IDLE_StartTime,OTA_Erase_StartTime;
-extern time_t OTA_SENDRT581_FlashCommand_Retry_StartTime;
+extern uint64_t OTA_STARTTIME,OTA_FCtype_STARTTIME,OTA_CHECK_RT581_IDLE_StartTime,OTA_Erase_StartTime;
+extern uint64_t OTA_SENDRT581_FlashCommand_Retry_StartTime;
 extern uint32_t OTA_totalPackets; 
 extern char OTAPackets[2];
 extern uint32_t  current_OTA_package;

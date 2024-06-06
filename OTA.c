@@ -9,7 +9,7 @@
 void FW_MD5Generation(unsigned char *rawDataTXT, uint32_t rawDataLength, uint8_t initialFlag);
 MD5ctx_stt MD5Context; // The MD5 context
 unsigned char FWMD5generation[CRL_MD5_SIZE] = {0}, FWblocksStatus[512] = {0};
-time_t OTA_STARTTIME,OTA_FCtype_STARTTIME;
+uint64_t OTA_STARTTIME,OTA_FCtype_STARTTIME;
 _OTASTART OTASTART = OTA_NOT_STARTED;
 uint32_t OTA_totalPackets = 0; 
 uint32_t ota_current_packet = 0;
@@ -23,9 +23,9 @@ int OTA_TASK_ID = 0;
 #define OTA_NO_ONE 0
 uint8_t OTA_Role = OTA_NO_ONE;
 int finalOtaPacketLength = 0;
-time_t OTA_CHECK_RT581_IDLE_StartTime;
-time_t OTA_SENDRT581_FlashCommand_Retry_StartTime;
-time_t OTA_Erase_StartTime;
+uint64_t OTA_CHECK_RT581_IDLE_StartTime;
+uint64_t OTA_SENDRT581_FlashCommand_Retry_StartTime;
+uint64_t OTA_Erase_StartTime;
 uint32_t  current_OTA_package = 1;
 uint8_t OTADEBUG = CLOSE;
 uint8_t OTAFAIL = 0;
@@ -34,23 +34,23 @@ uint8_t RT581CRCCHECK = CLOSE;
 void OTA_RetryCommand(void)
 {
 	unsigned char ReadOTAflashbuff[1030];
-	time_t OTA_FCtype_ENDTIME,OTA_ENDTTIME,OTA_CHECK_RT581_IDLE_EndTime,OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
+	uint64_t OTA_FCtype_ENDTIME,OTA_ENDTTIME,OTA_CHECK_RT581_IDLE_EndTime,OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
 	double hoursElapsed;
 	char check_ota[1]={0};
 	if(OTASTART == OTA_DOWNLOAD)
 	{
-		OTA_FCtype_ENDTIME = (u32)now_time + RTC_CNT;
+		OTA_FCtype_ENDTIME = (uint64_t)now_time + RTC_CNT;
 		hoursElapsed = difftime(OTA_FCtype_ENDTIME, OTA_FCtype_STARTTIME) / (30);//30sec
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("Retry FC Command");
-			OTA_FCtype_STARTTIME = (u32)now_time + RTC_CNT;
+			OTA_FCtype_STARTTIME = (uint64_t)now_time + RTC_CNT;
 			udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
 		}
 	}
 	if(OTASTART >= OTA_START)
 	{
-		OTA_ENDTTIME = (u32)now_time + RTC_CNT;
+		OTA_ENDTTIME = (uint64_t)now_time + RTC_CNT;
 		hoursElapsed = difftime(OTA_ENDTTIME, OTA_STARTTIME) / (4*60*60);//4hr
 		if(hoursElapsed >= 1.0)
 		{
@@ -60,34 +60,34 @@ void OTA_RetryCommand(void)
 	}
 	if(OTASTART == OTA_CHECK_RT581_IDLE && OTA_Role != OTA_LM)
 	{
-		OTA_CHECK_RT581_IDLE_EndTime = (u32)now_time + RTC_CNT;
+		OTA_CHECK_RT581_IDLE_EndTime = (uint64_t)now_time + RTC_CNT;
 		hoursElapsed = difftime(OTA_CHECK_RT581_IDLE_EndTime, OTA_CHECK_RT581_IDLE_StartTime) / (60);//60hr
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("Retry OTA Check RT581 IDLE");
-			OTA_CHECK_RT581_IDLE_StartTime = (u32)now_time + RTC_CNT;
+			OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			send_Rafael_command(check_ota, 0xC0, 0);
 		}
 	}
 	if(OTASTART == OTA_ERASE)
 	{
-		OTA_Erase_EndTime = (u32)now_time + RTC_CNT;
+		OTA_Erase_EndTime = (uint64_t)now_time + RTC_CNT;
 		hoursElapsed = difftime(OTA_Erase_EndTime, OTA_Erase_StartTime) / (30);//60hr
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("Retry Erase RT581 flash");
-			OTA_Erase_StartTime = (u32)now_time + RTC_CNT;
+			OTA_Erase_StartTime = (uint64_t)now_time + RTC_CNT;
 			send_Rafael_command(check_ota, 0xC2, 0);
 		}
 	}
 	if(OTASTART == OTA_INSTALL)
 	{
-		OTA_SENDRT581_FlashCommand_Retry_EndTime = (u32)now_time + RTC_CNT;
+		OTA_SENDRT581_FlashCommand_Retry_EndTime = (uint64_t)now_time + RTC_CNT;
 		hoursElapsed = difftime(OTA_SENDRT581_FlashCommand_Retry_EndTime, OTA_SENDRT581_FlashCommand_Retry_StartTime) / 10;
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("Resend the OTA flash command to the RT581");
-			OTA_SENDRT581_FlashCommand_Retry_StartTime = (u32)now_time + RTC_CNT;
+			OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint64_t)now_time + RTC_CNT;
 			wFlashAddr = FLASH_BKP_ADDR + 1024 * ota_current_packet;
 			if(ota_current_packet == (OTA_totalPackets - 1))
 			{
@@ -181,7 +181,7 @@ void OTA_SEND_RT581_Action(void)
 	unsigned char ReadOTAflashbuff[1030];
 	if(ota_current_packet == (OTA_totalPackets - 1))
 	{
-		OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint32_t)now_time + RTC_CNT;
+		OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint64_t)now_time + RTC_CNT;
 		log_info("transmitted up to the last packet");
 		wFlashAddr = FLASH_BKP_ADDR + 1024 * ota_current_packet;
 		log_info("Flash read from address : %d",wFlashAddr);	
@@ -200,7 +200,7 @@ void OTA_SEND_RT581_Action(void)
 	}
 	else
 	{		
-		OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint32_t)now_time + RTC_CNT;
+		OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint64_t)now_time + RTC_CNT;
 		OTASTART = OTA_INSTALL;
 		log_info("Sent OTA data up to packet number: %d", ota_current_packet);
 		wFlashAddr = FLASH_BKP_ADDR + 1024 * ota_current_packet;
@@ -227,7 +227,7 @@ void OTA_function(void)
 		}
 		else
 		{
-//			OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+//			OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			if(OTA_C0COMMAND == 1)
 			{
 				send_Rafael_command(check_ota, 0xC0, 0);
@@ -249,7 +249,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA IDLE. OTA RT581 Flash erase start");	
-				OTA_Erase_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_Erase_StartTime = (uint64_t)now_time + RTC_CNT;
 				send_Rafael_command(erase_rt581, 0xC2, 0);
 			}
 			
@@ -262,7 +262,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA DATA SENDING.");
-				OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			}
 		}
 		break;
@@ -273,7 +273,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA DATA RECEIVING.");
-				OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			}
 		}
 		break;
@@ -284,7 +284,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA UNICASE RECEIVING.");
-				OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			}
 		}
 		break;
@@ -295,7 +295,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA_REQUEST_SENDING.");
-				OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			}
 		}
 		break;
@@ -306,7 +306,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA DONE.");
-				OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			}
 		}
 		break;
@@ -317,7 +317,7 @@ void Check_OTA_state(int recvbuf)
 			else
 			{
 				log_info("OTA REBOOT.");
-				OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+				OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			}
 		}
 		break;
@@ -351,7 +351,7 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 	///// OTA START ///////
 	if(recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xFD)
 	{
-		OTA_STARTTIME = (uint32_t)now_time + RTC_CNT;
+		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
 		OTASTART = OTA_START;
 		log_info("OTA_MDK:");
 		for(i =	0;  i < 16; i++)
@@ -362,7 +362,7 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 		printf("\n");
 		OTAPackets[0]= 0x00;
 		OTAPackets[1]= 0x01;
-		OTA_FCtype_STARTTIME = (uint32_t)now_time + RTC_CNT;
+		OTA_FCtype_STARTTIME = (uint64_t)now_time + RTC_CNT;
 		OTASTART = OTA_DOWNLOAD;
 		udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
 	}
@@ -424,7 +424,7 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 						WriteFlashData_Word(wFlashAddr, &recvbuf[OTA_DATA_BYTE + 9] ,ota_len);
 						OTAPackets[0]= 0x00;
 						OTAPackets[1]= 0x02;
-						OTA_FCtype_STARTTIME = (uint32_t)now_time + RTC_CNT;
+						OTA_FCtype_STARTTIME = (uint64_t)now_time + RTC_CNT;
 						udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
 					}
 				}
@@ -458,14 +458,15 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 						printf("\n");
 						if (memcmp(OTA_MDK, FWMD5generation, 16) == 0)
 						{
-							OTA_CHECK_RT581_IDLE_StartTime = (uint32_t)now_time + RTC_CNT;
+							OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 							OTASTART = OTA_CHECK_RT581_IDLE;
 							checkmd5[0] = 1;
 							udf_Rafael_data(OTA_TASK_ID,0xFB,checkmd5,3,1);
 							OTAPackets[0]= 0x00;
 							OTAPackets[1]= 0x01;
 							Delay2(200);
-							udf_Rafael_data(OTA_TASK_ID,0xFA,0,3,1);
+							checkmd5[0] = 0;
+							udf_Rafael_data(OTA_TASK_ID,0xFA,checkmd5,3,1);
 							if(OTA_Role == OTA_LM)
 							{
 								// receieve new code write flag
@@ -491,7 +492,7 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 					}
 					else
 					{
-						OTA_FCtype_STARTTIME = (uint32_t)now_time + RTC_CNT;
+						OTA_FCtype_STARTTIME = (uint64_t)now_time + RTC_CNT;
 						udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
 					}
 				}
