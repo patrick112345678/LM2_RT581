@@ -139,6 +139,8 @@ void checkIfSendCommandsAreConcatenated(const char* data)
 	
 	if (strstr(data, closeOk) != NULL) 
 	{
+		if(Cavli_Send == CIPSEND)
+		{
 			log_info("Close Hes channel ok");
 			sendels61busyflagstart = (u32)now_time + RTC_CNT;
 			sendels61busyflag = 0;
@@ -146,6 +148,7 @@ void checkIfSendCommandsAreConcatenated(const char* data)
 			CavliSend_Respond = _SUCCESS;
 			CAVLI_BUSY = 0;
 			Cavli_SendNOResponseCount = 0;
+		}
 	}
 	if (strstr(data, sendOk) != NULL) 
 	{
@@ -619,12 +622,15 @@ void udf_Cavli_Command(char *recvbuf)
 	{
 		if((strstr((const char *)recvbuf, "CLOSE OK")) != NULL)
 		{
-			sendels61busyflagstart = (u32)now_time + RTC_CNT;
-			sendels61busyflag = 0;
-			CAVLI_BUSY = 0;
-			Cavli_Send = INIT;
-			CavliSend_Respond = _SUCCESS;
-			Cavli_SendNOResponseCount = 0;
+			if(Cavli_Send == CIPSEND)
+			{
+				sendels61busyflagstart = (u32)now_time + RTC_CNT;
+				sendels61busyflag = 0;
+				CAVLI_BUSY = 0;
+				Cavli_Send = INIT;
+				CavliSend_Respond = _SUCCESS;
+				Cavli_SendNOResponseCount = 0;
+			}
 		}
 		else if((strstr((const char *)recvbuf, "CLOSE FAIL")) != NULL)
 		{
