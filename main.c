@@ -13276,7 +13276,6 @@ void flag_status(void)
 		}
 		if(_CavliBootSteps == Cavli_Preliminary_Work_Completed && sendIndex == 0 && Cavli_Send == INIT)
 		{			 
-			printf("now_time = %llu\n", now_time);
 			Cavlistatusendtime = (uint64_t) now_time + RTC_CNT;
 			countdown = (Cavlistatusendtime -  CAVLISTATUSCHECKSTARTTIME);			
 			countdown = countdown < 0 ? 0 : countdown;
@@ -13473,8 +13472,7 @@ void basic_settings(void)
 			if(step_count == 7)
 			{
 				Configuration_processtimestart = (uint64_t)now_time + RTC_CNT;
-				udf_printf(" =============== 8.  partitionid preferred 0x01 ================\n\n");
-				udf_printf(strbuf);
+				printf(" =============== 8.  partitionid preferred 0x01 ================\n\n");
 				sendAscii("partitionid preferred 0x01",0xF1);
 				step_count = 8;
 				
