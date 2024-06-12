@@ -11063,7 +11063,7 @@ void flag_based_time_counting_funtion(void)
 	uint64_t  receivebusyflagend,sendbusyflagend,continuebusyflagend,registertimeend,ondemandreadingtimeout,Registrationprocesstimeout,Configuration_processtimeend,Rafael_time_end,CAVLI_Abnormal_State_Starttime,ObtainIPv6endTime;
 	uint64_t  uart7Initializationend,ChangeLeaderEnd,ResetRFEnd;
 	uint64_t  Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,CAVLI_Abnormal_State_timeout,RegisterTIMEOUT;
-	uint64_t  RT581_state_checkEND;
+	uint64_t  RT581_state_checkEND,CSQ_Endtime;
 	if(RegisterFlag && First_Count)
 	{
 		RegisterTIMEOUT = (uint64_t)now_time + RTC_CNT;
@@ -11408,7 +11408,16 @@ void flag_based_time_counting_funtion(void)
 		CAVLI_BUSY = 1;
 		COMMAND_ERROR_COUNT = 0;
 	}
-	
+	if(Flag_CSQ)
+	{
+		CSQ_Endtime = (uint64_t)now_time + RTC_CNT;
+		hoursElapsed = difftime(CSQ_Endtime, CSQ_Starttime) / 30;
+		if(hoursElapsed >= 1.0)
+		{
+			log_info("CSQ Timeout");
+			Flag_CSQ = 0;
+		}
+	}
 	
 }
 /*
@@ -12510,7 +12519,7 @@ void flag_status(void)
 	uint64_t   receivebusyflagend,  sendbusyflagend , continuebusyflagend,registertimeend,sendels61busyflagend,Broadcast_delaysend_end,Registrationprocesstimeout,Rafael_time_end,CAVLI_Abnormal_State_Starttime,ObtainIPv6endTime,ChangeLeaderEnd;
 	uint64_t  RegisterTIMEOUT,Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,ondemandreadingtimeout,ResetRFEnd,CAVLI_Abnormal_State_timeout,Cavlistatusendtime;
 	uint64_t  OTA_FCtype_ENDTIME,OTA_ENDTIME;
-	uint64_t  OTA_CHECK_RT581_IDLE_EndTime;
+	uint64_t  OTA_CHECK_RT581_IDLE_EndTime,CSQ_Endtime;
 	CustomTm p = {0};
 	double countdown = 0;
 
@@ -13333,6 +13342,13 @@ void flag_status(void)
 		if(OTAFAIL > 1)
 		{
 			log_info("OTAFAIL                       :%-21d Frequency limit        = %-10d ",OTAFAIL ,3);
+		}
+		if(Flag_CSQ)
+		{
+			CSQ_Endtime = (uint64_t)now_time + RTC_CNT;
+			countdown = (CSQ_Endtime - CSQ_Starttime);
+			countdown = countdown < 0 ? 0 : countdown;
+			log_info("Flag_CSQ                      :%-21d Timeout                = %-10d Registercount             = %d", Flag_CSQ, 30,(int)countdown);
 		}
 	//	log_info("flag_Power_Off                :%-3d LastpSend              = %-10d LastpSendCount         = %d", flag_Power_Off, (denominator % 11), (int)countdown);
 	//	log_info("NOT_COMPLETELY_POWER_OFF      :%-3d GetPoweronevent        = %-10d PowerOnCount           = %d", NOT_COMPLETELY_POWER_OFF, 10, (int)countdown);

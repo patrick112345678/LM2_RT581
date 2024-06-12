@@ -9,16 +9,19 @@
 #define PRINTFOPEN 1
 #define PRINTFCLOSE 0
 
+#define NETWORKKEY_USE 0//0: NO networkkey 1:use networkkey
+#define NETWORKKEY_GROUP 0//0~4
+#define LineDas 1// 0:基地台:台電 1:基地台:6-5
+#define CLOSEWAIT 1
+
 #define STATUS_NOT_OBTAINED_KEY 0 // Status indicating the key has not been obtained
 #define STATUS_OBTAINED_KEY     1 // Status indicating the key has been obtained
 #define STATUS_SENT_ACK         2 // Status indicating the ACK has been sent after obtaining the key
 #define STATUS_REGISTRATION_COMPLETE 3 // Status indicating the registration process is complete
 #define  OPEN  1
 #define  CLOSE 0
-#define NETWORKKEY_USE 0//0: NO networkkey 1:use networkkey
-#define NETWORKKEY_GROUP 0//0~4
-#define LineDas 1// 0:基地台:台電 1:基地台:6-5
-#define CLOSEWAIT 1
+
+
 
 void udf_Check_USART1_IT(void);
 void udf_Check_USART2_IT(void);

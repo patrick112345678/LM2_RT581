@@ -800,7 +800,7 @@ void udf_Cavli_Command(char *recvbuf)
 	{
 		csqP = strstr((const char *)recvbuf, "+CSQ: ");
 		Cavli_CSQ = atoi(csqP+5);
-		printf("CSQ = %02x ",Cavli_CSQ);
+		log_info("CSQ = %02x ",Cavli_CSQ);
 		
 		if(Flag_CSQ == 1)
 		{
