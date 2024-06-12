@@ -92,7 +92,7 @@ extern UART7_State state;
 extern uint32_t uart_wait_cnt7;
 extern uint8_t uart_done_flag7_pending;
 int fputc(int ch, FILE *f);
-extern uint8_t flag_Network_CSQ;
+extern uint8_t Flag_CSQ;
 extern int TASK_ID;
 extern int8_t Cavli_CSQ;
 void udf_Rafael_data(u16 task_id,u8 type,char *meter_data,u8 Rafael_command,u16 meter_len);

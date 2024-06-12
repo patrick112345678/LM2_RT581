@@ -802,12 +802,12 @@ void udf_Cavli_Command(char *recvbuf)
 		Cavli_CSQ = atoi(csqP+5);
 		printf("CSQ = %02x ",Cavli_CSQ);
 		
-		if(flag_Network_CSQ == 1)
+		if(Flag_CSQ == 1)
 		{
 			buffer[0] = Cavli_CSQ;
 			udf_Rafael_data(TASK_ID,0x17,buffer,3,1);
 //			Network_Traffic();
-			flag_Network_CSQ = 0;
+			Flag_CSQ = 0;
 		}
 	}
 }

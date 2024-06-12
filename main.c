@@ -432,10 +432,8 @@ uint8_t RT581version_length = 0;
 
 
 
-
-
-
-
+uint64_t CSQ_Starttime = 0;
+uint8_t Flag_CSQ = 0;
 u8 sst_flag=0, MAA_flag=0, init_read_step=0, led_sst=0, led_maa=0,MAAFIRST = 0/*First AA*/;
 u8 ELS61_reset=0;
 
@@ -625,7 +623,6 @@ uint8_t firstRegistrationPacketSent = 0;
 uint8_t RegisterFlag = 1;
 uint8_t First_Count = 0;
 uint64_t  Register_StartTime;
-uint8_t flag_Network_CSQ = 0;
 int8_t Cavli_CSQ = 0;
 uint64_t Continueflagstarttime = 0;
 
@@ -11901,9 +11898,11 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 								{
 									printf("broadcast csq\n\r");
 									Set_IP(&Broadcast_ip[0],7);
-									maabuffer[0] = MAA_flag;
 									udf_Broadcast_Rafael_data(TASK_ID, 0x17,&csq_command[0],3,0);
 								}
+								Flag_CSQ = 1;
+								CSQ_Starttime = (uint64_t)now_time + RTC_CNT;
+								udf_Cavli_atcmd("AT+CSQ\r\n");
 								
 								
 							}
@@ -13958,7 +13957,7 @@ void Auto_Read_AMobile2(void)
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
         }
         
-        if (flag_Network_CSQ == 1)
+        if (Flag_CSQ == 1)
         {
             udf_Cavli_atcmd("\r\nAT+CSQ\r\n");
             Set_IP(&Broadcast_ip[0], 7);
