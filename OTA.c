@@ -31,6 +31,8 @@ uint8_t OTADEBUG = CLOSE;
 uint8_t OTAFAIL = 0;
 uint8_t OTA_C0COMMAND = 1;
 uint8_t RT581CRCCHECK = CLOSE;
+uint8_t OTA_RetrySec = 60;
+uint8_t OTATIMEOUT = 4; 
 void OTA_RetryCommand(void)
 {
 	unsigned char ReadOTAflashbuff[1030];
@@ -40,7 +42,7 @@ void OTA_RetryCommand(void)
 	if(OTASTART == OTA_DOWNLOAD)
 	{
 		OTA_FCtype_ENDTIME = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(OTA_FCtype_ENDTIME, OTA_FCtype_STARTTIME) / (30);//30sec
+		hoursElapsed = difftime(OTA_FCtype_ENDTIME, OTA_FCtype_STARTTIME) / (OTA_RetrySec);//30sec
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("Retry FC Command");
@@ -51,7 +53,7 @@ void OTA_RetryCommand(void)
 	if(OTASTART >= OTA_START)
 	{
 		OTA_ENDTTIME = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(OTA_ENDTTIME, OTA_STARTTIME) / (4*60*60);//4hr
+		hoursElapsed = difftime(OTA_ENDTTIME, OTA_STARTTIME) / (OTATIMEOUT*3600);//4hr
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("OTA action timeout");

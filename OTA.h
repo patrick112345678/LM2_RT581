@@ -44,6 +44,7 @@ extern uint32_t  current_OTA_package;
 extern  uint32_t wFlashAddr;
 extern char OTA_MDK[16];
 extern int OTA_TASK_ID;
+extern uint8_t OTA_RetrySec,OTATIMEOUT;
 void OTA_SaveFlash(unsigned char *recvbuf);
 #define OTA_RT581_LM 4
 #define OTA_LM 3
