@@ -127,7 +127,7 @@ void ReadFlashData_Normal(uint32_t ReadAddress, uint8_t *dest_Data, uint32_t num
 void WriteFlashData(uint32_t WriteAddress, unsigned char data[], uint32_t num);
 void WatchDog1(void);
 	//dog wongwong
-__IO uint64_t LsiFreq = 40000;
+__IO uint32_t LsiFreq = 40000;
 //////////////////////////////flash//////////////////////////////////////////
 
 #define Management_Client_P1 1 //define uartport
@@ -172,15 +172,15 @@ void udf_get_test(unsigned char *obis_data, uint8_t source);
 void udf_get_noEn(unsigned char *obis_data);
 void udf_Action_Request(unsigned char *octet_data, uint16_t ic_index, uint16_t datalen);
 void udf_CT_Request(uint8_t * octet_data, uint16_t ic_index,uint16_t inputLen);
-void udf_Set_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint64_t frameNum, uint8_t lastNum);
+void udf_Set_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint32_t frameNum, uint8_t lastNum);
 void udf_Get_Resume(uint16_t index);
-void udf_Action_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint64_t frameNum, uint8_t lastNum);
+void udf_Action_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint32_t frameNum, uint8_t lastNum);
 u8 ACTION_CHANGE_KEY = 0;
 uint8_t Get_Init_METER_ID(void);
 uint16_t Resume_index = 1,RFCOUNT = 0,WaitBlockCount = 0,Refuse_Command = 0;
 uint16_t ic_count=0,continueFlag=0;
 uint8_t continueNum = 1;
-uint64_t RTC_CNT = 0,node_address=0;
+uint64_t RTC_CNT = 0;
 uint64_t now_time;
 uint64_t MAAFlagNot3,Rafael_time,CAVLI_Abnormal_State_Starttime;
 uint64_t now_timer;
@@ -350,7 +350,6 @@ char res_data[256];
 uint16_t res_cnt;
 int flag_continue=0;//續傳flag
 uint8_t booleanNum=0;
-uint64_t irq_count=0;
 uint8_t func1=0, func2=0;
 uint16_t func_cnt=0;
 uint8_t get_id_done=1,start_dis=0,Verification_AA_done=1;
@@ -371,7 +370,7 @@ int continue_number=0,continue_mod=0;
 #define EEPROM_END_ADDR     0x08080FFF
 
 void write_stm32_eeprom(uint64_t address, uint16_t data);
-uint16_t read_stm32_eeprom(uint64_t address);
+uint16_t read_stm32_eeprom(uint32_t address);
 void GPIO_Configuration(void);
 void SPI_Configuration(void);
 //KEK
@@ -425,7 +424,6 @@ uint8_t OthersSendFlag = 0, LBTdelayCount = 0, LBTdelayCountFlag = 0, LBTWaitCou
 uint8_t transmissionModeFlag = 1;
 uint16_t cmdTXT_Len = 0, blockType = 0, lengthCount = 0, rfWaitCount = 0, logAddress = 0, logCount = 0, frameNum = 0;
 uint16_t RFdataTXT_Len = 0, sendType = 0, transmittCount = 0;
-uint64_t RFdataByteCount_Send = 0, RFdataByteCount_Receive = 0;
 int8_t RSSIValue = 0, LoadprofileAB = 0;
 unsigned char RT581version[200];
 uint8_t RT581version_length = 0;
@@ -2868,6 +2866,7 @@ void udf_Check_UART7_MAIN(void)
 void OTA_C2_AckCheck(int rebuf)
 {
 	char erase_rt581[1]={0};
+	RT581_UNRESPOND_COUNT = 0;
 	if(rebuf == 0x00)
 	{
 		OTA_C0COMMAND = 1;
@@ -2902,17 +2901,21 @@ void OTA_C2_AckCheck(int rebuf)
 void OTA_C3_AckCheck(int rebuf)
 {
 	char OTAERROR[1]={0};
+	unsigned char ReadOTAflashbuff[1030];
+	int i = 0;
+	RT581_UNRESPOND_COUNT = 0;
 	if(rebuf == 0x00)
-	{
+	{		
 		ota_current_packet++;
 		OTACRCERRORCOUNT = 0;
 		OTA_SEND_RT581_Action();						
 	}
 	else if(rebuf == 0x01)
 	{
-//		ota_current_packet++;
-//		OTACRCERRORCOUNT = 0;
-//		OTA_SEND_RT581_Action();			
+		ReadFlashData_Word(wFlashAddr, ReadOTAflashbuff, 1024);	
+		for(i=0; i<1024; i++)
+			printf("%02X ",ReadOTAflashbuff[i]);
+		printf("\n");		
 		OTACRCERRORCOUNT ++;
 		if(OTACRCERRORCOUNT > 10)
 		{
@@ -3298,11 +3301,14 @@ void udf_UART7_Process(void)
 								else if(uart_read_data7[uart_read_data7[4] + 5] == 0x1C)
 								{
 									printf("last gasp\n");
-									if(flag_now_time == 1)
+									if(flag_now_time == 1 || flag_Power_Off_fifteen == 1)
 									{
-										for(i = Power_Off_length,j = 0; i <= Power_Off_length + uart_len7; i++,j++)
-											Power_Off_buff[i] = uart_read_data7[j];
-										Power_Off_length += uart_len7;
+										if((Power_Off_length + uart_len7) < 1500)
+										{
+											for(i = Power_Off_length,j = 0; i <= Power_Off_length + uart_len7; i++,j++)
+												Power_Off_buff[i] = uart_read_data7[j];
+											Power_Off_length += uart_len7;
+										}
 									}
 									else if(flag_now_time == 0)
 									{
@@ -3438,8 +3444,8 @@ void udf_USART2_Process(void)
 	uint16_t i =245,write_len;
 	char recv_c;
 	CustomTm p = {0};
-	//unsigned char send_test_buf[1500];
-	//uint8_t rtcbuf[8], chg;
+	const char *keyword = "OTARMSTART ";
+	char *start_ptr;
 	char console_str[50];
 	char output[50];
 	int str_length,num=0;
@@ -3486,6 +3492,7 @@ void udf_USART2_Process(void)
 		log_info("RT581CRCCHECK 1   --> Enable RT581 verification CRC debug");
 		log_info("RT581CRCCHECK 0   --> Disable RT581 verification CRC debug");
 		log_info("otastatus         --> Check OTA status");
+		log_info("OTARMSTART        --> Local OTA RM Start");
 		log_info("====================================================================================");
 	}
 
@@ -3640,13 +3647,38 @@ void udf_USART2_Process(void)
 		
 	
 	}
-	else if(strstr((const char *)uart_read_data2, "OTAC1") != NULL)
+	else if(strstr((const char *)uart_read_data2, "OTARMSTART") != NULL)
 	{
-		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
-		OTASTART = OTA_CHECK_RT581_IDLE;
-		OTA_Role = OTA_Broadcast_RM;
-		OTA_totalPackets = 246;
-		finalOtaPacketLength = 310;
+		start_ptr = strstr((const char *)uart_read_data2, keyword);
+		if (start_ptr != NULL) 
+		{
+
+        start_ptr += strlen(keyword);
+        
+       
+        OTA_totalPackets = atoi(start_ptr);
+
+        while (*start_ptr != ' ' && *start_ptr != '\0') {
+            start_ptr++;
+        }
+
+        while (*start_ptr == ' ') {
+            start_ptr++;
+        }
+
+        finalOtaPacketLength = atoi(start_ptr);
+
+        log_info("OTA_totalPackets: %d", OTA_totalPackets);
+        log_info("finalOtaPacketLength: %d", finalOtaPacketLength);
+				OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
+				OTASTART = OTA_CHECK_RT581_IDLE;
+				OTA_Role = OTA_Broadcast_RM;
+    } 
+		else 
+		{
+        log_info("OTARMSTART  <total packets>  <final packet length>");
+    }
+		
 		
 		
 		
@@ -7468,7 +7500,7 @@ void set_Test()
 	}
 
  	}
-void udf_Action_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint64_t frameNum, uint8_t lastNum)
+void udf_Action_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint32_t frameNum, uint8_t lastNum)
 {
 	unsigned char cmdTXT[779] =
   {0x7E, 0xA0, 0x2C, 0x03, 0x23, 0x13, 0x6C, 0x8D, 0xE6, 0xE6,
@@ -7727,7 +7759,7 @@ void udf_Action_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint1
 	}
 	
 }
-void udf_Set_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint64_t frameNum, uint8_t lastNum)
+void udf_Set_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint16_t plainTXT_Len, uint32_t frameNum, uint8_t lastNum)
 {
 	unsigned char cmdTXT[779] =
   {0x7E, 0xA0, 0x2C, 0x03, 0x23, 0x13, 0x6C, 0x8D, 0xE6, 0xE6,
@@ -8233,9 +8265,9 @@ void ReadFlashData_Normal(uint32_t ReadAddress, uint8_t *dest_Data, uint32_t num
 }
 void ReadFlashData_Word(uint32_t ReadAddress, uint8_t *dest_Data, uint32_t num)
 {
-		uint64_t word;
+		uint32_t word;
     int i = 0;
-    uint64_t *flash_data_ptr = (uint64_t *)ReadAddress;
+    uint32_t *flash_data_ptr = (uint32_t *)ReadAddress;
 
     while(i < num) 
     {
@@ -8254,7 +8286,7 @@ void WriteFlashData_Word(uint32_t flashAddress, unsigned char *data, uint16_t da
 #endif
 	uint8_t j = 0;
 	uint16_t i = 0;
-	uint64_t flashWord = 0;
+	uint32_t flashWord = 0;
 	
 //	udf_printf("/////in WriteFlashData_Word()/////\n\r");
 	
@@ -8307,7 +8339,7 @@ void WriteFlashData_Word(uint32_t flashAddress, unsigned char *data, uint16_t da
 	FLASH_Lock();
 }
 
- void WriteFlashData(uint32_t WriteAddress, unsigned char data[], uint32_t num)
+  void WriteFlashData(uint32_t WriteAddress, unsigned char data[], uint32_t num)
 {
 //////////////////////////////////////////////////////////////////////////////////
 // Input:       WriteAddress: 
@@ -8477,7 +8509,7 @@ void udf_Power_Off_action(void)
 		printf("\n");			
 
 		
-		if(Power_Off_buff[Power_Off_buff[4]+5] == 0x00)
+		if(Power_Off_length == 0)
 			printf("No data\n\r");
 		else
 		{
@@ -9489,40 +9521,7 @@ void Power_Off_Function()
 		printf("send power off\n");
 		//udf_DAS_Transmit((char *)&Rafael_data[0],Power_Off_length);
 	}
-	/*
-	Power_Off_Data[0] = 0x8E;
-	for(i = 0;i <= 3;i++)
-		Power_Off_Data[i+1] =selfAddress[i];
-	Power_Off_Data[5] = 0xFF;
-	Power_Off_Data[6] = 0xFF;
-	Power_Off_Data[7] = 0xFF;
-	Power_Off_Data[8] = 0xFF;
 
-	data_len = 5;//資料長度
-	Power_Off_Data[9] =0x00;
-	Power_Off_Data[10] = 0x05;
-	Power_Off_Data[11] = 0x1c;
-	
-	Power_Off_Data[12] = now_timer>>24;  
-	Power_Off_Data[13] = now_timer>>16;  
-	Power_Off_Data[14] = now_timer>>8;
-	Power_Off_Data[15] = now_timer;  
-	for(i = 1;i <= 15; i++)
-		check_sum+=Power_Off_Data[i];
-	Power_Off_Data[16] = check_sum;
-	Power_Off_Data[17] = 0x8E;
-	
-			printf("Power_Off_buff = ");
-		for(i = 0;i <= Power_Off_length + data_len + 12;i++)
-		{
-			
-			Power_Off_buff[i] = Power_Off_Data[i];
-			printf("%02X ",Power_Off_buff[i]);
-			
-		}
-		printf("\n");
-		Power_Off_length = 0 + data_len + 13;
-*/
 }
 
 
@@ -12545,6 +12544,7 @@ void flag_status(void)
 	uint64_t  RegisterTIMEOUT,Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,ondemandreadingtimeout,ResetRFEnd,CAVLI_Abnormal_State_timeout,Cavlistatusendtime;
 	uint64_t  OTA_FCtype_ENDTIME,OTA_ENDTIME;
 	uint64_t  OTA_CHECK_RT581_IDLE_EndTime,CSQ_Endtime;
+	uint64_t OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
 	CustomTm p = {0};
 	double countdown = 0;
 
@@ -13233,6 +13233,24 @@ void flag_status(void)
 		{
 			log_info("OTAFAIL                                         :      %-6d      ",OTAFAIL);
 		}
+		if(OTASTART == OTA_ERASE)
+		{
+			OTA_Erase_EndTime = (uint64_t)now_time + RTC_CNT;
+			countdown = 30 - (OTA_Erase_EndTime - OTA_Erase_StartTime);
+			countdown = countdown < 0 ? 0 : countdown;
+			log_info("OTA_ERASE_RETRY                               :      %-6d      (s)",(int)countdown);
+		}
+		if(OTASTART == OTA_INSTALL)
+		{
+			OTA_SENDRT581_FlashCommand_Retry_EndTime = (uint64_t)now_time + RTC_CNT;
+			if(OTA_SENDRT581_FlashCommand_Retry_StartTime > OTA_SENDRT581_FlashCommand_Retry_EndTime)
+				countdown = 110 - (OTA_SENDRT581_FlashCommand_Retry_EndTime - OTA_SENDRT581_FlashCommand_Retry_StartTime);
+			else
+				countdown = 10 - (OTA_SENDRT581_FlashCommand_Retry_EndTime - OTA_SENDRT581_FlashCommand_Retry_StartTime);
+			countdown = countdown < 0 ? 0 : countdown;
+			
+			log_info("OTA_INSTALL_RETRY                               :      %-6d      (s)",(int)countdown);
+		}
 		log_info("===================================================\r\n");		
 	}
 	if(receivebusyflag || sendrfbusyflag || sendels61busyflag || On_Demand_Reading_Type || CONTINUE_BUSY || Broadcast_flag || ResetRF_Flag || Socket_CONNECT || 
@@ -13363,6 +13381,27 @@ void flag_status(void)
 			countdown = (OTA_CHECK_RT581_IDLE_EndTime - OTA_CHECK_RT581_IDLE_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d CHECK_RT581_IDLETimeout   = %d", 60, (int)countdown);
+		}
+		if(OTASTART == OTA_ERASE)
+		{
+			OTA_Erase_EndTime = (uint64_t)now_time + RTC_CNT;
+			countdown =(OTA_SENDRT581_FlashCommand_Retry_EndTime - OTA_Erase_StartTime);
+			countdown = countdown < 0 ? 0 : countdown;
+			log_info("OTASTART                      :OTA_ERASE             Timeout                = %-10d OTA_ERASE_RETRY           = %d", 30, (int)countdown);
+		}
+		if(OTASTART == OTA_INSTALL)
+		{
+			OTA_SENDRT581_FlashCommand_Retry_EndTime = (uint64_t)now_time + RTC_CNT;
+			if(OTA_SENDRT581_FlashCommand_Retry_StartTime > OTA_SENDRT581_FlashCommand_Retry_EndTime)
+				countdown = (100 + OTA_SENDRT581_FlashCommand_Retry_EndTime - OTA_SENDRT581_FlashCommand_Retry_StartTime);
+			else
+				countdown = (OTA_SENDRT581_FlashCommand_Retry_EndTime - OTA_SENDRT581_FlashCommand_Retry_StartTime);
+			countdown = countdown < 0 ? 0 : countdown;
+			if(OTA_SENDRT581_FlashCommand_Retry_StartTime > OTA_SENDRT581_FlashCommand_Retry_EndTime)
+				log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA_INSTALL_RETRY         = %d", 110, (int)countdown);
+			else
+				log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA_INSTALL_RETRY         = %d", 10, (int)countdown);
+
 		}
 		if(OTAFAIL > 1)
 		{

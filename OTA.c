@@ -32,7 +32,8 @@ uint8_t OTAFAIL = 0;
 uint8_t OTA_C0COMMAND = 1;
 uint8_t RT581CRCCHECK = CLOSE;
 uint8_t OTA_RetrySec = 60;
-uint8_t OTATIMEOUT = 4; 
+uint8_t OTATIMEOUT = 6; 
+uint8_t RT581_UNRESPOND_COUNT = 0;
 void OTA_RetryCommand(void)
 {
 	unsigned char ReadOTAflashbuff[1030];
@@ -88,8 +89,16 @@ void OTA_RetryCommand(void)
 		hoursElapsed = difftime(OTA_SENDRT581_FlashCommand_Retry_EndTime, OTA_SENDRT581_FlashCommand_Retry_StartTime) / 10;
 		if(hoursElapsed >= 1.0)
 		{
+			RT581_UNRESPOND_COUNT++;
 			log_info("Resend the OTA flash command to the RT581");
 			OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint64_t)now_time + RTC_CNT;
+			if(RT581_UNRESPOND_COUNT > 3)
+			{
+				RT581_UNRESPOND_COUNT = 0;
+				log_info("RT581 NO Respond.\nRT581 RESTART.");
+				RFSTART();
+				OTA_SENDRT581_FlashCommand_Retry_StartTime = (uint64_t)now_time + RTC_CNT + 100;
+			}
 			wFlashAddr = FLASH_BKP_ADDR + 1024 * ota_current_packet;
 			if(ota_current_packet == (OTA_totalPackets - 1))
 			{
@@ -192,7 +201,6 @@ void OTA_SEND_RT581_Action(void)
 		
 
 		send_OTARafael_command((char *)ReadOTAflashbuff,finalOtaPacketLength);
-		
 	}
 	else if(ota_current_packet == OTA_totalPackets)
 	{
@@ -211,6 +219,7 @@ void OTA_SEND_RT581_Action(void)
 		printf("\n");
 		send_OTARafael_command((char *)ReadOTAflashbuff,1024);
 		Delay2(100);
+		
 	}
 }
 void OTA_function(void)

@@ -66,3 +66,4 @@ extern uint8_t OTAFAIL;
 extern uint8_t OTA_C0COMMAND;
 extern int finalOtaPacketLength;
 extern uint8_t RT581CRCCHECK;
+extern uint8_t RT581_UNRESPOND_COUNT;
