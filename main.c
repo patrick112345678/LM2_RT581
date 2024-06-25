@@ -623,7 +623,14 @@ uint8_t First_Count = 0;
 uint64_t  Register_StartTime;
 int8_t Cavli_CSQ = 0;
 uint64_t Continueflagstarttime = 0;
-
+///////////////////////// EVK ////////////////////
+uint8_t EVK_READ_FLAG = 0;
+uint8_t EVK_BOARDCAST_READ_FLAG = 0;
+void udf_Rafael_Evkdata(char *meter_data,u8 Rafael_command,u16 meter_len);
+static uint8_t evk_addr[8] = {0xff, 0xff, 0xee, 0xee, 0xaa, 0xbb, 0xcc, 0xdd};
+static char evk_boardcastbuffer[1000];
+uint64_t EVKREADSTART = 0;
+//////////////////////////////////////////////////
 #define SCB_VTOR_ADDRESS 0xE000ED08  
 #define APP_START_ADDRESS 0x08004000 
 
@@ -1501,6 +1508,7 @@ void udf_Meter_Process(uint8_t *meter_data, uint16_t data_len)
 	uint8_t ex_byte=0, Res_type;
 	uint16_t ct_len=0;
 	uint8_t EN_done=0;
+	uint16_t evk_buffer_length = 0;
 	unsigned char obis_notification_data[]={ 0x07, 0x00, 0x00, 0x63, 0x62, 0x00, 0xFF, 0x02};
 	unsigned char obis_data[10]={	0x00, 0x07, 0x01, 0x00,  0x63, 0x01, 0x00, 0xFF, 0x02, 0x00};
 	if (meter_data[3] == 0x27)	//PASS HAN // frank,201810
@@ -1584,590 +1592,609 @@ void udf_Meter_Process(uint8_t *meter_data, uint16_t data_len)
 		Res_type=Check_Meter_Res((char *)&meter_data[0], data_len);
 		printf( "Res Type: %d\n\r", Res_type);
 			
-	
-	 	switch (Res_type)
+		if (EVK_READ_FLAG == EVK_NOT_READ)	
 		{
-			case 73:
-				printf("Meter_UA\n\r");
-				if(meter_data[3]==0x23)
-				{
-					udf_Send_AARQ(2);
-				}
-				if(meter_data[3]==0x21)
-				{
-					if(FLAG_PING_METER == 1)
+			switch (Res_type)
+			{
+				case 73:
+					printf("Meter_UA\n\r");
+					if(meter_data[3]==0x23)
 					{
-						PingCheckMeter = 0;		
-						udf_Send_AARQ(1);
+						udf_Send_AARQ(2);
 					}
-					else
-						udf_Send_AARQ(1);
-				}
-				if(meter_data[3]==0x27)
-					udf_Send_AARQ(4);
-				MC_done=1;
-				break;
+					if(meter_data[3]==0x21)
+					{
+						if(FLAG_PING_METER == 1)
+						{
+							PingCheckMeter = 0;		
+							udf_Send_AARQ(1);
+						}
+						else
+							udf_Send_AARQ(1);
+					}
+					if(meter_data[3]==0x27)
+						udf_Send_AARQ(4);
+					MC_done=1;
+					break;
+					
+				case 61://RES-UA
+					if(meter_data[3]==0x23)	
+					{
+						printf("Meter_AARE_M\n\r");
+							// Replace GMAC_AK
+						for (i=0; i<8; i++)
+							tpc_gmac_ak[17+i] = meter_data[65+i];
+								
+						// Replace Server Sys-T
+						for (i=0; i<8; i++)
+							tpc_s_iv[i] = meter_data[40 +i];
+					
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv[8+i] = meter_data[80+i];
+			
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[98+i];
 				
-			case 61://RES-UA
-				if(meter_data[3]==0x23)	
-				{
-					printf("Meter_AARE_M\n\r");
+						udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[84], tag, &pt[0], 14, 17);
+						udf_Management_Client(1);
+					}
+					else if(meter_data[3]==0x27)
+					{
+						printf("Meter_AARE_H\n\r");
 						// Replace GMAC_AK
-					for (i=0; i<8; i++)
-						tpc_gmac_ak[17+i] = meter_data[65+i];
-							
-					// Replace Server Sys-T
-					for (i=0; i<8; i++)
-						tpc_s_iv[i] = meter_data[40 +i];
+						for (i=0; i<8; i++)
+							tpc_gmac_ak[17+i] = meter_data[65+i];
+								
+						// Replace Server Sys-T
+						for (i=0; i<8; i++)
+							tpc_s_iv_h[i] = meter_data[40 +i];
+					
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv_h[8+i] = meter_data[80+i];//80
+			
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[98+i];//98
 				
-					// Replace IV
-					for (i=0; i<4; i++)
-						tpc_s_iv[8+i] = meter_data[80+i];
-		
-					// Replace Tag
-					for (i=0; i<12; i++)
-						tag[i] = meter_data[98+i];
-			
-					udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[84], tag, &pt[0], 14, 17);
-					udf_Management_Client(1);
-				}
-				else if(meter_data[3]==0x27)
-				{
-					printf("Meter_AARE_H\n\r");
-					// Replace GMAC_AK
-					for (i=0; i<8; i++)
-						tpc_gmac_ak[17+i] = meter_data[65+i];
-							
-					// Replace Server Sys-T
-					for (i=0; i<8; i++)
-						tpc_s_iv_h[i] = meter_data[40 +i];
+						udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[84], tag, &pt[0], 14, 17);
+						udf_Han_Client();
+					}
+					else if(meter_data[3]==0x21)
+						printf("Meter_AARE_V\n\r");
 				
-					// Replace IV
-					for (i=0; i<4; i++)
-						tpc_s_iv_h[8+i] = meter_data[80+i];//80
-		
-					// Replace Tag
-					for (i=0; i<12; i++)
-						tag[i] = meter_data[98+i];//98
-			
-					udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[84], tag, &pt[0], 14, 17);
-					udf_Han_Client();
-				}
-				else if(meter_data[3]==0x21)
-					printf("Meter_AARE_V\n\r");
-			
-				break;
-						
-			case 11://RES-Client AA & Change Key RES
-				if ((unsigned char)meter_data[12] >128)
-					ex_byte = meter_data[12] &0x0F;
-				else
-					ex_byte = 0;
+					break;
+							
+				case 11://RES-Client AA & Change Key RES
+					if ((unsigned char)meter_data[12] >128)
+						ex_byte = meter_data[12] &0x0F;
+					else
+						ex_byte = 0;
 
-				if (ex_byte == 2)
-					ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
-				else
-					ct_len = meter_data[12+ex_byte] - 17;
-				if(meter_data[3]==0x23)
-				{
-					// Replace IV
-					for (i=0; i<4; i++)
-						tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
-		
-					// Replace Tag
-					for (i=0; i<12; i++)
-						tag[i] = meter_data[18+ex_byte+ct_len+i];
+					if (ex_byte == 2)
+						ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
+					else
+						ct_len = meter_data[12+ex_byte] - 17;
+					if(meter_data[3]==0x23)
+					{
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
 			
-					udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18], tag, &pt[0], ct_len, 17);
-					if(RE_AA == 1)
-					{
-							MAA_flag = STATUS_REGISTRATION_COMPLETE;
-							RE_AA = 0;
-					}
-					if(MAAFIRST == 1)
-					{
-						MAA_flag = STATUS_OBTAINED_KEY;
-						RegistrationprocessStart = (uint64_t)now_time + RTC_CNT;
-						sst_flag = 1;
-					  if (memcmp(tpc_guk, &Configuration_Page[48], 16) == 0 &&
-								memcmp(&tpc_gcm_ak[1], &Configuration_Page[64], 16) == 0 &&
-								memcmp(tpc_mkey, &Configuration_Page[80], 16) == 0)
-						{
-								printf("No need to write the same key into flash if it is already the same.\n");
-							
-						}
-						else
-						{
-							SaveKey();
-						}
-						KeyErrorflag = 0;
-						if(target_pos == 2 || target_pos == 3)
-						{
-							read_targetpos = 0;							
-						}
-						register_steps = 2;
-						MAAFIRST = 2;
-					}
-					if(ACTION_CHANGE_KEY == 1)
-					{
-						if( pt[0] == 0xC7 && pt[3] == 0x00 && pt[4] == 0x00) // right key and change
-						{
-							if(TPC_AK_FLAG == 1)
-							{
-//								for(i=0;i<17;i++)
-//								{
-//									tpc_gcm_ak[i] = new_tpc_gcm_ak[i];
-//									tpc_gmac_ak[i] = new_tpc_gmac_ak[i];
-//								}
-								TPC_AK_FLAG = 2;
-							}
-							if(TPC_GUK_FLAG == 1)
-							{
-//								for(i = 0;i < 16; i++)
-//									tpc_guk[i] = new_tpc_guk[i];
-								TPC_GUK_FLAG = 2;
-							}
-							if(TPC_MK_FLAG == 1)
-							{
-//								for(i=0 ;i<16 ;i++)
-//									tpc_mkey[i] = new_tpc_mkey[i];
-								TPC_MK_FLAG = 2;
-							}
-							for(i=0 ; i < meter_data[2]+2 ;i++)	//copy response
-								actionkey_response[i] = meter_data[i];
-							KEYresponse_len = meter_data[2]+2; 
-							udf_Rafael_data(TASK_ID,0x1A,(char *)&meter_data[0],3,uart_len1);
-							RE_AA = 1;
-							//udf_Send_SNRM(2);
-						}
-						else
-						{
-							for(i=0 ;i < meter_data[2]+2 ;i++)	//copy response
-								actionkey_response[i] = meter_data[i];
-							TPC_GUK_FLAG = 0;
-							TPC_AK_FLAG = 0;
-							TPC_MK_FLAG = 0;
-							udf_Rafael_data(TASK_ID,0x1A,(char *)&meter_data[0],3,uart_len1);
-						}
-						ACTION_CHANGE_KEY = 0;
-						MAA_flag = STATUS_REGISTRATION_COMPLETE;
-					}
-					else if(ON_DEMAND_AA_FLAG == 1)
-					{
-						On_Demand_Reading_Type = 1;
-						ondemandreadingstart = (uint64_t)now_time + RTC_CNT;
-						for(i = 14 ;i <= 22; i++)
-							obis_data[i-13] = On_Demand_Task_Command[i-14];
-						//Task_count --;
-						udf_GetData_Request(obis_data, ic_count,1);
-						MAA_flag = STATUS_REGISTRATION_COMPLETE;
-						ON_DEMAND_AA_FLAG = 0; // frank,201811
-						AUTO_AA = 0;
-						AUTO_AA_FLAG = 1;
-						ondemand_idle=0; // frank,201811
-					}
-					else if(AUTO_AA == 1)
-					{
-						AUTO_AA = 0;
-						AUTO_AA_FLAG = 1;
-						ondemand_idle=0; // frank,201811
-						MAA_flag = STATUS_REGISTRATION_COMPLETE;
-					}
-					
-					
-					if(NOT_COMPLETELY_POWER_OFF == 1)
-					{
-						printf("NOT_COMPLETELY_POWER_OFF = 1\n");
-						udf_Get_New_Number_of_pens(ic_count,&obis_notification_data[0],1);
-					}
-				}
-				if(meter_data[3]==0x27)
-				{
-					// Replace IV
-					for (i=0; i<4; i++)
-						tpc_s_iv_h[8+i] = meter_data[14+ex_byte+i];
-		
-					// Replace Tag
-					for (i=0; i<12; i++)
-						tag[i] = meter_data[18+ex_byte+ct_len+i];
-			
-					udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[18], tag, &pt[0], ct_len, 17);
-				}
-				MC_done=1;
-				break;
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[18+ex_byte+ct_len+i];
 				
-			case 1:
-				if (get_id_done == 0) ////////////保留暫時不用 未取得V AA連線之ID之前 進此IF
-				{
-					printf("Meter_ID\n\r");
-					udf_SMIP_Res(meter_data);
-					Verification_AA_done=1;
-					get_id_done=1;
-				}
-				else
-				{
-					printf("Send_Meter_Res\n\r");
-					udf_SMIP_Res(meter_data);
-				}
-				break;
-				
-			case 2:	//Read_RES
-				if ((unsigned char)meter_data[12] >128)
-					ex_byte = meter_data[12] &0x0F;
-				else
-					ex_byte = 0;
-
-				if (ex_byte == 2)
-					ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
-				else
-					ct_len = meter_data[12+ex_byte] - 17;
-				if(meter_data[3] == 0x23)
-				{	
-					// Replace IV
-					for (i=0; i<4; i++)
-						tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
-		
-					// Replace Tag
-					for (i=0; i<12; i++)
-						tag[i] = meter_data[18+ex_byte+ct_len+i];
-					
-					udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
-					Refuse_Command = 0;
-					if(pt[1] == 0x02  && MAA_flag == STATUS_REGISTRATION_COMPLETE && flag_Power_Off == 0)//續傳
-					{
-						CONTINUE_BUSY = (pt[3] == 0x00) ? 1:0;
-						if(pt[6] == 0 && pt[7] == 0x01)
+						udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18], tag, &pt[0], ct_len, 17);
+						if(RE_AA == 1)
 						{
-							continuebusyflagstart = (uint64_t)now_time + RTC_CNT;
-							Resume_index = 1;
-							Continue_TASK_ID = TASK_ID;
-							Continue_lastindex = 0;
+								MAA_flag = STATUS_REGISTRATION_COMPLETE;
+								RE_AA = 0;
 						}
-						log_info("====== continuable transmission ======");
-						Continue_index = pt[6] * 256 + pt[7];
-						log_info("continue transfer to: %d",Continue_index);
-						if(CONTINUE_BUSY == 1)
+						if(MAAFIRST == 1)
 						{
-							
-							ELS61_MESSAGE_LOCK = 1;				//LOCK 4G QUEUE
-							if(On_Demand_Reading_Type == 1)
+							MAA_flag = STATUS_OBTAINED_KEY;
+							RegistrationprocessStart = (uint64_t)now_time + RTC_CNT;
+							sst_flag = 1;
+							if (memcmp(tpc_guk, &Configuration_Page[48], 16) == 0 &&
+									memcmp(&tpc_gcm_ak[1], &Configuration_Page[64], 16) == 0 &&
+									memcmp(tpc_mkey, &Configuration_Page[80], 16) == 0)
 							{
-								on_Demand_Task_Assembly(&pt[4],ct_len,&pt[0]);
-							}
-							else if(Auto_Reading == 1 && On_Demand_Reading_Type == 0)
-							{
-								udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
-								//auto_send_type_buff(On_Demand_Type,&meter_data[0]);
-							}
-							else if(On_Demand_ID == 1 && On_Demand_Reading_Type == 0)
-							{
-								udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
-								//On_Demand_type_buff(On_Demand_Type,&meter_data[0]);
+									printf("No need to write the same key into flash if it is already the same.\n");
+								
 							}
 							else
 							{
-								printf("\nERROR\n");
-								CONTINUE_BUSY=0;
-								ELS61_MESSAGE_LOCK=0;
+								SaveKey();
+							}
+							KeyErrorflag = 0;
+							if(target_pos == 2 || target_pos == 3)
+							{
+								read_targetpos = 0;							
+							}
+							register_steps = 2;
+							MAAFIRST = 2;
+						}
+						if(ACTION_CHANGE_KEY == 1)
+						{
+							if( pt[0] == 0xC7 && pt[3] == 0x00 && pt[4] == 0x00) // right key and change
+							{
+								if(TPC_AK_FLAG == 1)
+								{
+	//								for(i=0;i<17;i++)
+	//								{
+	//									tpc_gcm_ak[i] = new_tpc_gcm_ak[i];
+	//									tpc_gmac_ak[i] = new_tpc_gmac_ak[i];
+	//								}
+									TPC_AK_FLAG = 2;
+								}
+								if(TPC_GUK_FLAG == 1)
+								{
+	//								for(i = 0;i < 16; i++)
+	//									tpc_guk[i] = new_tpc_guk[i];
+									TPC_GUK_FLAG = 2;
+								}
+								if(TPC_MK_FLAG == 1)
+								{
+	//								for(i=0 ;i<16 ;i++)
+	//									tpc_mkey[i] = new_tpc_mkey[i];
+									TPC_MK_FLAG = 2;
+								}
+								for(i=0 ; i < meter_data[2]+2 ;i++)	//copy response
+									actionkey_response[i] = meter_data[i];
+								KEYresponse_len = meter_data[2]+2; 
+								udf_Rafael_data(TASK_ID,0x1A,(char *)&meter_data[0],3,uart_len1);
+								RE_AA = 1;
+								//udf_Send_SNRM(2);
+							}
+							else
+							{
+								for(i=0 ;i < meter_data[2]+2 ;i++)	//copy response
+									actionkey_response[i] = meter_data[i];
+								TPC_GUK_FLAG = 0;
+								TPC_AK_FLAG = 0;
+								TPC_MK_FLAG = 0;
+								udf_Rafael_data(TASK_ID,0x1A,(char *)&meter_data[0],3,uart_len1);
+							}
+							ACTION_CHANGE_KEY = 0;
+							MAA_flag = STATUS_REGISTRATION_COMPLETE;
+						}
+						else if(ON_DEMAND_AA_FLAG == 1)
+						{
+							On_Demand_Reading_Type = 1;
+							ondemandreadingstart = (uint64_t)now_time + RTC_CNT;
+							for(i = 14 ;i <= 22; i++)
+								obis_data[i-13] = On_Demand_Task_Command[i-14];
+							//Task_count --;
+							udf_GetData_Request(obis_data, ic_count,1);
+							MAA_flag = STATUS_REGISTRATION_COMPLETE;
+							ON_DEMAND_AA_FLAG = 0; // frank,201811
+							AUTO_AA = 0;
+							AUTO_AA_FLAG = 1;
+							ondemand_idle=0; // frank,201811
+						}
+						else if(AUTO_AA == 1)
+						{
+							AUTO_AA = 0;
+							AUTO_AA_FLAG = 1;
+							ondemand_idle=0; // frank,201811
+							MAA_flag = STATUS_REGISTRATION_COMPLETE;
+						}
+						
+						
+						if(NOT_COMPLETELY_POWER_OFF == 1)
+						{
+							printf("NOT_COMPLETELY_POWER_OFF = 1\n");
+							udf_Get_New_Number_of_pens(ic_count,&obis_notification_data[0],1);
+						}
+					}
+					if(meter_data[3]==0x27)
+					{
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv_h[8+i] = meter_data[14+ex_byte+i];
+			
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[18+ex_byte+ct_len+i];
+				
+						udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[18], tag, &pt[0], ct_len, 17);
+					}
+					MC_done=1;
+					break;
+					
+				case 1:
+					if (get_id_done == 0) ////////////保留暫時不用 未取得V AA連線之ID之前 進此IF
+					{
+						printf("Meter_ID\n\r");
+						udf_SMIP_Res(meter_data);
+						Verification_AA_done=1;
+						get_id_done=1;
+					}
+					else
+					{
+						printf("Send_Meter_Res\n\r");
+						udf_SMIP_Res(meter_data);
+					}
+					break;
+					
+				case 2:	//Read_RES
+					if ((unsigned char)meter_data[12] >128)
+						ex_byte = meter_data[12] &0x0F;
+					else
+						ex_byte = 0;
+
+					if (ex_byte == 2)
+						ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
+					else
+						ct_len = meter_data[12+ex_byte] - 17;
+					if(meter_data[3] == 0x23)
+					{	
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
+			
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[18+ex_byte+ct_len+i];
+						
+						udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
+						Refuse_Command = 0;
+						if(pt[1] == 0x02  && MAA_flag == STATUS_REGISTRATION_COMPLETE && flag_Power_Off == 0)//續傳
+						{
+							CONTINUE_BUSY = (pt[3] == 0x00) ? 1:0;
+							if(pt[6] == 0 && pt[7] == 0x01)
+							{
+								continuebusyflagstart = (uint64_t)now_time + RTC_CNT;
 								Resume_index = 1;
+								Continue_TASK_ID = TASK_ID;
+								Continue_lastindex = 0;
+							}
+							log_info("====== continuable transmission ======");
+							Continue_index = pt[6] * 256 + pt[7];
+							log_info("continue transfer to: %d",Continue_index);
+							if(CONTINUE_BUSY == 1)
+							{
+								
+								ELS61_MESSAGE_LOCK = 1;				//LOCK 4G QUEUE
+								if(On_Demand_Reading_Type == 1)
+								{
+									on_Demand_Task_Assembly(&pt[4],ct_len,&pt[0]);
+								}
+								else if(Auto_Reading == 1 && On_Demand_Reading_Type == 0)
+								{
+									udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
+									//auto_send_type_buff(On_Demand_Type,&meter_data[0]);
+								}
+								else if(On_Demand_ID == 1 && On_Demand_Reading_Type == 0)
+								{
+									udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
+									//On_Demand_type_buff(On_Demand_Type,&meter_data[0]);
+								}
+								else
+								{
+									printf("\nERROR\n");
+									CONTINUE_BUSY=0;
+									ELS61_MESSAGE_LOCK=0;
+									Resume_index = 1;
+								}
+							}
+							else
+							{
+								CONTINUE_BUSY = 1;							
+								if(On_Demand_Reading_Type == 1)
+								{
+									on_Demand_Task_Assembly(&pt[4],ct_len,&pt[0]);
+								}
+								else if(Auto_Reading == 1 && On_Demand_Reading_Type == 0)
+								{
+									
+									udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
+									//auto_send_type_buff(On_Demand_Type,&meter_data[0]);
+									Auto_Reading = 0;
+								}
+								else if(On_Demand_ID == 1 && On_Demand_Reading_Type == 0)
+								{
+									udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
+									//On_Demand_type_buff(On_Demand_Type,&meter_data[0]);
+									On_Demand_ID = 0;
+								}
+								else
+								{
+									printf("\nERROR COMMAND\n");
+								}
+								printf("last buff:\n\r");
+								els61closeflag = 0;
+								CONTINUE_BUSY = 0;
+							}
+							if (Continue_index == (Continue_lastindex + 1))
+							{
+									Continue_lastindex = Continue_index;
+									STEP_CONTINUE_FLAG = 0;							
+							}
+							else
+							{
+									log_info("packet resumption error");
+									CONTINUE_BUSY = 0;
+									continuebusyflagstart = 0;
+									Resume_index = 1;
+							}
+
+													
+							if(CONTINUE_BUSY == 0)
+							{
+								Resume_index = 1;
+								ELS61_MESSAGE_LOCK = 0; 			//UNLOCK 4G QUEUE
 							}
 						}
-						else
+						else if(MAA_flag == STATUS_REGISTRATION_COMPLETE && flag_Power_Off == 0 && NOT_COMPLETELY_POWER_OFF == 0)
 						{
-							CONTINUE_BUSY = 1;							
 							if(On_Demand_Reading_Type == 1)
 							{
 								on_Demand_Task_Assembly(&pt[4],ct_len,&pt[0]);
 							}
 							else if(Auto_Reading == 1 && On_Demand_Reading_Type == 0)
 							{
-								
-								udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
+								udf_Rafael_data(TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
 								//auto_send_type_buff(On_Demand_Type,&meter_data[0]);
 								Auto_Reading = 0;
 							}
 							else if(On_Demand_ID == 1 && On_Demand_Reading_Type == 0)
 							{
-								udf_Rafael_data(Continue_TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
+								udf_Rafael_data(TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
 								//On_Demand_type_buff(On_Demand_Type,&meter_data[0]);
 								On_Demand_ID = 0;
 							}
+							
 							else
 							{
-								printf("\nERROR COMMAND\n");
+								printf("\nERROR COMMAND2\n");
 							}
-							printf("last buff:\n\r");
-							els61closeflag = 0;
 							CONTINUE_BUSY = 0;
-						}
-						if (Continue_index == (Continue_lastindex + 1))
-            {
-								Continue_lastindex = Continue_index;
-								STEP_CONTINUE_FLAG = 0;							
-						}
-						else
-						{
-								log_info("packet resumption error");
-								CONTINUE_BUSY = 0;
-								continuebusyflagstart = 0;
-								Resume_index = 1;
-						}
-
-                        
-						if(CONTINUE_BUSY == 0)
-						{
+							ELS61_MESSAGE_LOCK=0;
 							Resume_index = 1;
-							ELS61_MESSAGE_LOCK = 0; 			//UNLOCK 4G QUEUE
 						}
-					}
-					else if(MAA_flag == STATUS_REGISTRATION_COMPLETE && flag_Power_Off == 0 && NOT_COMPLETELY_POWER_OFF == 0)
-					{
-						if(On_Demand_Reading_Type == 1)
+						if((MAA_flag == STATUS_SENT_ACK || NOT_COMPLETELY_POWER_OFF == 1))
 						{
-							on_Demand_Task_Assembly(&pt[4],ct_len,&pt[0]);
-						}
-						else if(Auto_Reading == 1 && On_Demand_Reading_Type == 0)
-						{
-							udf_Rafael_data(TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
-							//auto_send_type_buff(On_Demand_Type,&meter_data[0]);
-							Auto_Reading = 0;
-						}
-						else if(On_Demand_ID == 1 && On_Demand_Reading_Type == 0)
-						{
-							udf_Rafael_data(TASK_ID,On_Demand_Type,(char *)&meter_data[0],3,uart_len1);
-							//On_Demand_type_buff(On_Demand_Type,&meter_data[0]);
-							On_Demand_ID = 0;
+							MAA_flag = STATUS_REGISTRATION_COMPLETE;
+							log_info("Send power on eventnotification");
+							Power_On_Event_Log_Return(&pt[0]);//回傳負電資料
+							NOT_COMPLETELY_POWER_OFF = 0;
+							printf_off = PRINTFCLOSE;
+							
 						}
 						
-						else
-						{
-							printf("\nERROR COMMAND2\n");
-						}
-						CONTINUE_BUSY = 0;
-						ELS61_MESSAGE_LOCK=0;
-						Resume_index = 1;
 					}
-					if((MAA_flag == STATUS_SENT_ACK || NOT_COMPLETELY_POWER_OFF == 1))
-					{
-						MAA_flag = STATUS_REGISTRATION_COMPLETE;
-						log_info("Send power on eventnotification");
-						Power_On_Event_Log_Return(&pt[0]);//回傳負電資料
-						NOT_COMPLETELY_POWER_OFF = 0;
-						printf_off = PRINTFCLOSE;
-						
+					if(meter_data[3] == 0x27)
+					{	
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv_h[8+i] = meter_data[14+ex_byte+i];
+			
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[18+ex_byte+ct_len+i];
+				
+						udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
 					}
+					break;
 					
-				}
-				if(meter_data[3] == 0x27)
-				{	
+				case 21://SET_RES
+					if ((unsigned char)meter_data[12] >128)
+						ex_byte = meter_data[12] &0x0F;
+					else
+						ex_byte = 0;
+
+					if (ex_byte == 2)
+						ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
+					else
+						ct_len = meter_data[12+ex_byte] - 17;
+				
 					// Replace IV
 					for (i=0; i<4; i++)
-						tpc_s_iv_h[8+i] = meter_data[14+ex_byte+i];
-		
+						tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
+			
 					// Replace Tag
 					for (i=0; i<12; i++)
 						tag[i] = meter_data[18+ex_byte+ct_len+i];
-			
-					udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
-				}
-				break;
 				
-			case 21://SET_RES
-				if ((unsigned char)meter_data[12] >128)
-					ex_byte = meter_data[12] &0x0F;
-				else
-					ex_byte = 0;
+					udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
+					SETACTION++;
+					Refuse_Command = 0;
+						//0615//bob
+					if(pt[0] == 0xC5 && pt[3] == 0 && SET_TOU_C2_Start != 0 && SET_TOU_C2_Start <= saveSETdata[0]/*0620*/ )//tou_c2 ok
+					{//0617
+						printf("\n\ragain\n\r");
+						Set_TOU_C2(SET_TOU_C2_Start);
+					}
+					else if(pt[0] == 0xC5 && pt[3] == 0 && SET_TOU_C2_Start > saveSETdata[0]/*0620*/)//tou_c2 last, ok sent ack
+					{
+						printf("\n\rSET_TOU_C2 OK!!!!\n\r");
+						SET_TOU_C2_Start=0;
+						SETdata_index=0;
+						memset(saveSETdata,0,sizeof(saveSETdata));
+						udf_Rafael_data(TASK_ID,0xB2,(char *)&meter_data[0],3,uart_len1);//打包給4g
+					}
+					else if(pt[0] == 0xC5 && pt[3] != 0 && SET_TOU_C2_Start != 0)//tou_c2 ok
+					{					
+						printf("\n\rSET_TOU_C2 errrrrrr!!!!\n\r");
+						udf_Rafael_data(TASK_ID,0xB2,(char *)&meter_data[0],3,uart_len1);//0717
 
-				if (ex_byte == 2)
-					ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
-				else
-					ct_len = meter_data[12+ex_byte] - 17;
-			
-				// Replace IV
-				for (i=0; i<4; i++)
-					tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
-		
-				// Replace Tag
-				for (i=0; i<12; i++)
-					tag[i] = meter_data[18+ex_byte+ct_len+i];
-			
-				udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
-				SETACTION++;
-				Refuse_Command = 0;
+						SET_TOU_C2_Start=0;
+						SETdata_index=0;
+						memset(saveSETdata,0,sizeof(saveSETdata));
+					}
 					//0615//bob
-				if(pt[0] == 0xC5 && pt[3] == 0 && SET_TOU_C2_Start != 0 && SET_TOU_C2_Start <= saveSETdata[0]/*0620*/ )//tou_c2 ok
-				{//0617
-					printf("\n\ragain\n\r");
-					Set_TOU_C2(SET_TOU_C2_Start);
-				}
-				else if(pt[0] == 0xC5 && pt[3] == 0 && SET_TOU_C2_Start > saveSETdata[0]/*0620*/)//tou_c2 last, ok sent ack
-				{
-					printf("\n\rSET_TOU_C2 OK!!!!\n\r");
-					SET_TOU_C2_Start=0;
-					SETdata_index=0;
-					memset(saveSETdata,0,sizeof(saveSETdata));
-					udf_Rafael_data(TASK_ID,0xB2,(char *)&meter_data[0],3,uart_len1);//打包給4g
-				}
-				else if(pt[0] == 0xC5 && pt[3] != 0 && SET_TOU_C2_Start != 0)//tou_c2 ok
-				{					
-					printf("\n\rSET_TOU_C2 errrrrrr!!!!\n\r");
-					udf_Rafael_data(TASK_ID,0xB2,(char *)&meter_data[0],3,uart_len1);//0717
-
-					SET_TOU_C2_Start=0;
-					SETdata_index=0;
-					memset(saveSETdata,0,sizeof(saveSETdata));
-				}
-				//0615//bob
-				//0617//bob
-				if(pt[0] == 0xC5 && pt[3] == 0 && SET_TOU_C1_INDEX == 1)//tou_c1 last, ok sent ack
-				{//SET_TOU_C1_INDEX
-					printf("\n\rSET_TOU_C1 OK!!!!\n\r");
-					SET_TOU_C1_INDEX=0;
-					udf_Rafael_data(TASK_ID,0xB1,(char *)&meter_data[0],3,meter_data[2]+2);//打包給4g
-				}
-				else	if(pt[0] == 0xC5 && pt[3] != 0 && SET_TOU_C1_INDEX == 1)//tou_c1 error
-				{
-					printf("\n\rSET_TOU_C1 error!!!!\n\r");
-					SET_TOU_C1_INDEX=0;
-					udf_Rafael_data(TASK_ID,0xB1,(char *)&meter_data[0],3,meter_data[2]+2);//打包給4g
-				}
-				//0617//bob
-				//0621
-				if(pt[0] == 0xC5 && pt[3] == 0 && SET_TIME_C0_INDEX == 1)//set time
-				{//SET_TOU_C1_INDEX
-					printf("\n\rSET_TIME_C0_INDEX OK!!!!\n\r");
-					SET_TIME_C0_INDEX=0;
-					udf_Rafael_data(TASK_ID,0xB0,(char *)&meter_data[0],3,uart_len1);//打包給4g
-				}
-				else	if(pt[0] == 0xC5 && pt[3] != 0 && SET_TIME_C0_INDEX == 1)
-				{
-					printf("\n\rSET_TIME_C0_INDEX error!!!!\n\r");
-					SET_TIME_C0_INDEX=0;
-					udf_Rafael_data(TASK_ID,0xB0,(char *)&meter_data[0],3,uart_len1);//打包給4g
-				}
-				//0621
-				if(	pt[3] != 0  && pt[0] == 0xC5 && SQBsetStart == 1)//error
-				{
-					SQBrespone(0x1B,&meter_data[0] );
-					SQBsettingNUM = 0xFF;//break 
-					SQBsetStart = 0;
-					
-					SETQBtmp = 1;
-					HANDSQB = 0;
-					memset( saveSETdata   ,0,sizeof(saveSETdata));
-			//		memset( SaveSETheader ,0,sizeof(SaveSETheader));//bob
-				}
-
-				if(SETACTION != 0 && hitHANDguN == 1)
-					set_Test();
-				break;
-				
-			case 3:
-				printf("GET Alarm\n\r");
-				udf_Alarm_Register1();
-				break;
-			case 99://ACTION_RES
-				printf("GET Action_res\n\r");
-				if(Auto_Reading == 1)
-				{
-					auto_read_loadprofile = 0;
-					auto_read_Midnight = 0;
-					auto_read_ALT  = 0;
-					Auto_Reading = 0;
-				}
-				if(POWERON_Restart == 1)	//0205 matt
-					POWERON_Restart =0;
-				if ((unsigned char)meter_data[12] >128)
-					ex_byte = meter_data[12] &0x0F;
-				else
-					ex_byte = 0;
-
-				if (ex_byte == 2)
-					ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
-				else
-					ct_len = meter_data[12+ex_byte] - 17;
-			
-				// Replace IV
-				for (i=0; i<4; i++)
-					tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
-		
-				// Replace Tag
-				for (i=0; i<12; i++)
-					tag[i] = meter_data[18+ex_byte+ct_len+i];
-			
-				udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
-				udf_Rafael_data(TASK_ID,19,(char *)&meter_data[0],3,uart_len1);
-				//On_Demand_type_buff(0x19,&meter_data[0]);//20191104
-				break;	
-			case 33://Error
-				if(MAA_flag == STATUS_NOT_OBTAINED_KEY && sst_flag == 1)
-				{
-					//NVIC_SystemReset(); // 0211 matt
-					printf("Key_Error or SST Fail\n\r");
-					//udf_Rafael_data(TASK_ID,1,(char *)&ack_buff[0],3,1);
-			
-					RESTART_FLAG = 1; 		// key error 1hr restart 0211 matt
-				}
-				if(TPC_GUK_FLAG == 1 || TPC_AK_FLAG == 1 || TPC_MK_FLAG == 1)
-				{
-					TPC_GUK_FLAG = 0;
-					TPC_AK_FLAG = 0;
-					TPC_MK_FLAG = 0;
-				}
-				if(POWERON_Restart == 1)	//0205 matt
-				{
-					log_info("POWERON_Restart");
-					printf("NVIC_SystemReset:4\n\r");
-					NVIC_SystemReset();
-				}
-				
-				if(MAA_flag == STATUS_REGISTRATION_COMPLETE)
-				{
-					Refuse_Command ++;
-					if(CONTINUE_BUSY == 1 || ELS61_MESSAGE_LOCK == 1)
-					{
-						CONTINUE_BUSY = 0;
-						ELS61_MESSAGE_LOCK = 0;
+					//0617//bob
+					if(pt[0] == 0xC5 && pt[3] == 0 && SET_TOU_C1_INDEX == 1)//tou_c1 last, ok sent ack
+					{//SET_TOU_C1_INDEX
+						printf("\n\rSET_TOU_C1 OK!!!!\n\r");
+						SET_TOU_C1_INDEX=0;
+						udf_Rafael_data(TASK_ID,0xB1,(char *)&meter_data[0],3,meter_data[2]+2);//打包給4g
 					}
-					
-					if(Refuse_Command >= 3)
+					else	if(pt[0] == 0xC5 && pt[3] != 0 && SET_TOU_C1_INDEX == 1)//tou_c1 error
 					{
-						log_info("Refuse_Command Reset");
-						printf("NVIC_SystemReset:5\n\r");
-						NVIC_SystemReset(); 
+						printf("\n\rSET_TOU_C1 error!!!!\n\r");
+						SET_TOU_C1_INDEX=0;
+						udf_Rafael_data(TASK_ID,0xB1,(char *)&meter_data[0],3,meter_data[2]+2);//打包給4g
 					}
+					//0617//bob
+					//0621
+					if(pt[0] == 0xC5 && pt[3] == 0 && SET_TIME_C0_INDEX == 1)//set time
+					{//SET_TOU_C1_INDEX
+						printf("\n\rSET_TIME_C0_INDEX OK!!!!\n\r");
+						SET_TIME_C0_INDEX=0;
+						udf_Rafael_data(TASK_ID,0xB0,(char *)&meter_data[0],3,uart_len1);//打包給4g
+					}
+					else	if(pt[0] == 0xC5 && pt[3] != 0 && SET_TIME_C0_INDEX == 1)
+					{
+						printf("\n\rSET_TIME_C0_INDEX error!!!!\n\r");
+						SET_TIME_C0_INDEX=0;
+						udf_Rafael_data(TASK_ID,0xB0,(char *)&meter_data[0],3,uart_len1);//打包給4g
+					}
+					//0621
+					if(	pt[3] != 0  && pt[0] == 0xC5 && SQBsetStart == 1)//error
+					{
+						SQBrespone(0x1B,&meter_data[0] );
+						SQBsettingNUM = 0xFF;//break 
+						SQBsetStart = 0;
+						
+						SETQBtmp = 1;
+						HANDSQB = 0;
+						memset( saveSETdata   ,0,sizeof(saveSETdata));
+				//		memset( SaveSETheader ,0,sizeof(SaveSETheader));//bob
+					}
+
+					if(SETACTION != 0 && hitHANDguN == 1)
+						set_Test();
+					break;
 					
-					udf_Send_DISC(2);
-				}
-			break;
-			case 12://EVENT NOTIFICATION  
-				if(meter_data[3] == 0x27)
-				{	
+				case 3:
+					printf("GET Alarm\n\r");
+					udf_Alarm_Register1();
+					break;
+				case 99://ACTION_RES
+					printf("GET Action_res\n\r");
+					if(Auto_Reading == 1)
+					{
+						auto_read_loadprofile = 0;
+						auto_read_Midnight = 0;
+						auto_read_ALT  = 0;
+						Auto_Reading = 0;
+					}
+					if(POWERON_Restart == 1)	//0205 matt
+						POWERON_Restart =0;
+					if ((unsigned char)meter_data[12] >128)
+						ex_byte = meter_data[12] &0x0F;
+					else
+						ex_byte = 0;
+
+					if (ex_byte == 2)
+						ct_len = (meter_data[11+ex_byte] *256) + meter_data[12+ex_byte] - 17;
+					else
+						ct_len = meter_data[12+ex_byte] - 17;
+				
 					// Replace IV
 					for (i=0; i<4; i++)
-						tpc_s_iv_h[8+i] = meter_data[14+i];
-		
+						tpc_s_iv[8+i] = meter_data[14+ex_byte+i];
+			
 					// Replace Tag
 					for (i=0; i<12; i++)
-						tag[i] = meter_data[45+i];
-					printf("\r\nGET Event Notification\r\n");
-					Event_Notification=1;
-					MC_done = 1;
-					udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[18], tag, &pt[0], 27, 17);
-				}
-				if(AUTO_AA == 1)
-				{
-					udf_Send_DISC(2);
-				}
+						tag[i] = meter_data[18+ex_byte+ct_len+i];
+				
+					udf_AES_GCM_Decrypt(tpc_dk, tpc_gcm_ak, tpc_s_iv, (uint8_t *)&meter_data[18+ex_byte], tag, &pt[0], ct_len, 17);
+					udf_Rafael_data(TASK_ID,19,(char *)&meter_data[0],3,uart_len1);
+					//On_Demand_type_buff(0x19,&meter_data[0]);//20191104
+					break;	
+				case 33://Error
+					if(MAA_flag == STATUS_NOT_OBTAINED_KEY && sst_flag == 1)
+					{
+						//NVIC_SystemReset(); // 0211 matt
+						printf("Key_Error or SST Fail\n\r");
+						//udf_Rafael_data(TASK_ID,1,(char *)&ack_buff[0],3,1);
+				
+						RESTART_FLAG = 1; 		// key error 1hr restart 0211 matt
+					}
+					if(TPC_GUK_FLAG == 1 || TPC_AK_FLAG == 1 || TPC_MK_FLAG == 1)
+					{
+						TPC_GUK_FLAG = 0;
+						TPC_AK_FLAG = 0;
+						TPC_MK_FLAG = 0;
+					}
+					if(POWERON_Restart == 1)	//0205 matt
+					{
+						log_info("POWERON_Restart");
+						printf("NVIC_SystemReset:4\n\r");
+						NVIC_SystemReset();
+					}
+					
+					if(MAA_flag == STATUS_REGISTRATION_COMPLETE)
+					{
+						Refuse_Command ++;
+						if(CONTINUE_BUSY == 1 || ELS61_MESSAGE_LOCK == 1)
+						{
+							CONTINUE_BUSY = 0;
+							ELS61_MESSAGE_LOCK = 0;
+						}
+						
+						if(Refuse_Command >= 3)
+						{
+							log_info("Refuse_Command Reset");
+							printf("NVIC_SystemReset:5\n\r");
+							NVIC_SystemReset(); 
+						}
+						
+						udf_Send_DISC(2);
+					}
 				break;
-			case 88:
-				udf_Send_SNRM(2);	
-				DISC_FLAG = 0;
-				break;
-			default:
-				break;	
+				case 12://EVENT NOTIFICATION  
+					if(meter_data[3] == 0x27)
+					{	
+						// Replace IV
+						for (i=0; i<4; i++)
+							tpc_s_iv_h[8+i] = meter_data[14+i];
+			
+						// Replace Tag
+						for (i=0; i<12; i++)
+							tag[i] = meter_data[45+i];
+						printf("\r\nGET Event Notification\r\n");
+						Event_Notification=1;
+						MC_done = 1;
+						udf_AES_GCM_Decrypt(tpc_guk, tpc_gcm_ak, tpc_s_iv_h, (uint8_t *)&meter_data[18], tag, &pt[0], 27, 17);
+					}
+					if(AUTO_AA == 1)
+					{
+						udf_Send_DISC(2);
+					}
+					break;
+				case 88:
+					udf_Send_SNRM(2);	
+					DISC_FLAG = 0;
+					break;
+				default:
+					break;	
+			}
+			
 		}
-		
+		else
+	  {
+			if (EVK_BOARDCAST_READ_FLAG)
+			{
+					log_info("evk boardcast");
+					memcpy(evk_boardcastbuffer, meter_data, data_len);
+	//                EVK_READ_FLAG = EVK_NOT_READ;
+			}
+			else
+			{
+				log_info("evk unicast send");
+				evk_buffer_length = ((meter_data[1] - 0xA0) << 8) + meter_data[2] + 2;
+				log_info("evk_buffer_length = %d, data_len = %d", evk_buffer_length, data_len);
+				udf_Rafael_Evkdata((char *)&meter_data[0], 0xD1,evk_buffer_length);
+	//              EVK_READ_FLAG = EVK_NOT_READ;
+			}
+	  } 
 		gettime_flag=0;
 	}
 }
@@ -2990,7 +3017,9 @@ void udf_UART7_Process(void)
 {
 	int i=0,j=0,virtual_len = 0;
 	char recv_c;
-
+	uint8_t evk_br[4]  = {0xff, 0xff, 0xff, 0xff};
+	uint8_t close_buffer[4] = {0xfa,0xfb,0xfc,0xfd};
+	uint8_t close_bufferack[5] = {0xfa,0xfb,0xfc,0xfd,0x01};
 	unsigned char timeobis[9] ={8,0,0,1,0,0,255,2,0};
 	uint8_t ipv6_len = 0;
 	uint8_t Ackcheck = 1;
@@ -3016,6 +3045,10 @@ void udf_UART7_Process(void)
 			{
 				Ackcheck = 2;
 			}
+			else if(uart_read_data7[1]== 0x00 && uart_read_data7[6]== 0xD2 )//Evk addr
+			{
+				Ackcheck = 3;
+			}
 		}
 
 		if(printf_off == PRINTFOPEN)
@@ -3024,6 +3057,8 @@ void udf_UART7_Process(void)
 				log_info("==== Send to RM ack check =====");
 			else if(Ackcheck == 1)
 				log_info("========= Setting ack =========");
+			else if(Ackcheck == 3)
+				log_info("========= evk ack =========");
 			else
 				log_info("===================================== RM Receive =====================================");
 			for (i=0; i<uart_len7; i++)
@@ -3033,7 +3068,7 @@ void udf_UART7_Process(void)
 					
 			}
 			printf("\n\r");
-			if(Ackcheck == 2 || Ackcheck == 1)
+			if(Ackcheck == 2 || Ackcheck == 1 || Ackcheck == 3)
 				log_info("===============================");				
 			else
 				log_info("======================================================================================");		
@@ -3054,6 +3089,40 @@ void udf_UART7_Process(void)
 					bootupcount++;
 					SETTING_FLAG = 0;
 				}
+				else if(uart_read_data7[1] == 0xD2)//evk read 
+				{
+					EVKREADSTART = (uint64_t)now_time + RTC_CNT;
+					EVK_READ_FLAG = EVK_READ_START;
+					udf_Rafael_Evkdata((char *)&evk_addr[0],0xD0,8);
+					if (memcmp(evk_br, &uart_read_data7[4], 4) == 0)// evk broadcast
+					{
+							log_info("Evk boardcast");
+							EVK_BOARDCAST_READ_FLAG = EVK_READ_BOARDCAST_START;
+							for (i = 0; i < uart_read_data7[2] - 2; i++)
+							{
+								USART_SendData(USART1, uart_read_data7[i+4]);
+								while (!(USART1->STS & USART_FLAG_TXE));
+							}
+					}
+					else if(memcmp(close_buffer, &uart_read_data7[4], 4) == 0)//alone evk
+					{
+						log_info("EVK COMMAND CLOSE");
+						EVK_READ_FLAG = EVK_NOT_READ;
+						log_info("EVK_READ_FLAG = %d",EVK_READ_FLAG);
+						close_bufferack[4] =  EVK_READ_FLAG;
+						udf_Rafael_Evkdata((char *)&close_bufferack[0],0xD1,5);
+					}
+					else
+					{
+							for (i = 0; i < uart_read_data7[2] - 2; i++)
+							{
+								USART_SendData(USART1, uart_read_data7[i+4]);
+								while (!(USART1->STS & USART_FLAG_TXE));
+							}
+					}
+					
+				}
+				
 				else if(uart_read_data7[1] == 0x00 && uart_read_data7[2] == 0x02 && uart_read_data7[3] == 0x90)//設定流水號
 				{		
 					send_Rafael_command((char *)&Configuration_Page[2], 0x91, 10);
@@ -10135,6 +10204,37 @@ void send_Rafael_command(char *command_data,u8 Rafael_command,u16 command_len)
 	}
 	memset(Rafael_data, 0, sizeof(Rafael_data));
 	
+}
+
+void udf_Rafael_Evkdata(char *meter_data,u8 Rafael_command,u16 meter_len)
+{
+	char Rafael_data[1000],recv_c;
+	int i = 0,Rafael_datalen = 0;
+	
+	//total len
+	Rafael_datalen = 2 + meter_len; 
+	
+	//header
+	Rafael_data[0] = 0x93;
+	
+	//data len (Rafael_command~checksum)
+	Rafael_data[1] = Rafael_datalen/256;
+	Rafael_data[2] = Rafael_datalen%256;
+	
+	//Rafael type
+	Rafael_data[3] = Rafael_command;
+		
+	for(i = 0; i < meter_len; i++)
+		Rafael_data[i+4] = meter_data[i];
+	
+	Rafael_data[meter_len + 5] = calculate_checksum((char *)&Rafael_data[0],(Rafael_datalen-1));
+	IWDG_ReloadCounter();
+	for(i=0;i<Rafael_datalen;i++)
+	{
+		recv_c=Rafael_data[i];
+		USART_SendData(UART7, recv_c);
+		while(!(UART7->STS & USART_FLAG_TXE));
+	}
 }
 
 

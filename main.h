@@ -20,7 +20,9 @@
 #define STATUS_REGISTRATION_COMPLETE 3 // Status indicating the registration process is complete
 #define  OPEN  1
 #define  CLOSE 0
-
+#define EVK_READ_BOARDCAST_START 1
+#define EVK_READ_START      1
+#define EVK_NOT_READ        0
 
 
 void udf_Check_USART1_IT(void);
@@ -116,3 +118,5 @@ extern uint8_t UART7Errordebug;
 void WriteFlashData_Word(uint32_t flashAddress, unsigned char *data, uint16_t dataLength);
 void ReadFlashData_Word(uint32_t ReadAddress, uint8_t *dest_Data, uint32_t num);
 extern uint8_t ReadFlash_DEBUG ;
+extern uint8_t EVK_READ_FLAG;
+extern uint8_t EVK_BOARDCAST_READ_FLAG;
