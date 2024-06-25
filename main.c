@@ -628,8 +628,10 @@ uint8_t EVK_READ_FLAG = 0;
 uint8_t EVK_BOARDCAST_READ_FLAG = 0;
 void udf_Rafael_Evkdata(char *meter_data,u8 Rafael_command,u16 meter_len);
 static uint8_t evk_addr[8] = {0xff, 0xff, 0xee, 0xee, 0xaa, 0xbb, 0xcc, 0xdd};
+//static uint8_t evk_addr[8] = {0xDD, 0xCC, 0xBB, 0xAA, 0xEE, 0xEE, 0xFF, 0xFF};
 static char evk_boardcastbuffer[1000];
-uint64_t EVKREADSTART = 0;
+uint64_t EVKREADSTART;
+uint64_t EVK_Broadcast_delaysend_start;
 //////////////////////////////////////////////////
 #define SCB_VTOR_ADDRESS 0xE000ED08  
 #define APP_START_ADDRESS 0x08004000 
@@ -2670,7 +2672,7 @@ void udf_USART3_Process(void)
 									ipv6check++;
 								}
 							}
-							if(ipv6check == ipv6_length)//§PÂ_ipv6¬O§_¥¿½T
+							if(ipv6check == ipv6_length && EVK_READ_FLAG != EVK_READ_START)//§PÂ_ipv6¬O§_¥¿½T
 							{
 								if(recvbuf[ipv6_len + 12]  == 0x20)
 								{
@@ -2696,7 +2698,8 @@ void udf_USART3_Process(void)
 								SET_TIME_C0_INDEX = 1;//0714
 								udf_Set_Transmit(timeobis,&recvbuf[ipv6_len+15],13,0,0);		//0617	
 							}
-							else
+							
+							else if(ipv6check != ipv6_length)
 							{
 								printf("AM1 command\n\r");
 //							ELS61_Message_Queue(recvbuf,cavli_commandLength+13, 1);
@@ -2720,7 +2723,15 @@ void udf_USART3_Process(void)
 								}
 								memset(recvbuf,0x00,1500);
 							}
-						}							
+							else
+							{
+								if( EVK_READ_FLAG == EVK_READ_START && ipv6check == ipv6_length)
+								{
+									log_info("EVK MODE");
+								}
+							}
+						}
+						
 					}
 					else if(recvbuf[ipv6_len + 12]  == 0xFF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFD)
 					{
@@ -3045,7 +3056,7 @@ void udf_UART7_Process(void)
 			{
 				Ackcheck = 2;
 			}
-			else if(uart_read_data7[1]== 0x00 && uart_read_data7[6]== 0xD2 )//Evk addr
+			else if(uart_read_data7[1]== 0x00 && (uart_read_data7[3]== 0xD2 || uart_read_data7[3]== 0xD3 || uart_read_data7[3]== 0xD0))//Evk addr
 			{
 				Ackcheck = 3;
 			}
@@ -3058,7 +3069,7 @@ void udf_UART7_Process(void)
 			else if(Ackcheck == 1)
 				log_info("========= Setting ack =========");
 			else if(Ackcheck == 3)
-				log_info("========= evk ack =========");
+				log_info("========= evk command =========");
 			else
 				log_info("===================================== RM Receive =====================================");
 			for (i=0; i<uart_len7; i++)
@@ -3089,11 +3100,15 @@ void udf_UART7_Process(void)
 					bootupcount++;
 					SETTING_FLAG = 0;
 				}
-				else if(uart_read_data7[1] == 0xD2)//evk read 
+				else if(uart_read_data7[3] == 0xD2)//evk address
+				{
+					memcpy(evk_addr,&uart_read_data7[4],8);
+					udf_Rafael_Evkdata((char *)&evk_addr[0],0xD0,8);
+				}
+				else if(uart_read_data7[3] == 0xD3)//evk read
 				{
 					EVKREADSTART = (uint64_t)now_time + RTC_CNT;
 					EVK_READ_FLAG = EVK_READ_START;
-					udf_Rafael_Evkdata((char *)&evk_addr[0],0xD0,8);
 					if (memcmp(evk_br, &uart_read_data7[4], 4) == 0)// evk broadcast
 					{
 							log_info("Evk boardcast");
@@ -10212,8 +10227,7 @@ void udf_Rafael_Evkdata(char *meter_data,u8 Rafael_command,u16 meter_len)
 	int i = 0,Rafael_datalen = 0;
 	
 	//total len
-	Rafael_datalen = 2 + meter_len; 
-	
+	Rafael_datalen = 2 + meter_len;  
 	//header
 	Rafael_data[0] = 0x93;
 	
@@ -10227,9 +10241,16 @@ void udf_Rafael_Evkdata(char *meter_data,u8 Rafael_command,u16 meter_len)
 	for(i = 0; i < meter_len; i++)
 		Rafael_data[i+4] = meter_data[i];
 	
-	Rafael_data[meter_len + 5] = calculate_checksum((char *)&Rafael_data[0],(Rafael_datalen-1));
+	Rafael_data[meter_len + 4] = calculate_checksum((char *)&Rafael_data[0],(Rafael_datalen+2));
 	IWDG_ReloadCounter();
-	for(i=0;i<Rafael_datalen;i++)
+
+	log_info("========= send evk =========");
+	for(i=0;i<meter_len + 5;i++)
+	{
+		printf("%02X ",Rafael_data[i]);	
+	}
+	log_info("\n\r============================");
+	for(i=0;i<meter_len + 5;i++)
 	{
 		recv_c=Rafael_data[i];
 		USART_SendData(UART7, recv_c);
@@ -11188,6 +11209,7 @@ void flag_based_time_counting_funtion(void)
 	uint64_t  uart7Initializationend,ChangeLeaderEnd,ResetRFEnd;
 	uint64_t  Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,CAVLI_Abnormal_State_timeout,RegisterTIMEOUT;
 	uint64_t  RT581_state_checkEND,CSQ_Endtime;
+	uint64_t  EVKREADEND;
 	if(RegisterFlag && First_Count)
 	{
 		RegisterTIMEOUT = (uint64_t)now_time + RTC_CNT;
@@ -11540,6 +11562,17 @@ void flag_based_time_counting_funtion(void)
 		{
 			log_info("CSQ Timeout");
 			Flag_CSQ = 0;
+		}
+	}
+	
+	if(EVK_READ_FLAG)
+	{
+		EVKREADEND = (uint64_t )now_time + RTC_CNT;
+		hoursElapsed = difftime(EVKREADEND, EVKREADSTART) / 200;
+		if(hoursElapsed >= 1.0)
+		{
+			log_info("EVK read mode off");
+			EVK_READ_FLAG = EVK_NOT_READ;
 		}
 	}
 	
@@ -11994,7 +12027,7 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 							ipv6check++;
 						}
 					}
-					if(ipv6check == ipv6_length)//§PÂ_ipv6¬O§_¥¿½T
+					if(ipv6check == ipv6_length && EVK_READ_FLAG != EVK_READ_START)//§PÂ_ipv6¬O§_¥¿½T
 					{
 						ipv6_len = recvbuf[11];//0617
 							ipv6check = 0;
@@ -12140,7 +12173,7 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 							}
 						}
 						
-					else
+					else if(ipv6check != ipv6_length)
 					{
 						printf("AM1 command\n\r");
 //							ELS61_Message_Queue(recvbuf,cavli_commandLength+13, 1);
@@ -12163,6 +12196,13 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 							while(!(UART7->STS & USART_FLAG_TXE));
 						}
 						memset(recvbuf,0x00,1500);
+					}
+					else
+					{
+						if( EVK_READ_FLAG == EVK_READ_START && ipv6check == ipv6_length)
+						{
+							log_info("EVK MODE");
+						}
 					}
 				}
 			}
@@ -12604,6 +12644,8 @@ void BroadcastsendFuntion(void)
 {
 	double hoursElapsed;
 	uint64_t Broadcast_delaysend_end;
+	uint64_t EVK_Broadcast_delaysend_end;
+	uint16_t evk_buffer_length;
 	int denominator1 = 0;
 
 	if(Broadcast_flag == 1)
@@ -12635,6 +12677,21 @@ void BroadcastsendFuntion(void)
 			
 		}
 	}
+	else if(EVK_BOARDCAST_READ_FLAG == EVK_READ_BOARDCAST_START)
+	{
+		if((denominator%Broadcastmeterdelay) == 0 )
+			denominator1 = (denominator%Broadcastmeterdelay)+1;
+		else 
+			denominator1 = (denominator%Broadcastmeterdelay);
+		EVK_Broadcast_delaysend_end  = (uint64_t)now_time + RTC_CNT;
+		hoursElapsed = difftime(EVK_Broadcast_delaysend_end, EVK_Broadcast_delaysend_start) / denominator1;
+		if(hoursElapsed >= 1.0)
+		{
+			evk_buffer_length = ((evk_boardcastbuffer[1] - 0xA0) << 8) + evk_boardcastbuffer[2] + 2;
+			udf_Rafael_Evkdata(evk_boardcastbuffer,0xD1,evk_buffer_length);
+			EVK_BOARDCAST_READ_FLAG = EVK_NOT_READ;
+		}
+	}
 }
 
 void flag_status(void)
@@ -12645,6 +12702,8 @@ void flag_status(void)
 	uint64_t  OTA_FCtype_ENDTIME,OTA_ENDTIME;
 	uint64_t  OTA_CHECK_RT581_IDLE_EndTime,CSQ_Endtime;
 	uint64_t OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
+	uint64_t EVKREADEND;
+	uint64_t EVK_Broadcast_delaysend_end;
 	CustomTm p = {0};
 	double countdown = 0;
 
@@ -13353,6 +13412,26 @@ void flag_status(void)
 		}
 		log_info("===================================================\r\n");		
 	}
+	if (EVK_READ_FLAG || EVK_BOARDCAST_READ_FLAG)
+	{
+			log_info("================= EVK READ ========================");
+			if (EVK_READ_FLAG)
+			{
+					log_info("EVK_READ_FLAG                                   :      EVK_READ_START ");
+					EVKREADEND = (uint64_t)now_time + RTC_CNT;
+					countdown = 200 - (EVKREADEND - EVKREADSTART);
+					countdown = countdown < 0 ? 0 : countdown;
+					log_info("Remaining time until EVK_READ_FLAG              :      %-6d      (s)", (int)countdown);
+			}
+			if (EVK_BOARDCAST_READ_FLAG)
+			{
+					log_info("EVK_BOARDCAST_READ_FLAG                         :      %-6d ", EVK_BOARDCAST_READ_FLAG);
+					countdown = (denominator%Broadcastmeterdelay) - (EVK_Broadcast_delaysend_end - EVK_Broadcast_delaysend_start);
+					countdown = countdown < 0 ? 0 : countdown;
+					log_info("Remaining time until EVK_BOARDCAST_READ_FLAG    :      %-6d      (s)", (int)countdown);
+			}
+			log_info("===================================================\r\n");
+	}
 	if(receivebusyflag || sendrfbusyflag || sendels61busyflag || On_Demand_Reading_Type || CONTINUE_BUSY || Broadcast_flag || ResetRF_Flag || Socket_CONNECT || 
 		_CavliSendStatus == _BUSY || Cavli_Send == CIPSEND || Cavli_Send == CIPCLOSE || RegisterFlag || _CavliBootSteps == Cavli_Preliminary_Work_Completed )
 	{
@@ -13513,6 +13592,21 @@ void flag_status(void)
 			countdown = (CSQ_Endtime - CSQ_Starttime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("Flag_CSQ                      :%-21d Timeout                = %-10d Registercount             = %d", Flag_CSQ, 30,(int)countdown);
+		}
+		if (EVK_READ_FLAG)
+		{
+				EVKREADEND= (uint64_t)now_time + RTC_CNT;
+				countdown = (EVKREADEND - EVKREADSTART);
+				countdown = countdown < 0 ? 0 : countdown;
+		  	
+				log_info("EVK_READ_FLAG                 :%-21d Timeout                = %-10d evkreadcount              = %d", EVK_READ_FLAG, 200, (int)countdown);
+		}
+		if (EVK_BOARDCAST_READ_FLAG)
+		{
+				EVK_Broadcast_delaysend_end = (uint64_t)now_time + RTC_CNT;
+				countdown = (EVK_Broadcast_delaysend_end - EVK_Broadcast_delaysend_start);
+				countdown = countdown < 0 ? 0 : countdown;
+				log_info("EVK_BOARDCAST_READ_FLAG       :%-21d Timeout                = %-10d evkboardcastcount         = %d", EVK_BOARDCAST_READ_FLAG, (denominator%Broadcastmeterdelay), (int)countdown);
 		}
 	//	log_info("flag_Power_Off                :%-3d LastpSend              = %-10d LastpSendCount         = %d", flag_Power_Off, (denominator % 11), (int)countdown);
 	//	log_info("NOT_COMPLETELY_POWER_OFF      :%-3d GetPoweronevent        = %-10d PowerOnCount           = %d", NOT_COMPLETELY_POWER_OFF, 10, (int)countdown);

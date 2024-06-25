@@ -253,6 +253,7 @@ Section Cross References
     main.o(i.BroadcastsendFuntion) refers to difftime.o(i.__hardfp_difftime) for __hardfp_difftime
     main.o(i.BroadcastsendFuntion) refers to ddiv.o(.text) for __aeabi_ddiv
     main.o(i.BroadcastsendFuntion) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    main.o(i.BroadcastsendFuntion) refers to main.o(i.udf_Rafael_Evkdata) for udf_Rafael_Evkdata
     main.o(i.BroadcastsendFuntion) refers to printf8.o(i.__0printf$8) for __2printf
     main.o(i.BroadcastsendFuntion) refers to memcpya.o(.text) for __aeabi_memcpy
     main.o(i.BroadcastsendFuntion) refers to memseta.o(.text) for __aeabi_memclr
@@ -1023,6 +1024,7 @@ Section Cross References
     main.o(i.udf_RF_atcmd) refers to at32f4xx_usart.o(i.USART_SendData) for USART_SendData
     main.o(i.udf_Rafael_Evkdata) refers to main.o(i.calculate_checksum) for calculate_checksum
     main.o(i.udf_Rafael_Evkdata) refers to at32f4xx_iwdg.o(i.IWDG_ReloadCounter) for IWDG_ReloadCounter
+    main.o(i.udf_Rafael_Evkdata) refers to printf8.o(i.__0printf$8) for __2printf
     main.o(i.udf_Rafael_Evkdata) refers to at32f4xx_usart.o(i.USART_SendData) for USART_SendData
     main.o(i.udf_Rafael_data) refers to main.o(i.calculate_checksum) for calculate_checksum
     main.o(i.udf_Rafael_data) refers to at32f4xx_iwdg.o(i.IWDG_ReloadCounter) for IWDG_ReloadCounter
@@ -1178,12 +1180,12 @@ Section Cross References
     main.o(i.udf_USART3_Process) refers to main.o(i.udf_Set_Transmit) for udf_Set_Transmit
     main.o(i.udf_USART3_Process) refers to memseta.o(.text) for __aeabi_memclr4
     main.o(i.udf_USART3_Process) refers to memcpya.o(.text) for __aeabi_memcpy
-    main.o(i.udf_USART3_Process) refers to ota.o(i.OTA_SaveFlash) for OTA_SaveFlash
     main.o(i.udf_USART3_Process) refers to main.o(.data) for .data
     main.o(i.udf_USART3_Process) refers to main.o(.bss) for .bss
     main.o(i.udf_USART3_Process) refers to app_cavli.o(.data) for Cavli_Send
     main.o(i.udf_USART3_Process) refers to main.o(.conststring) for .conststring
     main.o(i.udf_USART3_Process) refers to ota.o(.data) for OTASTART
+    main.o(i.udf_USART3_Process) refers to ota.o(i.OTA_SaveFlash) for OTA_SaveFlash
     main.o(i.udf_USART3_Process) refers to main.o(i.udf_Rafael_data) for udf_Rafael_data
     main.o(i.udf_USART3_Process) refers to main.o(i.evaluate_commandAM2) for evaluate_commandAM2
     main.o(i.udf_USART3_Process) refers to app_cavli.o(i.udf_Cavli_Command) for udf_Cavli_Command
@@ -3237,299 +3239,299 @@ Image Symbol Table
     i.Auto_Read_AMobile2                     0x080068f4   Section        0  main.o(i.Auto_Read_AMobile2)
     i.Broadcast_delay                        0x08006b18   Section        0  main.o(i.Broadcast_delay)
     i.BroadcastsendFuntion                   0x08006b8c   Section        0  main.o(i.BroadcastsendFuntion)
-    i.BusFault_Handler                       0x08006ca8   Section        0  at32f4xx_it.o(i.BusFault_Handler)
-    i.CERG_Command_respond                   0x08006cac   Section        0  app_cavli.o(i.CERG_Command_respond)
-    i.CME_Error_Function                     0x08006ecc   Section        0  app_cavli.o(i.CME_Error_Function)
-    i.CRC_COMPUTE                            0x08006f74   Section        0  main.o(i.CRC_COMPUTE)
-    i.CavliPeriodicDetection                 0x08006fe0   Section        0  app_cavli.o(i.CavliPeriodicDetection)
-    i.CavliSendActionFunction                0x08007004   Section        0  app_cavli.o(i.CavliSendActionFunction)
-    i.Cavli_Command_Retry                    0x08007094   Section        0  app_cavli.o(i.Cavli_Command_Retry)
-    i.Change_the_Virtual_Leader_IPv6         0x0800732c   Section        0  main.o(i.Change_the_Virtual_Leader_IPv6)
-    i.Check_Demand_Type                      0x080073a0   Section        0  main.o(i.Check_Demand_Type)
-    i.Check_Meter_Res                        0x080075b0   Section        0  main.o(i.Check_Meter_Res)
-    i.Check_OTA_state                        0x080076a0   Section        0  ota.o(i.Check_OTA_state)
-    i.Crypto_DeInit                          0x0800786c   Section        0  crypto.o(i.Crypto_DeInit)
-    i.DebugMon_Handler                       0x08007874   Section        0  at32f4xx_it.o(i.DebugMon_Handler)
-    i.Delay2                                 0x08007876   Section        0  main.o(i.Delay2)
-    i.EraseFlashAndRetry                     0x080078c4   Section        0  ota.o(i.EraseFlashAndRetry)
-    i.EraseFlashPages                        0x0800797c   Section        0  ota.o(i.EraseFlashPages)
-    i.FLASH_ClearFlag                        0x08007a14   Section        0  at32f4xx_flash.o(i.FLASH_ClearFlag)
-    i.FLASH_ErasePage                        0x08007a30   Section        0  at32f4xx_flash.o(i.FLASH_ErasePage)
-    i.FLASH_GetBank1Status                   0x08007ae4   Section        0  at32f4xx_flash.o(i.FLASH_GetBank1Status)
-    i.FLASH_GetBank2Status                   0x08007b0c   Section        0  at32f4xx_flash.o(i.FLASH_GetBank2Status)
-    i.FLASH_GetBank3Status                   0x08007b34   Section        0  at32f4xx_flash.o(i.FLASH_GetBank3Status)
-    i.FLASH_Lock                             0x08007b60   Section        0  at32f4xx_flash.o(i.FLASH_Lock)
-    i.FLASH_ProgramHalfWord                  0x08007b78   Section        0  at32f4xx_flash.o(i.FLASH_ProgramHalfWord)
-    i.FLASH_ProgramWord                      0x08007c14   Section        0  at32f4xx_flash.o(i.FLASH_ProgramWord)
-    i.FLASH_Unlock                           0x08007cb0   Section        0  at32f4xx_flash.o(i.FLASH_Unlock)
-    i.FLASH_WaitForBank1Process              0x08007ccc   Section        0  at32f4xx_flash.o(i.FLASH_WaitForBank1Process)
-    i.FLASH_WaitForBank2Process              0x08007cec   Section        0  at32f4xx_flash.o(i.FLASH_WaitForBank2Process)
-    i.FLASH_WaitForBank3Process              0x08007d0c   Section        0  at32f4xx_flash.o(i.FLASH_WaitForBank3Process)
-    i.FLASH_WaitForProcess                   0x08007d2c   Section        0  at32f4xx_flash.o(i.FLASH_WaitForProcess)
-    i.FW_MD5Generation                       0x08007d4c   Section        0  ota.o(i.FW_MD5Generation)
-    i.Firewall_Set_Check                     0x08007db4   Section        0  main.o(i.Firewall_Set_Check)
-    i.GPIO_Configuration                     0x08007e10   Section        0  main.o(i.GPIO_Configuration)
-    i.GPIO_Init                              0x08007f18   Section        0  at32f4xx_gpio.o(i.GPIO_Init)
-    i.GPIO_PinsRemapConfig                   0x08007fc0   Section        0  at32f4xx_gpio.o(i.GPIO_PinsRemapConfig)
-    i.GPIO_ReadInputDataBit                  0x0800840c   Section        0  at32f4xx_gpio.o(i.GPIO_ReadInputDataBit)
-    i.GPIO_ResetBits                         0x0800841a   Section        0  at32f4xx_gpio.o(i.GPIO_ResetBits)
-    i.GPIO_SetBits                           0x0800841e   Section        0  at32f4xx_gpio.o(i.GPIO_SetBits)
-    i.Get_Init_METER_ID                      0x08008424   Section        0  main.o(i.Get_Init_METER_ID)
-    i.HardFault_Handler                      0x08008778   Section        0  at32f4xx_it.o(i.HardFault_Handler)
-    i.IWDG_Enable                            0x0800877c   Section        0  at32f4xx_iwdg.o(i.IWDG_Enable)
-    i.IWDG_KeyRegWrite                       0x0800878c   Section        0  at32f4xx_iwdg.o(i.IWDG_KeyRegWrite)
-    i.IWDG_ReloadCounter                     0x08008798   Section        0  at32f4xx_iwdg.o(i.IWDG_ReloadCounter)
-    i.IWDG_SetPrescaler                      0x080087a8   Section        0  at32f4xx_iwdg.o(i.IWDG_SetPrescaler)
-    i.IWDG_SetReload                         0x080087b4   Section        0  at32f4xx_iwdg.o(i.IWDG_SetReload)
-    i.Key_Information                        0x080087c0   Section        0  main.o(i.Key_Information)
-    i.LSE_Enable                             0x08008898   Section        0  main.o(i.LSE_Enable)
-    i.Light_control                          0x080088e8   Section        0  main.o(i.Light_control)
-    i.MD5_Append                             0x0800899c   Section        0  crypto.o(i.MD5_Append)
-    i.MD5_Finish                             0x080089c6   Section        0  crypto.o(i.MD5_Finish)
-    i.MD5_Init                               0x08008a58   Section        0  crypto.o(i.MD5_Init)
-    i.MemManage_Handler                      0x08008a94   Section        0  at32f4xx_it.o(i.MemManage_Handler)
-    i.NMI_Handler                            0x08008a96   Section        0  at32f4xx_it.o(i.NMI_Handler)
-    i.NVIC_Configuration                     0x08008a98   Section        0  main.o(i.NVIC_Configuration)
-    i.NVIC_Init                              0x08008ad8   Section        0  misc.o(i.NVIC_Init)
-    i.NVIC_PriorityGroupConfig               0x08008b3c   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
-    i.NVIC_SetPriority                       0x08008b50   Section        0  main.o(i.NVIC_SetPriority)
-    NVIC_SetPriority                         0x08008b51   Thumb Code    32  main.o(i.NVIC_SetPriority)
-    i.NVIC_SystemReset                       0x08008b70   Section        0  ota.o(i.NVIC_SystemReset)
-    NVIC_SystemReset                         0x08008b71   Thumb Code    26  ota.o(i.NVIC_SystemReset)
-    i.NVIC_SystemReset                       0x08008b94   Section        0  app_cavli.o(i.NVIC_SystemReset)
-    NVIC_SystemReset                         0x08008b95   Thumb Code    26  app_cavli.o(i.NVIC_SystemReset)
-    i.NVIC_SystemReset                       0x08008bb8   Section        0  main.o(i.NVIC_SystemReset)
-    NVIC_SystemReset                         0x08008bb9   Thumb Code    26  main.o(i.NVIC_SystemReset)
-    i.OTA_Action                             0x08008bdc   Section        0  ota.o(i.OTA_Action)
-    i.OTA_C2_AckCheck                        0x08008c00   Section        0  main.o(i.OTA_C2_AckCheck)
-    i.OTA_C3_AckCheck                        0x08008cd8   Section        0  main.o(i.OTA_C3_AckCheck)
-    i.OTA_C4_AckCheck                        0x08008dcc   Section        0  main.o(i.OTA_C4_AckCheck)
-    i.OTA_RetryCommand                       0x08008eb8   Section        0  ota.o(i.OTA_RetryCommand)
-    i.OTA_SEND_RT581_Action                  0x080091e0   Section        0  ota.o(i.OTA_SEND_RT581_Action)
-    i.OTA_SaveFlash                          0x0800933c   Section        0  ota.o(i.OTA_SaveFlash)
-    i.OTA_function                           0x080097c0   Section        0  ota.o(i.OTA_function)
-    i.On_Demand_date                         0x08009818   Section        0  main.o(i.On_Demand_date)
-    i.PWR_BackupAccessCtrl                   0x080099b0   Section        0  at32f4xx_pwr.o(i.PWR_BackupAccessCtrl)
-    i.PendSV_Handler                         0x080099bc   Section        0  at32f4xx_it.o(i.PendSV_Handler)
-    i.Ping_Meter                             0x080099c0   Section        0  main.o(i.Ping_Meter)
-    i.Power_Off_Function                     0x08009a1c   Section        0  main.o(i.Power_Off_Function)
-    i.Power_On_Event_Log_Return              0x08009bf4   Section        0  main.o(i.Power_On_Event_Log_Return)
-    i.Queue_processing                       0x08009ef8   Section        0  main.o(i.Queue_processing)
-    i.RCC_AHBPeriphClockCmd                  0x0800a1b8   Section        0  at32f4xx_rcc.o(i.RCC_AHBPeriphClockCmd)
-    i.RCC_APB1PeriphClockCmd                 0x0800a1d4   Section        0  at32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
-    i.RCC_APB2PeriphClockCmd                 0x0800a1f0   Section        0  at32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd)
-    i.RCC_GetClocksFreq                      0x0800a20c   Section        0  at32f4xx_rcc.o(i.RCC_GetClocksFreq)
-    i.RCC_GetFlagStatus                      0x0800a32c   Section        0  at32f4xx_rcc.o(i.RCC_GetFlagStatus)
-    i.RCC_LSEConfig                          0x0800a35c   Section        0  at32f4xx_rcc.o(i.RCC_LSEConfig)
-    i.RCC_RTCCLKCmd                          0x0800a384   Section        0  at32f4xx_rcc.o(i.RCC_RTCCLKCmd)
-    i.RCC_RTCCLKConfig                       0x0800a390   Section        0  at32f4xx_rcc.o(i.RCC_RTCCLKConfig)
-    i.RFSTART                                0x0800a3a0   Section        0  main.o(i.RFSTART)
-    i.RTC_ClearINTPendingBit                 0x0800a3f4   Section        0  at32f4xx_rtc.o(i.RTC_ClearINTPendingBit)
-    i.RTC_EnterConfigMode                    0x0800a404   Section        0  at32f4xx_rtc.o(i.RTC_EnterConfigMode)
-    i.RTC_ExitConfigMode                     0x0800a414   Section        0  at32f4xx_rtc.o(i.RTC_ExitConfigMode)
-    i.RTC_GetINTStatus                       0x0800a424   Section        0  at32f4xx_rtc.o(i.RTC_GetINTStatus)
-    i.RTC_INTConfig                          0x0800a444   Section        0  at32f4xx_rtc.o(i.RTC_INTConfig)
-    i.RTC_IRQHandler                         0x0800a460   Section        0  at32f4xx_it.o(i.RTC_IRQHandler)
-    i.RTC_NVIC_Config                        0x0800a524   Section        0  main.o(i.RTC_NVIC_Config)
-    i.RTC_SetDIV                             0x0800a544   Section        0  at32f4xx_rtc.o(i.RTC_SetDIV)
-    i.RTC_WaitForLastTask                    0x0800a564   Section        0  at32f4xx_rtc.o(i.RTC_WaitForLastTask)
-    i.RTC_WaitForSynchro                     0x0800a574   Section        0  at32f4xx_rtc.o(i.RTC_WaitForSynchro)
-    i.Rafael_Register                        0x0800a58c   Section        0  main.o(i.Rafael_Register)
-    i.ReadFlashData_Normal                   0x0800a8dc   Section        0  main.o(i.ReadFlashData_Normal)
-    i.ReadFlashData_Word                     0x0800a90c   Section        0  main.o(i.ReadFlashData_Word)
-    i.Reset_FAN                              0x0800a958   Section        0  main.o(i.Reset_FAN)
-    i.SET_FAN_TIME                           0x0800a9c8   Section        0  main.o(i.SET_FAN_TIME)
-    i.SQBrespone                             0x0800aa18   Section        0  main.o(i.SQBrespone)
-    i.SVC_Handler                            0x0800aae4   Section        0  at32f4xx_it.o(i.SVC_Handler)
-    i.SaveKey                                0x0800aae8   Section        0  main.o(i.SaveKey)
-    i.SetSysClock                            0x0800ab54   Section        0  system_at32f4xx.o(i.SetSysClock)
-    SetSysClock                              0x0800ab55   Thumb Code     4  system_at32f4xx.o(i.SetSysClock)
-    i.SetSysClockTo200MHSI                   0x0800ab58   Section        0  system_at32f4xx.o(i.SetSysClockTo200MHSI)
-    SetSysClockTo200MHSI                     0x0800ab59   Thumb Code   172  system_at32f4xx.o(i.SetSysClockTo200MHSI)
-    i.Set_Command_Select                     0x0800ac10   Section        0  main.o(i.Set_Command_Select)
-    i.Set_IP                                 0x0800ae4c   Section        0  main.o(i.Set_IP)
-    i.Set_TOU_C2                             0x0800af40   Section        0  main.o(i.Set_TOU_C2)
-    i.SysTick_Config                         0x0800b00c   Section        0  main.o(i.SysTick_Config)
-    SysTick_Config                           0x0800b00d   Thumb Code    40  main.o(i.SysTick_Config)
-    i.SysTick_Handler                        0x0800b034   Section        0  at32f4xx_it.o(i.SysTick_Handler)
-    i.SystemInit                             0x0800b074   Section        0  system_at32f4xx.o(i.SystemInit)
-    i.TMR2_GLOBAL_IRQHandler                 0x0800b0e0   Section        0  at32f4xx_it.o(i.TMR2_GLOBAL_IRQHandler)
-    i.TMR_GetFlagStatus                      0x0800b0f6   Section        0  at32f4xx_tim.o(i.TMR_GetFlagStatus)
-    i.UART7_IRQHandler                       0x0800b104   Section        0  at32f4xx_it.o(i.UART7_IRQHandler)
-    i.UART_GPIO_Config                       0x0800b13c   Section        0  uart.o(i.UART_GPIO_Config)
-    i.UART_RCC_Config                        0x0800b230   Section        0  uart.o(i.UART_RCC_Config)
-    i.UART_Set                               0x0800b2b0   Section        0  uart.o(i.UART_Set)
-    i.USART1_IRQHandler                      0x0800b438   Section        0  at32f4xx_it.o(i.USART1_IRQHandler)
-    i.USART2_IRQHandler                      0x0800b458   Section        0  at32f4xx_it.o(i.USART2_IRQHandler)
-    i.USART3_IRQHandler                      0x0800b484   Section        0  at32f4xx_it.o(i.USART3_IRQHandler)
-    i.USART_ClearFlag                        0x0800b4b0   Section        0  at32f4xx_usart.o(i.USART_ClearFlag)
-    i.USART_ClearITPendingBit                0x0800b4b8   Section        0  at32f4xx_usart.o(i.USART_ClearITPendingBit)
-    i.USART_ClockInit                        0x0800b4c8   Section        0  at32f4xx_usart.o(i.USART_ClockInit)
-    i.USART_Cmd                              0x0800b4e6   Section        0  at32f4xx_usart.o(i.USART_Cmd)
-    i.USART_GetFlagStatus                    0x0800b4fe   Section        0  at32f4xx_usart.o(i.USART_GetFlagStatus)
-    i.USART_GetITStatus                      0x0800b50c   Section        0  at32f4xx_usart.o(i.USART_GetITStatus)
-    i.USART_INTConfig                        0x0800b54c   Section        0  at32f4xx_usart.o(i.USART_INTConfig)
-    i.USART_Init                             0x0800b584   Section        0  at32f4xx_usart.o(i.USART_Init)
-    i.USART_ReceiveData                      0x0800b648   Section        0  at32f4xx_usart.o(i.USART_ReceiveData)
-    i.USART_SendData                         0x0800b650   Section        0  at32f4xx_usart.o(i.USART_SendData)
-    i.UartInit                               0x0800b658   Section        0  uart.o(i.UartInit)
-    i.UpdateCRC16                            0x0800b674   Section        0  main.o(i.UpdateCRC16)
-    i.UsageFault_Handler                     0x0800b6b4   Section        0  at32f4xx_it.o(i.UsageFault_Handler)
-    i.WaitHseStbl                            0x0800b6b6   Section        0  system_at32f4xx.o(i.WaitHseStbl)
-    WaitHseStbl                              0x0800b6b7   Thumb Code    12  system_at32f4xx.o(i.WaitHseStbl)
-    i.WatchDog1                              0x0800b6c4   Section        0  main.o(i.WatchDog1)
-    i.WriteFlashData                         0x0800b6f4   Section        0  main.o(i.WriteFlashData)
-    i.WriteFlashData_Word                    0x0800b774   Section        0  main.o(i.WriteFlashData_Word)
-    i.__0printf$8                            0x0800b7e0   Section        0  printf8.o(i.__0printf$8)
-    i.__0sprintf$8                           0x0800b800   Section        0  printf8.o(i.__0sprintf$8)
-    i.__aeabi_errno_addr                     0x0800b828   Section        0  errno.o(i.__aeabi_errno_addr)
-    i.__hardfp_difftime                      0x0800b830   Section        0  difftime.o(i.__hardfp_difftime)
-    i.__scatterload_copy                     0x0800b85a   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x0800b868   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x0800b86a   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i._printf_core                           0x0800b878   Section        0  printf8.o(i._printf_core)
-    _printf_core                             0x0800b879   Thumb Code   984  printf8.o(i._printf_core)
-    i._printf_post_padding                   0x0800bc7c   Section        0  printf8.o(i._printf_post_padding)
-    _printf_post_padding                     0x0800bc7d   Thumb Code    36  printf8.o(i._printf_post_padding)
-    i._printf_pre_padding                    0x0800bca0   Section        0  printf8.o(i._printf_pre_padding)
-    _printf_pre_padding                      0x0800bca1   Thumb Code    46  printf8.o(i._printf_pre_padding)
-    i._sputc                                 0x0800bcce   Section        0  printf8.o(i._sputc)
-    _sputc                                   0x0800bccf   Thumb Code    10  printf8.o(i._sputc)
-    i.basic_settings                         0x0800bcd8   Section        0  main.o(i.basic_settings)
-    i.batch_command_processing               0x0800c278   Section        0  main.o(i.batch_command_processing)
-    i.buffer_read                            0x0800c364   Section        0  main.o(i.buffer_read)
-    i.buffer_write                           0x0800c38e   Section        0  main.o(i.buffer_write)
-    i.calculate_checksum                     0x0800c3ac   Section        0  main.o(i.calculate_checksum)
-    i.change_state                           0x0800c480   Section        0  main.o(i.change_state)
-    i.checkCavliBootStepsFlag                0x0800c600   Section        0  app_cavli.o(i.checkCavliBootStepsFlag)
-    i.checkCavliBusyFlag                     0x0800c6a4   Section        0  app_cavli.o(i.checkCavliBusyFlag)
-    i.checkCavliClientChannelStatus          0x0800c7a8   Section        0  app_cavli.o(i.checkCavliClientChannelStatus)
-    i.checkCavliSendStatusFlag               0x0800c840   Section        0  app_cavli.o(i.checkCavliSendStatusFlag)
-    i.checkCavliSend_RespondFlag             0x0800c86c   Section        0  app_cavli.o(i.checkCavliSend_RespondFlag)
-    i.checkIfHESCommandsAreConcatenated      0x0800c888   Section        0  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
-    i.checkIfSendCommandsAreConcatenated     0x0800c9bc   Section        0  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
-    i.crl_u_MD5_Finish                       0x0800cb58   Section        0  crypto.o(i.crl_u_MD5_Finish)
-    i.crl_u_MD5_Update                       0x0800cc30   Section        0  crypto.o(i.crl_u_MD5_Update)
-    i.custom_localtime                       0x0800ccc8   Section        0  main.o(i.custom_localtime)
-    i.days_in_month                          0x0800cd80   Section        0  main.o(i.days_in_month)
-    i.evaluate_commandAM1                    0x0800cdb4   Section        0  main.o(i.evaluate_commandAM1)
-    i.evaluate_commandAM2                    0x0800d3d8   Section        0  main.o(i.evaluate_commandAM2)
-    i.extractTcpConnectedChannels            0x0800daac   Section        0  app_cavli.o(i.extractTcpConnectedChannels)
-    i.findAndProcessData                     0x0800dbc8   Section        0  main.o(i.findAndProcessData)
-    i.findConcatenatedCommands               0x0800ddd8   Section        0  app_cavli.o(i.findConcatenatedCommands)
-    i.flag_based_time_counting_funtion       0x0800e01c   Section        0  main.o(i.flag_based_time_counting_funtion)
-    i.flag_status                            0x0800eb34   Section        0  main.o(i.flag_status)
-    i.flash_Information                      0x08011170   Section        0  main.o(i.flash_Information)
-    i.flashsetfuntion                        0x08011750   Section        0  main.o(i.flashsetfuntion)
-    i.fputc                                  0x08011908   Section        0  main.o(i.fputc)
-    i.free                                   0x08011938   Section        0  malloc.o(i.free)
-    i.getErrorMessage                        0x08011988   Section        0  app_cavli.o(i.getErrorMessage)
-    i.gfmul                                  0x080119c8   Section        0  crypto.o(i.gfmul)
-    gfmul                                    0x080119c9   Thumb Code   360  crypto.o(i.gfmul)
-    i.is_leap_year                           0x08011b34   Section        0  main.o(i.is_leap_year)
-    i.main                                   0x08011b5c   Section        0  main.o(i.main)
-    i.malloc                                 0x080123c0   Section        0  malloc.o(i.malloc)
-    i.md5_process                            0x0801242c   Section        0  crypto.o(i.md5_process)
-    md5_process                              0x0801242d   Thumb Code  1946  crypto.o(i.md5_process)
-    i.mktime64                               0x08012c3c   Section        0  main.o(i.mktime64)
-    i.on_Demand_Task_Assembly                0x08012cec   Section        0  main.o(i.on_Demand_Task_Assembly)
-    i.parseLength                            0x08012f5c   Section        0  main.o(i.parseLength)
-    i.periodicallyCloseClientChannels        0x08012fb0   Section        0  app_cavli.o(i.periodicallyCloseClientChannels)
-    i.preprocessData                         0x0801303c   Section        0  main.o(i.preprocessData)
-    i.processCommand                         0x08013070   Section        0  main.o(i.processCommand)
-    i.process_uart_data                      0x080139b4   Section        0  main.o(i.process_uart_data)
-    i.receive_queue                          0x08013b44   Section        0  main.o(i.receive_queue)
-    i.register_command                       0x08013bd0   Section        0  main.o(i.register_command)
-    i.reset_buffer                           0x08013cc0   Section        0  main.o(i.reset_buffer)
-    i.sendAscii                              0x08013ce0   Section        0  main.o(i.sendAscii)
-    i.send_OTARafael_command                 0x08013d44   Section        0  ota.o(i.send_OTARafael_command)
-    i.send_Rafael_command                    0x08013e34   Section        0  main.o(i.send_Rafael_command)
-    i.set_Test                               0x08013ee8   Section        0  main.o(i.set_Test)
-    i.uart_set                               0x08013fa8   Section        0  main.o(i.uart_set)
-    i.udf_AES_GCM_Decrypt                    0x08013fd8   Section        0  main.o(i.udf_AES_GCM_Decrypt)
-    i.udf_AES_GCM_Encrypt                    0x08014258   Section        0  main.o(i.udf_AES_GCM_Encrypt)
-    i.udf_Action_Transmit                    0x080144cc   Section        0  main.o(i.udf_Action_Transmit)
-    i.udf_Alarm_Register1                    0x08014844   Section        0  main.o(i.udf_Alarm_Register1)
-    i.udf_Broadcast_Rafael_data              0x08014848   Section        0  main.o(i.udf_Broadcast_Rafael_data)
-    i.udf_CAVLI_CFUN                         0x0801492c   Section        0  app_cavli.o(i.udf_CAVLI_CFUN)
-    i.udf_CavliBootSteps_Actions             0x08014978   Section        0  app_cavli.o(i.udf_CavliBootSteps_Actions)
-    i.udf_Cavli_Arrived_Actions              0x08014b6c   Section        0  app_cavli.o(i.udf_Cavli_Arrived_Actions)
-    i.udf_Cavli_Bootup                       0x08014d7c   Section        0  app_cavli.o(i.udf_Cavli_Bootup)
-    i.udf_Cavli_Command                      0x08014df4   Section        0  app_cavli.o(i.udf_Cavli_Command)
-    i.udf_Cavli_Send                         0x08015684   Section        0  app_cavli.o(i.udf_Cavli_Send)
-    i.udf_Cavli_atcmd                        0x08015708   Section        0  app_cavli.o(i.udf_Cavli_atcmd)
-    i.udf_Check_USART1_IT                    0x08015744   Section        0  main.o(i.udf_Check_USART1_IT)
-    i.udf_Check_USART1_MAIN                  0x0801577c   Section        0  main.o(i.udf_Check_USART1_MAIN)
-    i.udf_Check_USART2_IT                    0x080157a4   Section        0  main.o(i.udf_Check_USART2_IT)
-    i.udf_Check_USART2_MAIN                  0x080157f8   Section        0  main.o(i.udf_Check_USART2_MAIN)
-    i.udf_Check_USART3_IT                    0x08015820   Section        0  main.o(i.udf_Check_USART3_IT)
-    i.udf_Check_USART3_MAIN                  0x080158c8   Section        0  main.o(i.udf_Check_USART3_MAIN)
-    i.udf_DAS_Transmit                       0x080158f0   Section        0  main.o(i.udf_DAS_Transmit)
-    i.udf_GetData_Request                    0x08015ad4   Section        0  main.o(i.udf_GetData_Request)
-    i.udf_Get_ALT                            0x08015e1c   Section        0  main.o(i.udf_Get_ALT)
-    i.udf_Get_Loadprofile                    0x08015e54   Section        0  main.o(i.udf_Get_Loadprofile)
-    i.udf_Get_Midnight                       0x08015e8c   Section        0  main.o(i.udf_Get_Midnight)
-    i.udf_Get_New_Number_of_pens             0x08015ec4   Section        0  main.o(i.udf_Get_New_Number_of_pens)
-    i.udf_Get_continue                       0x0801601c   Section        0  main.o(i.udf_Get_continue)
-    i.udf_Han_Client                         0x08016170   Section        0  main.o(i.udf_Han_Client)
-    i.udf_Management_Client                  0x080162c8   Section        0  main.o(i.udf_Management_Client)
-    i.udf_Meter_Process                      0x08016428   Section        0  main.o(i.udf_Meter_Process)
-    i.udf_Power_Off_action                   0x08017524   Section        0  main.o(i.udf_Power_Off_action)
-    i.udf_Rafael_Evkdata                     0x08017694   Section        0  main.o(i.udf_Rafael_Evkdata)
-    i.udf_Rafael_data                        0x08017704   Section        0  main.o(i.udf_Rafael_data)
-    i.udf_SMIP_Res                           0x08017a70   Section        0  main.o(i.udf_SMIP_Res)
-    i.udf_Send_AARQ                          0x08017b10   Section        0  main.o(i.udf_Send_AARQ)
-    i.udf_Send_DISC                          0x08017d7c   Section        0  main.o(i.udf_Send_DISC)
-    i.udf_Send_SNRM                          0x08017e78   Section        0  main.o(i.udf_Send_SNRM)
-    i.udf_Set_Transmit                       0x08017f78   Section        0  main.o(i.udf_Set_Transmit)
-    i.udf_Systick_AMobile2                   0x08018288   Section        0  main.o(i.udf_Systick_AMobile2)
-    i.udf_UART7_Process                      0x08018400   Section        0  main.o(i.udf_UART7_Process)
-    i.udf_USART1_Process                     0x08018db0   Section        0  main.o(i.udf_USART1_Process)
-    i.udf_USART2_Process                     0x08018e14   Section        0  main.o(i.udf_USART2_Process)
-    i.udf_USART3_Process                     0x0801a604   Section        0  main.o(i.udf_USART3_Process)
-    i.udf_get_noEn                           0x0801adb0   Section        0  main.o(i.udf_get_noEn)
-    i.udf_printf                             0x0801ae84   Section        0  main.o(i.udf_printf)
-    i.udf_uart1_disable                      0x0801aec8   Section        0  main.o(i.udf_uart1_disable)
-    .constdata                               0x0801aeec   Section      392  app_cavli.o(.constdata)
-    .constdata                               0x0801b074   Section     2687  main.o(.constdata)
-    .constdata                               0x0801baf3   Section       16  at32f4xx_rcc.o(.constdata)
-    APBAHBPscTable                           0x0801baf3   Data           8  at32f4xx_rcc.o(.constdata)
-    ADCPscTable                              0x0801bafb   Data           8  at32f4xx_rcc.o(.constdata)
-    .constdata                               0x0801bb04   Section     6040  crypto.o(.constdata)
-    table_reduction8                         0x0801c52c   Data         512  crypto.o(.constdata)
-    table_reduction4                         0x0801c72c   Data          32  crypto.o(.constdata)
-    pad                                      0x0801d0bc   Data          64  crypto.o(.constdata)
-    .constdata                               0x0801d29c   Section      129  ctype_o.o(.constdata)
-    .constdata                               0x0801d320   Section        4  ctype_o.o(.constdata)
-    table                                    0x0801d320   Data           4  ctype_o.o(.constdata)
-    .conststring                             0x0801d324   Section     1729  app_cavli.o(.conststring)
-    .conststring                             0x0801d9e8   Section    11416  main.o(.conststring)
+    i.BusFault_Handler                       0x08006d38   Section        0  at32f4xx_it.o(i.BusFault_Handler)
+    i.CERG_Command_respond                   0x08006d3c   Section        0  app_cavli.o(i.CERG_Command_respond)
+    i.CME_Error_Function                     0x08006f5c   Section        0  app_cavli.o(i.CME_Error_Function)
+    i.CRC_COMPUTE                            0x08007004   Section        0  main.o(i.CRC_COMPUTE)
+    i.CavliPeriodicDetection                 0x08007070   Section        0  app_cavli.o(i.CavliPeriodicDetection)
+    i.CavliSendActionFunction                0x08007094   Section        0  app_cavli.o(i.CavliSendActionFunction)
+    i.Cavli_Command_Retry                    0x08007124   Section        0  app_cavli.o(i.Cavli_Command_Retry)
+    i.Change_the_Virtual_Leader_IPv6         0x080073bc   Section        0  main.o(i.Change_the_Virtual_Leader_IPv6)
+    i.Check_Demand_Type                      0x08007430   Section        0  main.o(i.Check_Demand_Type)
+    i.Check_Meter_Res                        0x08007640   Section        0  main.o(i.Check_Meter_Res)
+    i.Check_OTA_state                        0x08007730   Section        0  ota.o(i.Check_OTA_state)
+    i.Crypto_DeInit                          0x080078fc   Section        0  crypto.o(i.Crypto_DeInit)
+    i.DebugMon_Handler                       0x08007904   Section        0  at32f4xx_it.o(i.DebugMon_Handler)
+    i.Delay2                                 0x08007906   Section        0  main.o(i.Delay2)
+    i.EraseFlashAndRetry                     0x08007954   Section        0  ota.o(i.EraseFlashAndRetry)
+    i.EraseFlashPages                        0x08007a0c   Section        0  ota.o(i.EraseFlashPages)
+    i.FLASH_ClearFlag                        0x08007aa4   Section        0  at32f4xx_flash.o(i.FLASH_ClearFlag)
+    i.FLASH_ErasePage                        0x08007ac0   Section        0  at32f4xx_flash.o(i.FLASH_ErasePage)
+    i.FLASH_GetBank1Status                   0x08007b74   Section        0  at32f4xx_flash.o(i.FLASH_GetBank1Status)
+    i.FLASH_GetBank2Status                   0x08007b9c   Section        0  at32f4xx_flash.o(i.FLASH_GetBank2Status)
+    i.FLASH_GetBank3Status                   0x08007bc4   Section        0  at32f4xx_flash.o(i.FLASH_GetBank3Status)
+    i.FLASH_Lock                             0x08007bf0   Section        0  at32f4xx_flash.o(i.FLASH_Lock)
+    i.FLASH_ProgramHalfWord                  0x08007c08   Section        0  at32f4xx_flash.o(i.FLASH_ProgramHalfWord)
+    i.FLASH_ProgramWord                      0x08007ca4   Section        0  at32f4xx_flash.o(i.FLASH_ProgramWord)
+    i.FLASH_Unlock                           0x08007d40   Section        0  at32f4xx_flash.o(i.FLASH_Unlock)
+    i.FLASH_WaitForBank1Process              0x08007d5c   Section        0  at32f4xx_flash.o(i.FLASH_WaitForBank1Process)
+    i.FLASH_WaitForBank2Process              0x08007d7c   Section        0  at32f4xx_flash.o(i.FLASH_WaitForBank2Process)
+    i.FLASH_WaitForBank3Process              0x08007d9c   Section        0  at32f4xx_flash.o(i.FLASH_WaitForBank3Process)
+    i.FLASH_WaitForProcess                   0x08007dbc   Section        0  at32f4xx_flash.o(i.FLASH_WaitForProcess)
+    i.FW_MD5Generation                       0x08007ddc   Section        0  ota.o(i.FW_MD5Generation)
+    i.Firewall_Set_Check                     0x08007e44   Section        0  main.o(i.Firewall_Set_Check)
+    i.GPIO_Configuration                     0x08007ea0   Section        0  main.o(i.GPIO_Configuration)
+    i.GPIO_Init                              0x08007fa8   Section        0  at32f4xx_gpio.o(i.GPIO_Init)
+    i.GPIO_PinsRemapConfig                   0x08008050   Section        0  at32f4xx_gpio.o(i.GPIO_PinsRemapConfig)
+    i.GPIO_ReadInputDataBit                  0x0800849c   Section        0  at32f4xx_gpio.o(i.GPIO_ReadInputDataBit)
+    i.GPIO_ResetBits                         0x080084aa   Section        0  at32f4xx_gpio.o(i.GPIO_ResetBits)
+    i.GPIO_SetBits                           0x080084ae   Section        0  at32f4xx_gpio.o(i.GPIO_SetBits)
+    i.Get_Init_METER_ID                      0x080084b4   Section        0  main.o(i.Get_Init_METER_ID)
+    i.HardFault_Handler                      0x08008808   Section        0  at32f4xx_it.o(i.HardFault_Handler)
+    i.IWDG_Enable                            0x0800880c   Section        0  at32f4xx_iwdg.o(i.IWDG_Enable)
+    i.IWDG_KeyRegWrite                       0x0800881c   Section        0  at32f4xx_iwdg.o(i.IWDG_KeyRegWrite)
+    i.IWDG_ReloadCounter                     0x08008828   Section        0  at32f4xx_iwdg.o(i.IWDG_ReloadCounter)
+    i.IWDG_SetPrescaler                      0x08008838   Section        0  at32f4xx_iwdg.o(i.IWDG_SetPrescaler)
+    i.IWDG_SetReload                         0x08008844   Section        0  at32f4xx_iwdg.o(i.IWDG_SetReload)
+    i.Key_Information                        0x08008850   Section        0  main.o(i.Key_Information)
+    i.LSE_Enable                             0x08008928   Section        0  main.o(i.LSE_Enable)
+    i.Light_control                          0x08008978   Section        0  main.o(i.Light_control)
+    i.MD5_Append                             0x08008a2c   Section        0  crypto.o(i.MD5_Append)
+    i.MD5_Finish                             0x08008a56   Section        0  crypto.o(i.MD5_Finish)
+    i.MD5_Init                               0x08008ae8   Section        0  crypto.o(i.MD5_Init)
+    i.MemManage_Handler                      0x08008b24   Section        0  at32f4xx_it.o(i.MemManage_Handler)
+    i.NMI_Handler                            0x08008b26   Section        0  at32f4xx_it.o(i.NMI_Handler)
+    i.NVIC_Configuration                     0x08008b28   Section        0  main.o(i.NVIC_Configuration)
+    i.NVIC_Init                              0x08008b68   Section        0  misc.o(i.NVIC_Init)
+    i.NVIC_PriorityGroupConfig               0x08008bcc   Section        0  misc.o(i.NVIC_PriorityGroupConfig)
+    i.NVIC_SetPriority                       0x08008be0   Section        0  main.o(i.NVIC_SetPriority)
+    NVIC_SetPriority                         0x08008be1   Thumb Code    32  main.o(i.NVIC_SetPriority)
+    i.NVIC_SystemReset                       0x08008c00   Section        0  ota.o(i.NVIC_SystemReset)
+    NVIC_SystemReset                         0x08008c01   Thumb Code    26  ota.o(i.NVIC_SystemReset)
+    i.NVIC_SystemReset                       0x08008c24   Section        0  app_cavli.o(i.NVIC_SystemReset)
+    NVIC_SystemReset                         0x08008c25   Thumb Code    26  app_cavli.o(i.NVIC_SystemReset)
+    i.NVIC_SystemReset                       0x08008c48   Section        0  main.o(i.NVIC_SystemReset)
+    NVIC_SystemReset                         0x08008c49   Thumb Code    26  main.o(i.NVIC_SystemReset)
+    i.OTA_Action                             0x08008c6c   Section        0  ota.o(i.OTA_Action)
+    i.OTA_C2_AckCheck                        0x08008c90   Section        0  main.o(i.OTA_C2_AckCheck)
+    i.OTA_C3_AckCheck                        0x08008d68   Section        0  main.o(i.OTA_C3_AckCheck)
+    i.OTA_C4_AckCheck                        0x08008e5c   Section        0  main.o(i.OTA_C4_AckCheck)
+    i.OTA_RetryCommand                       0x08008f48   Section        0  ota.o(i.OTA_RetryCommand)
+    i.OTA_SEND_RT581_Action                  0x08009270   Section        0  ota.o(i.OTA_SEND_RT581_Action)
+    i.OTA_SaveFlash                          0x080093cc   Section        0  ota.o(i.OTA_SaveFlash)
+    i.OTA_function                           0x08009850   Section        0  ota.o(i.OTA_function)
+    i.On_Demand_date                         0x080098a8   Section        0  main.o(i.On_Demand_date)
+    i.PWR_BackupAccessCtrl                   0x08009a40   Section        0  at32f4xx_pwr.o(i.PWR_BackupAccessCtrl)
+    i.PendSV_Handler                         0x08009a4c   Section        0  at32f4xx_it.o(i.PendSV_Handler)
+    i.Ping_Meter                             0x08009a50   Section        0  main.o(i.Ping_Meter)
+    i.Power_Off_Function                     0x08009aac   Section        0  main.o(i.Power_Off_Function)
+    i.Power_On_Event_Log_Return              0x08009c84   Section        0  main.o(i.Power_On_Event_Log_Return)
+    i.Queue_processing                       0x08009f88   Section        0  main.o(i.Queue_processing)
+    i.RCC_AHBPeriphClockCmd                  0x0800a24c   Section        0  at32f4xx_rcc.o(i.RCC_AHBPeriphClockCmd)
+    i.RCC_APB1PeriphClockCmd                 0x0800a268   Section        0  at32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
+    i.RCC_APB2PeriphClockCmd                 0x0800a284   Section        0  at32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd)
+    i.RCC_GetClocksFreq                      0x0800a2a0   Section        0  at32f4xx_rcc.o(i.RCC_GetClocksFreq)
+    i.RCC_GetFlagStatus                      0x0800a3c0   Section        0  at32f4xx_rcc.o(i.RCC_GetFlagStatus)
+    i.RCC_LSEConfig                          0x0800a3f0   Section        0  at32f4xx_rcc.o(i.RCC_LSEConfig)
+    i.RCC_RTCCLKCmd                          0x0800a418   Section        0  at32f4xx_rcc.o(i.RCC_RTCCLKCmd)
+    i.RCC_RTCCLKConfig                       0x0800a424   Section        0  at32f4xx_rcc.o(i.RCC_RTCCLKConfig)
+    i.RFSTART                                0x0800a434   Section        0  main.o(i.RFSTART)
+    i.RTC_ClearINTPendingBit                 0x0800a488   Section        0  at32f4xx_rtc.o(i.RTC_ClearINTPendingBit)
+    i.RTC_EnterConfigMode                    0x0800a498   Section        0  at32f4xx_rtc.o(i.RTC_EnterConfigMode)
+    i.RTC_ExitConfigMode                     0x0800a4a8   Section        0  at32f4xx_rtc.o(i.RTC_ExitConfigMode)
+    i.RTC_GetINTStatus                       0x0800a4b8   Section        0  at32f4xx_rtc.o(i.RTC_GetINTStatus)
+    i.RTC_INTConfig                          0x0800a4d8   Section        0  at32f4xx_rtc.o(i.RTC_INTConfig)
+    i.RTC_IRQHandler                         0x0800a4f4   Section        0  at32f4xx_it.o(i.RTC_IRQHandler)
+    i.RTC_NVIC_Config                        0x0800a5b8   Section        0  main.o(i.RTC_NVIC_Config)
+    i.RTC_SetDIV                             0x0800a5d8   Section        0  at32f4xx_rtc.o(i.RTC_SetDIV)
+    i.RTC_WaitForLastTask                    0x0800a5f8   Section        0  at32f4xx_rtc.o(i.RTC_WaitForLastTask)
+    i.RTC_WaitForSynchro                     0x0800a608   Section        0  at32f4xx_rtc.o(i.RTC_WaitForSynchro)
+    i.Rafael_Register                        0x0800a620   Section        0  main.o(i.Rafael_Register)
+    i.ReadFlashData_Normal                   0x0800a970   Section        0  main.o(i.ReadFlashData_Normal)
+    i.ReadFlashData_Word                     0x0800a9a0   Section        0  main.o(i.ReadFlashData_Word)
+    i.Reset_FAN                              0x0800a9ec   Section        0  main.o(i.Reset_FAN)
+    i.SET_FAN_TIME                           0x0800aa5c   Section        0  main.o(i.SET_FAN_TIME)
+    i.SQBrespone                             0x0800aaac   Section        0  main.o(i.SQBrespone)
+    i.SVC_Handler                            0x0800ab78   Section        0  at32f4xx_it.o(i.SVC_Handler)
+    i.SaveKey                                0x0800ab7c   Section        0  main.o(i.SaveKey)
+    i.SetSysClock                            0x0800abe8   Section        0  system_at32f4xx.o(i.SetSysClock)
+    SetSysClock                              0x0800abe9   Thumb Code     4  system_at32f4xx.o(i.SetSysClock)
+    i.SetSysClockTo200MHSI                   0x0800abec   Section        0  system_at32f4xx.o(i.SetSysClockTo200MHSI)
+    SetSysClockTo200MHSI                     0x0800abed   Thumb Code   172  system_at32f4xx.o(i.SetSysClockTo200MHSI)
+    i.Set_Command_Select                     0x0800aca4   Section        0  main.o(i.Set_Command_Select)
+    i.Set_IP                                 0x0800aee0   Section        0  main.o(i.Set_IP)
+    i.Set_TOU_C2                             0x0800afd4   Section        0  main.o(i.Set_TOU_C2)
+    i.SysTick_Config                         0x0800b0a0   Section        0  main.o(i.SysTick_Config)
+    SysTick_Config                           0x0800b0a1   Thumb Code    40  main.o(i.SysTick_Config)
+    i.SysTick_Handler                        0x0800b0c8   Section        0  at32f4xx_it.o(i.SysTick_Handler)
+    i.SystemInit                             0x0800b108   Section        0  system_at32f4xx.o(i.SystemInit)
+    i.TMR2_GLOBAL_IRQHandler                 0x0800b174   Section        0  at32f4xx_it.o(i.TMR2_GLOBAL_IRQHandler)
+    i.TMR_GetFlagStatus                      0x0800b18a   Section        0  at32f4xx_tim.o(i.TMR_GetFlagStatus)
+    i.UART7_IRQHandler                       0x0800b198   Section        0  at32f4xx_it.o(i.UART7_IRQHandler)
+    i.UART_GPIO_Config                       0x0800b1d0   Section        0  uart.o(i.UART_GPIO_Config)
+    i.UART_RCC_Config                        0x0800b2c4   Section        0  uart.o(i.UART_RCC_Config)
+    i.UART_Set                               0x0800b344   Section        0  uart.o(i.UART_Set)
+    i.USART1_IRQHandler                      0x0800b4cc   Section        0  at32f4xx_it.o(i.USART1_IRQHandler)
+    i.USART2_IRQHandler                      0x0800b4ec   Section        0  at32f4xx_it.o(i.USART2_IRQHandler)
+    i.USART3_IRQHandler                      0x0800b518   Section        0  at32f4xx_it.o(i.USART3_IRQHandler)
+    i.USART_ClearFlag                        0x0800b544   Section        0  at32f4xx_usart.o(i.USART_ClearFlag)
+    i.USART_ClearITPendingBit                0x0800b54c   Section        0  at32f4xx_usart.o(i.USART_ClearITPendingBit)
+    i.USART_ClockInit                        0x0800b55c   Section        0  at32f4xx_usart.o(i.USART_ClockInit)
+    i.USART_Cmd                              0x0800b57a   Section        0  at32f4xx_usart.o(i.USART_Cmd)
+    i.USART_GetFlagStatus                    0x0800b592   Section        0  at32f4xx_usart.o(i.USART_GetFlagStatus)
+    i.USART_GetITStatus                      0x0800b5a0   Section        0  at32f4xx_usart.o(i.USART_GetITStatus)
+    i.USART_INTConfig                        0x0800b5e0   Section        0  at32f4xx_usart.o(i.USART_INTConfig)
+    i.USART_Init                             0x0800b618   Section        0  at32f4xx_usart.o(i.USART_Init)
+    i.USART_ReceiveData                      0x0800b6dc   Section        0  at32f4xx_usart.o(i.USART_ReceiveData)
+    i.USART_SendData                         0x0800b6e4   Section        0  at32f4xx_usart.o(i.USART_SendData)
+    i.UartInit                               0x0800b6ec   Section        0  uart.o(i.UartInit)
+    i.UpdateCRC16                            0x0800b708   Section        0  main.o(i.UpdateCRC16)
+    i.UsageFault_Handler                     0x0800b748   Section        0  at32f4xx_it.o(i.UsageFault_Handler)
+    i.WaitHseStbl                            0x0800b74a   Section        0  system_at32f4xx.o(i.WaitHseStbl)
+    WaitHseStbl                              0x0800b74b   Thumb Code    12  system_at32f4xx.o(i.WaitHseStbl)
+    i.WatchDog1                              0x0800b758   Section        0  main.o(i.WatchDog1)
+    i.WriteFlashData                         0x0800b788   Section        0  main.o(i.WriteFlashData)
+    i.WriteFlashData_Word                    0x0800b808   Section        0  main.o(i.WriteFlashData_Word)
+    i.__0printf$8                            0x0800b874   Section        0  printf8.o(i.__0printf$8)
+    i.__0sprintf$8                           0x0800b894   Section        0  printf8.o(i.__0sprintf$8)
+    i.__aeabi_errno_addr                     0x0800b8bc   Section        0  errno.o(i.__aeabi_errno_addr)
+    i.__hardfp_difftime                      0x0800b8c4   Section        0  difftime.o(i.__hardfp_difftime)
+    i.__scatterload_copy                     0x0800b8ee   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x0800b8fc   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x0800b8fe   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i._printf_core                           0x0800b90c   Section        0  printf8.o(i._printf_core)
+    _printf_core                             0x0800b90d   Thumb Code   984  printf8.o(i._printf_core)
+    i._printf_post_padding                   0x0800bd10   Section        0  printf8.o(i._printf_post_padding)
+    _printf_post_padding                     0x0800bd11   Thumb Code    36  printf8.o(i._printf_post_padding)
+    i._printf_pre_padding                    0x0800bd34   Section        0  printf8.o(i._printf_pre_padding)
+    _printf_pre_padding                      0x0800bd35   Thumb Code    46  printf8.o(i._printf_pre_padding)
+    i._sputc                                 0x0800bd62   Section        0  printf8.o(i._sputc)
+    _sputc                                   0x0800bd63   Thumb Code    10  printf8.o(i._sputc)
+    i.basic_settings                         0x0800bd6c   Section        0  main.o(i.basic_settings)
+    i.batch_command_processing               0x0800c30c   Section        0  main.o(i.batch_command_processing)
+    i.buffer_read                            0x0800c3f8   Section        0  main.o(i.buffer_read)
+    i.buffer_write                           0x0800c422   Section        0  main.o(i.buffer_write)
+    i.calculate_checksum                     0x0800c440   Section        0  main.o(i.calculate_checksum)
+    i.change_state                           0x0800c514   Section        0  main.o(i.change_state)
+    i.checkCavliBootStepsFlag                0x0800c694   Section        0  app_cavli.o(i.checkCavliBootStepsFlag)
+    i.checkCavliBusyFlag                     0x0800c738   Section        0  app_cavli.o(i.checkCavliBusyFlag)
+    i.checkCavliClientChannelStatus          0x0800c83c   Section        0  app_cavli.o(i.checkCavliClientChannelStatus)
+    i.checkCavliSendStatusFlag               0x0800c8d4   Section        0  app_cavli.o(i.checkCavliSendStatusFlag)
+    i.checkCavliSend_RespondFlag             0x0800c900   Section        0  app_cavli.o(i.checkCavliSend_RespondFlag)
+    i.checkIfHESCommandsAreConcatenated      0x0800c91c   Section        0  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
+    i.checkIfSendCommandsAreConcatenated     0x0800ca50   Section        0  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
+    i.crl_u_MD5_Finish                       0x0800cbec   Section        0  crypto.o(i.crl_u_MD5_Finish)
+    i.crl_u_MD5_Update                       0x0800ccc4   Section        0  crypto.o(i.crl_u_MD5_Update)
+    i.custom_localtime                       0x0800cd5c   Section        0  main.o(i.custom_localtime)
+    i.days_in_month                          0x0800ce14   Section        0  main.o(i.days_in_month)
+    i.evaluate_commandAM1                    0x0800ce48   Section        0  main.o(i.evaluate_commandAM1)
+    i.evaluate_commandAM2                    0x0800d46c   Section        0  main.o(i.evaluate_commandAM2)
+    i.extractTcpConnectedChannels            0x0800db68   Section        0  app_cavli.o(i.extractTcpConnectedChannels)
+    i.findAndProcessData                     0x0800dc84   Section        0  main.o(i.findAndProcessData)
+    i.findConcatenatedCommands               0x0800de94   Section        0  app_cavli.o(i.findConcatenatedCommands)
+    i.flag_based_time_counting_funtion       0x0800e0d8   Section        0  main.o(i.flag_based_time_counting_funtion)
+    i.flag_status                            0x0800ec48   Section        0  main.o(i.flag_status)
+    i.flash_Information                      0x080114f4   Section        0  main.o(i.flash_Information)
+    i.flashsetfuntion                        0x08011ad4   Section        0  main.o(i.flashsetfuntion)
+    i.fputc                                  0x08011c8c   Section        0  main.o(i.fputc)
+    i.free                                   0x08011cbc   Section        0  malloc.o(i.free)
+    i.getErrorMessage                        0x08011d0c   Section        0  app_cavli.o(i.getErrorMessage)
+    i.gfmul                                  0x08011d4c   Section        0  crypto.o(i.gfmul)
+    gfmul                                    0x08011d4d   Thumb Code   360  crypto.o(i.gfmul)
+    i.is_leap_year                           0x08011eb8   Section        0  main.o(i.is_leap_year)
+    i.main                                   0x08011ee0   Section        0  main.o(i.main)
+    i.malloc                                 0x08012744   Section        0  malloc.o(i.malloc)
+    i.md5_process                            0x080127b0   Section        0  crypto.o(i.md5_process)
+    md5_process                              0x080127b1   Thumb Code  1946  crypto.o(i.md5_process)
+    i.mktime64                               0x08012fc0   Section        0  main.o(i.mktime64)
+    i.on_Demand_Task_Assembly                0x08013070   Section        0  main.o(i.on_Demand_Task_Assembly)
+    i.parseLength                            0x080132e0   Section        0  main.o(i.parseLength)
+    i.periodicallyCloseClientChannels        0x08013334   Section        0  app_cavli.o(i.periodicallyCloseClientChannels)
+    i.preprocessData                         0x080133c0   Section        0  main.o(i.preprocessData)
+    i.processCommand                         0x080133f4   Section        0  main.o(i.processCommand)
+    i.process_uart_data                      0x08013d38   Section        0  main.o(i.process_uart_data)
+    i.receive_queue                          0x08013ec8   Section        0  main.o(i.receive_queue)
+    i.register_command                       0x08013f54   Section        0  main.o(i.register_command)
+    i.reset_buffer                           0x08014044   Section        0  main.o(i.reset_buffer)
+    i.sendAscii                              0x08014064   Section        0  main.o(i.sendAscii)
+    i.send_OTARafael_command                 0x080140c8   Section        0  ota.o(i.send_OTARafael_command)
+    i.send_Rafael_command                    0x080141b8   Section        0  main.o(i.send_Rafael_command)
+    i.set_Test                               0x0801426c   Section        0  main.o(i.set_Test)
+    i.uart_set                               0x0801432c   Section        0  main.o(i.uart_set)
+    i.udf_AES_GCM_Decrypt                    0x0801435c   Section        0  main.o(i.udf_AES_GCM_Decrypt)
+    i.udf_AES_GCM_Encrypt                    0x080145dc   Section        0  main.o(i.udf_AES_GCM_Encrypt)
+    i.udf_Action_Transmit                    0x08014850   Section        0  main.o(i.udf_Action_Transmit)
+    i.udf_Alarm_Register1                    0x08014bc8   Section        0  main.o(i.udf_Alarm_Register1)
+    i.udf_Broadcast_Rafael_data              0x08014bcc   Section        0  main.o(i.udf_Broadcast_Rafael_data)
+    i.udf_CAVLI_CFUN                         0x08014cb0   Section        0  app_cavli.o(i.udf_CAVLI_CFUN)
+    i.udf_CavliBootSteps_Actions             0x08014cfc   Section        0  app_cavli.o(i.udf_CavliBootSteps_Actions)
+    i.udf_Cavli_Arrived_Actions              0x08014ef0   Section        0  app_cavli.o(i.udf_Cavli_Arrived_Actions)
+    i.udf_Cavli_Bootup                       0x08015100   Section        0  app_cavli.o(i.udf_Cavli_Bootup)
+    i.udf_Cavli_Command                      0x08015178   Section        0  app_cavli.o(i.udf_Cavli_Command)
+    i.udf_Cavli_Send                         0x08015a08   Section        0  app_cavli.o(i.udf_Cavli_Send)
+    i.udf_Cavli_atcmd                        0x08015a8c   Section        0  app_cavli.o(i.udf_Cavli_atcmd)
+    i.udf_Check_USART1_IT                    0x08015ac8   Section        0  main.o(i.udf_Check_USART1_IT)
+    i.udf_Check_USART1_MAIN                  0x08015b00   Section        0  main.o(i.udf_Check_USART1_MAIN)
+    i.udf_Check_USART2_IT                    0x08015b28   Section        0  main.o(i.udf_Check_USART2_IT)
+    i.udf_Check_USART2_MAIN                  0x08015b7c   Section        0  main.o(i.udf_Check_USART2_MAIN)
+    i.udf_Check_USART3_IT                    0x08015ba4   Section        0  main.o(i.udf_Check_USART3_IT)
+    i.udf_Check_USART3_MAIN                  0x08015c4c   Section        0  main.o(i.udf_Check_USART3_MAIN)
+    i.udf_DAS_Transmit                       0x08015c74   Section        0  main.o(i.udf_DAS_Transmit)
+    i.udf_GetData_Request                    0x08015e58   Section        0  main.o(i.udf_GetData_Request)
+    i.udf_Get_ALT                            0x080161a0   Section        0  main.o(i.udf_Get_ALT)
+    i.udf_Get_Loadprofile                    0x080161d8   Section        0  main.o(i.udf_Get_Loadprofile)
+    i.udf_Get_Midnight                       0x08016210   Section        0  main.o(i.udf_Get_Midnight)
+    i.udf_Get_New_Number_of_pens             0x08016248   Section        0  main.o(i.udf_Get_New_Number_of_pens)
+    i.udf_Get_continue                       0x080163a0   Section        0  main.o(i.udf_Get_continue)
+    i.udf_Han_Client                         0x080164f4   Section        0  main.o(i.udf_Han_Client)
+    i.udf_Management_Client                  0x0801664c   Section        0  main.o(i.udf_Management_Client)
+    i.udf_Meter_Process                      0x080167ac   Section        0  main.o(i.udf_Meter_Process)
+    i.udf_Power_Off_action                   0x080178a8   Section        0  main.o(i.udf_Power_Off_action)
+    i.udf_Rafael_Evkdata                     0x08017a18   Section        0  main.o(i.udf_Rafael_Evkdata)
+    i.udf_Rafael_data                        0x08017af4   Section        0  main.o(i.udf_Rafael_data)
+    i.udf_SMIP_Res                           0x08017e60   Section        0  main.o(i.udf_SMIP_Res)
+    i.udf_Send_AARQ                          0x08017f00   Section        0  main.o(i.udf_Send_AARQ)
+    i.udf_Send_DISC                          0x0801816c   Section        0  main.o(i.udf_Send_DISC)
+    i.udf_Send_SNRM                          0x08018268   Section        0  main.o(i.udf_Send_SNRM)
+    i.udf_Set_Transmit                       0x08018368   Section        0  main.o(i.udf_Set_Transmit)
+    i.udf_Systick_AMobile2                   0x08018678   Section        0  main.o(i.udf_Systick_AMobile2)
+    i.udf_UART7_Process                      0x080187f0   Section        0  main.o(i.udf_UART7_Process)
+    i.udf_USART1_Process                     0x080191c0   Section        0  main.o(i.udf_USART1_Process)
+    i.udf_USART2_Process                     0x08019224   Section        0  main.o(i.udf_USART2_Process)
+    i.udf_USART3_Process                     0x0801aa10   Section        0  main.o(i.udf_USART3_Process)
+    i.udf_get_noEn                           0x0801b1e0   Section        0  main.o(i.udf_get_noEn)
+    i.udf_printf                             0x0801b2b4   Section        0  main.o(i.udf_printf)
+    i.udf_uart1_disable                      0x0801b2f8   Section        0  main.o(i.udf_uart1_disable)
+    .constdata                               0x0801b31c   Section      392  app_cavli.o(.constdata)
+    .constdata                               0x0801b4a4   Section     2687  main.o(.constdata)
+    .constdata                               0x0801bf23   Section       16  at32f4xx_rcc.o(.constdata)
+    APBAHBPscTable                           0x0801bf23   Data           8  at32f4xx_rcc.o(.constdata)
+    ADCPscTable                              0x0801bf2b   Data           8  at32f4xx_rcc.o(.constdata)
+    .constdata                               0x0801bf34   Section     6040  crypto.o(.constdata)
+    table_reduction8                         0x0801c95c   Data         512  crypto.o(.constdata)
+    table_reduction4                         0x0801cb5c   Data          32  crypto.o(.constdata)
+    pad                                      0x0801d4ec   Data          64  crypto.o(.constdata)
+    .constdata                               0x0801d6cc   Section      129  ctype_o.o(.constdata)
+    .constdata                               0x0801d750   Section        4  ctype_o.o(.constdata)
+    table                                    0x0801d750   Data           4  ctype_o.o(.constdata)
+    .conststring                             0x0801d754   Section     1729  app_cavli.o(.conststring)
+    .conststring                             0x0801de18   Section    11844  main.o(.conststring)
     .data                                    0x20000000   Section       80  ota.o(.data)
     .data                                    0x20000050   Section        1  ota.o(.data)
     .data                                    0x20000051   Section        1  ota.o(.data)
     .data                                    0x20000058   Section       56  app_cavli.o(.data)
-    .data                                    0x20000090   Section     1168  main.o(.data)
+    .data                                    0x20000090   Section     1176  main.o(.data)
     dataLength                               0x20000132   Data           2  main.o(.data)
     receivedDataCount                        0x20000134   Data           2  main.o(.data)
     evk_addr                                 0x20000250   Data           8  main.o(.data)
-    wday_name                                0x200004d4   Data          28  main.o(.data)
-    mon_name                                 0x200004f0   Data          48  main.o(.data)
-    .data                                    0x20000520   Section        8  main.o(.data)
-    .data                                    0x20000528   Section        2  main.o(.data)
-    .data                                    0x2000052a   Section        2  at32f4xx_it.o(.data)
-    .data                                    0x2000052c   Section       44  event.o(.data)
-    .data                                    0x20000558   Section       20  system_at32f4xx.o(.data)
-    .data                                    0x2000056c   Section        4  stdout.o(.data)
-    .data                                    0x20000570   Section        4  mvars.o(.data)
-    .data                                    0x20000574   Section        4  mvars.o(.data)
-    .data                                    0x20000578   Section        4  errno.o(.data)
-    _errno                                   0x20000578   Data           4  errno.o(.data)
-    .bss                                     0x2000057c   Section      148  ota.o(.bss)
-    .bss                                     0x20000610   Section     1532  app_cavli.o(.bss)
-    .bss                                     0x20000c0c   Section    147384  main.o(.bss)
-    evk_boardcastbuffer                      0x20023fd7   Data        1000  main.o(.bss)
-    HEAP                                     0x20024bc8   Section      512  startup_at32f403acgt7.o(HEAP)
-    STACK                                    0x20024dc8   Section     8192  startup_at32f403acgt7.o(STACK)
+    wday_name                                0x200004dc   Data          28  main.o(.data)
+    mon_name                                 0x200004f8   Data          48  main.o(.data)
+    .data                                    0x20000528   Section        8  main.o(.data)
+    .data                                    0x20000530   Section        2  main.o(.data)
+    .data                                    0x20000532   Section        2  at32f4xx_it.o(.data)
+    .data                                    0x20000534   Section       44  event.o(.data)
+    .data                                    0x20000560   Section       20  system_at32f4xx.o(.data)
+    .data                                    0x20000574   Section        4  stdout.o(.data)
+    .data                                    0x20000578   Section        4  mvars.o(.data)
+    .data                                    0x2000057c   Section        4  mvars.o(.data)
+    .data                                    0x20000580   Section        4  errno.o(.data)
+    _errno                                   0x20000580   Data           4  errno.o(.data)
+    .bss                                     0x20000584   Section      148  ota.o(.bss)
+    .bss                                     0x20000618   Section     1532  app_cavli.o(.bss)
+    .bss                                     0x20000c14   Section    147384  main.o(.bss)
+    evk_boardcastbuffer                      0x20023fdf   Data        1000  main.o(.bss)
+    HEAP                                     0x20024bd0   Section      512  startup_at32f403acgt7.o(HEAP)
+    STACK                                    0x20024dd0   Section     8192  startup_at32f403acgt7.o(STACK)
 
     Global Symbols
 
@@ -3741,254 +3743,254 @@ Image Symbol Table
     Auto_MAA                                 0x080068e1   Thumb Code    16  main.o(i.Auto_MAA)
     Auto_Read_AMobile2                       0x080068f5   Thumb Code   440  main.o(i.Auto_Read_AMobile2)
     Broadcast_delay                          0x08006b19   Thumb Code    74  main.o(i.Broadcast_delay)
-    BroadcastsendFuntion                     0x08006b8d   Thumb Code   196  main.o(i.BroadcastsendFuntion)
-    BusFault_Handler                         0x08006ca9   Thumb Code     2  at32f4xx_it.o(i.BusFault_Handler)
-    CERG_Command_respond                     0x08006cad   Thumb Code   162  app_cavli.o(i.CERG_Command_respond)
-    CME_Error_Function                       0x08006ecd   Thumb Code    98  app_cavli.o(i.CME_Error_Function)
-    CRC_COMPUTE                              0x08006f75   Thumb Code    82  main.o(i.CRC_COMPUTE)
-    CavliPeriodicDetection                   0x08006fe1   Thumb Code    34  app_cavli.o(i.CavliPeriodicDetection)
-    CavliSendActionFunction                  0x08007005   Thumb Code    80  app_cavli.o(i.CavliSendActionFunction)
-    Cavli_Command_Retry                      0x08007095   Thumb Code   338  app_cavli.o(i.Cavli_Command_Retry)
-    Change_the_Virtual_Leader_IPv6           0x0800732d   Thumb Code    52  main.o(i.Change_the_Virtual_Leader_IPv6)
-    Check_Demand_Type                        0x080073a1   Thumb Code   366  main.o(i.Check_Demand_Type)
-    Check_Meter_Res                          0x080075b1   Thumb Code   192  main.o(i.Check_Meter_Res)
-    Check_OTA_state                          0x080076a1   Thumb Code   270  ota.o(i.Check_OTA_state)
-    Crypto_DeInit                            0x0800786d   Thumb Code     8  crypto.o(i.Crypto_DeInit)
-    DebugMon_Handler                         0x08007875   Thumb Code     2  at32f4xx_it.o(i.DebugMon_Handler)
-    Delay2                                   0x08007877   Thumb Code    76  main.o(i.Delay2)
-    EraseFlashAndRetry                       0x080078c5   Thumb Code    72  ota.o(i.EraseFlashAndRetry)
-    EraseFlashPages                          0x0800797d   Thumb Code    70  ota.o(i.EraseFlashPages)
-    FLASH_ClearFlag                          0x08007a15   Thumb Code    24  at32f4xx_flash.o(i.FLASH_ClearFlag)
-    FLASH_ErasePage                          0x08007a31   Thumb Code   172  at32f4xx_flash.o(i.FLASH_ErasePage)
-    FLASH_GetBank1Status                     0x08007ae5   Thumb Code    34  at32f4xx_flash.o(i.FLASH_GetBank1Status)
-    FLASH_GetBank2Status                     0x08007b0d   Thumb Code    34  at32f4xx_flash.o(i.FLASH_GetBank2Status)
-    FLASH_GetBank3Status                     0x08007b35   Thumb Code    40  at32f4xx_flash.o(i.FLASH_GetBank3Status)
-    FLASH_Lock                               0x08007b61   Thumb Code    20  at32f4xx_flash.o(i.FLASH_Lock)
-    FLASH_ProgramHalfWord                    0x08007b79   Thumb Code   148  at32f4xx_flash.o(i.FLASH_ProgramHalfWord)
-    FLASH_ProgramWord                        0x08007c15   Thumb Code   148  at32f4xx_flash.o(i.FLASH_ProgramWord)
-    FLASH_Unlock                             0x08007cb1   Thumb Code    16  at32f4xx_flash.o(i.FLASH_Unlock)
-    FLASH_WaitForBank1Process                0x08007ccd   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForBank1Process)
-    FLASH_WaitForBank2Process                0x08007ced   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForBank2Process)
-    FLASH_WaitForBank3Process                0x08007d0d   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForBank3Process)
-    FLASH_WaitForProcess                     0x08007d2d   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForProcess)
-    FW_MD5Generation                         0x08007d4d   Thumb Code    98  ota.o(i.FW_MD5Generation)
-    Firewall_Set_Check                       0x08007db5   Thumb Code    82  main.o(i.Firewall_Set_Check)
-    GPIO_Configuration                       0x08007e11   Thumb Code   250  main.o(i.GPIO_Configuration)
-    GPIO_Init                                0x08007f19   Thumb Code   166  at32f4xx_gpio.o(i.GPIO_Init)
-    GPIO_PinsRemapConfig                     0x08007fc1   Thumb Code  1100  at32f4xx_gpio.o(i.GPIO_PinsRemapConfig)
-    GPIO_ReadInputDataBit                    0x0800840d   Thumb Code    14  at32f4xx_gpio.o(i.GPIO_ReadInputDataBit)
-    GPIO_ResetBits                           0x0800841b   Thumb Code     4  at32f4xx_gpio.o(i.GPIO_ResetBits)
-    GPIO_SetBits                             0x0800841f   Thumb Code     4  at32f4xx_gpio.o(i.GPIO_SetBits)
-    Get_Init_METER_ID                        0x08008425   Thumb Code   594  main.o(i.Get_Init_METER_ID)
-    HardFault_Handler                        0x08008779   Thumb Code     2  at32f4xx_it.o(i.HardFault_Handler)
-    IWDG_Enable                              0x0800877d   Thumb Code    10  at32f4xx_iwdg.o(i.IWDG_Enable)
-    IWDG_KeyRegWrite                         0x0800878d   Thumb Code     6  at32f4xx_iwdg.o(i.IWDG_KeyRegWrite)
-    IWDG_ReloadCounter                       0x08008799   Thumb Code    10  at32f4xx_iwdg.o(i.IWDG_ReloadCounter)
-    IWDG_SetPrescaler                        0x080087a9   Thumb Code     6  at32f4xx_iwdg.o(i.IWDG_SetPrescaler)
-    IWDG_SetReload                           0x080087b5   Thumb Code     6  at32f4xx_iwdg.o(i.IWDG_SetReload)
-    Key_Information                          0x080087c1   Thumb Code   132  main.o(i.Key_Information)
-    LSE_Enable                               0x08008899   Thumb Code    80  main.o(i.LSE_Enable)
-    Light_control                            0x080088e9   Thumb Code   170  main.o(i.Light_control)
-    MD5_Append                               0x0800899d   Thumb Code    42  crypto.o(i.MD5_Append)
-    MD5_Finish                               0x080089c7   Thumb Code   144  crypto.o(i.MD5_Finish)
-    MD5_Init                                 0x08008a59   Thumb Code    44  crypto.o(i.MD5_Init)
-    MemManage_Handler                        0x08008a95   Thumb Code     2  at32f4xx_it.o(i.MemManage_Handler)
-    NMI_Handler                              0x08008a97   Thumb Code     2  at32f4xx_it.o(i.NMI_Handler)
-    NVIC_Configuration                       0x08008a99   Thumb Code    62  main.o(i.NVIC_Configuration)
-    NVIC_Init                                0x08008ad9   Thumb Code    96  misc.o(i.NVIC_Init)
-    NVIC_PriorityGroupConfig                 0x08008b3d   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
-    OTA_Action                               0x08008bdd   Thumb Code    30  ota.o(i.OTA_Action)
-    OTA_C2_AckCheck                          0x08008c01   Thumb Code   154  main.o(i.OTA_C2_AckCheck)
-    OTA_C3_AckCheck                          0x08008cd9   Thumb Code   186  main.o(i.OTA_C3_AckCheck)
-    OTA_C4_AckCheck                          0x08008dcd   Thumb Code   174  main.o(i.OTA_C4_AckCheck)
-    OTA_RetryCommand                         0x08008eb9   Thumb Code   574  ota.o(i.OTA_RetryCommand)
-    OTA_SEND_RT581_Action                    0x080091e1   Thumb Code   220  ota.o(i.OTA_SEND_RT581_Action)
-    OTA_SaveFlash                            0x0800933d   Thumb Code   874  ota.o(i.OTA_SaveFlash)
-    OTA_function                             0x080097c1   Thumb Code    76  ota.o(i.OTA_function)
-    On_Demand_date                           0x08009819   Thumb Code   318  main.o(i.On_Demand_date)
-    PWR_BackupAccessCtrl                     0x080099b1   Thumb Code     6  at32f4xx_pwr.o(i.PWR_BackupAccessCtrl)
-    PendSV_Handler                           0x080099bd   Thumb Code     2  at32f4xx_it.o(i.PendSV_Handler)
-    Ping_Meter                               0x080099c1   Thumb Code    82  main.o(i.Ping_Meter)
-    Power_Off_Function                       0x08009a1d   Thumb Code   372  main.o(i.Power_Off_Function)
-    Power_On_Event_Log_Return                0x08009bf5   Thumb Code   592  main.o(i.Power_On_Event_Log_Return)
-    Queue_processing                         0x08009ef9   Thumb Code   574  main.o(i.Queue_processing)
-    RCC_AHBPeriphClockCmd                    0x0800a1b9   Thumb Code    22  at32f4xx_rcc.o(i.RCC_AHBPeriphClockCmd)
-    RCC_APB1PeriphClockCmd                   0x0800a1d5   Thumb Code    22  at32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
-    RCC_APB2PeriphClockCmd                   0x0800a1f1   Thumb Code    22  at32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd)
-    RCC_GetClocksFreq                        0x0800a20d   Thumb Code   260  at32f4xx_rcc.o(i.RCC_GetClocksFreq)
-    RCC_GetFlagStatus                        0x0800a32d   Thumb Code    42  at32f4xx_rcc.o(i.RCC_GetFlagStatus)
-    RCC_LSEConfig                            0x0800a35d   Thumb Code    34  at32f4xx_rcc.o(i.RCC_LSEConfig)
-    RCC_RTCCLKCmd                            0x0800a385   Thumb Code     6  at32f4xx_rcc.o(i.RCC_RTCCLKCmd)
-    RCC_RTCCLKConfig                         0x0800a391   Thumb Code    10  at32f4xx_rcc.o(i.RCC_RTCCLKConfig)
-    RFSTART                                  0x0800a3a1   Thumb Code    56  main.o(i.RFSTART)
-    RTC_ClearINTPendingBit                   0x0800a3f5   Thumb Code    10  at32f4xx_rtc.o(i.RTC_ClearINTPendingBit)
-    RTC_EnterConfigMode                      0x0800a405   Thumb Code    12  at32f4xx_rtc.o(i.RTC_EnterConfigMode)
-    RTC_ExitConfigMode                       0x0800a415   Thumb Code    12  at32f4xx_rtc.o(i.RTC_ExitConfigMode)
-    RTC_GetINTStatus                         0x0800a425   Thumb Code    28  at32f4xx_rtc.o(i.RTC_GetINTStatus)
-    RTC_INTConfig                            0x0800a445   Thumb Code    22  at32f4xx_rtc.o(i.RTC_INTConfig)
-    RTC_IRQHandler                           0x0800a461   Thumb Code   114  at32f4xx_it.o(i.RTC_IRQHandler)
-    RTC_NVIC_Config                          0x0800a525   Thumb Code    32  main.o(i.RTC_NVIC_Config)
-    RTC_SetDIV                               0x0800a545   Thumb Code    28  at32f4xx_rtc.o(i.RTC_SetDIV)
-    RTC_WaitForLastTask                      0x0800a565   Thumb Code    10  at32f4xx_rtc.o(i.RTC_WaitForLastTask)
-    RTC_WaitForSynchro                       0x0800a575   Thumb Code    18  at32f4xx_rtc.o(i.RTC_WaitForSynchro)
-    Rafael_Register                          0x0800a58d   Thumb Code   708  main.o(i.Rafael_Register)
-    ReadFlashData_Normal                     0x0800a8dd   Thumb Code    38  main.o(i.ReadFlashData_Normal)
-    ReadFlashData_Word                       0x0800a90d   Thumb Code    62  main.o(i.ReadFlashData_Word)
-    Reset_FAN                                0x0800a959   Thumb Code   102  main.o(i.Reset_FAN)
-    SET_FAN_TIME                             0x0800a9c9   Thumb Code    76  main.o(i.SET_FAN_TIME)
-    SQBrespone                               0x0800aa19   Thumb Code   162  main.o(i.SQBrespone)
-    SVC_Handler                              0x0800aae5   Thumb Code     2  at32f4xx_it.o(i.SVC_Handler)
-    SaveKey                                  0x0800aae9   Thumb Code    84  main.o(i.SaveKey)
-    Set_Command_Select                       0x0800ac11   Thumb Code   428  main.o(i.Set_Command_Select)
-    Set_IP                                   0x0800ae4d   Thumb Code   126  main.o(i.Set_IP)
-    Set_TOU_C2                               0x0800af41   Thumb Code   134  main.o(i.Set_TOU_C2)
-    SysTick_Handler                          0x0800b035   Thumb Code    56  at32f4xx_it.o(i.SysTick_Handler)
-    SystemInit                               0x0800b075   Thumb Code    84  system_at32f4xx.o(i.SystemInit)
-    TMR2_GLOBAL_IRQHandler                   0x0800b0e1   Thumb Code    22  at32f4xx_it.o(i.TMR2_GLOBAL_IRQHandler)
-    TMR_GetFlagStatus                        0x0800b0f7   Thumb Code    14  at32f4xx_tim.o(i.TMR_GetFlagStatus)
-    UART7_IRQHandler                         0x0800b105   Thumb Code    48  at32f4xx_it.o(i.UART7_IRQHandler)
-    UART_GPIO_Config                         0x0800b13d   Thumb Code   220  uart.o(i.UART_GPIO_Config)
-    UART_RCC_Config                          0x0800b231   Thumb Code   110  uart.o(i.UART_RCC_Config)
-    UART_Set                                 0x0800b2b1   Thumb Code   376  uart.o(i.UART_Set)
-    USART1_IRQHandler                        0x0800b439   Thumb Code    26  at32f4xx_it.o(i.USART1_IRQHandler)
-    USART2_IRQHandler                        0x0800b459   Thumb Code    38  at32f4xx_it.o(i.USART2_IRQHandler)
-    USART3_IRQHandler                        0x0800b485   Thumb Code    38  at32f4xx_it.o(i.USART3_IRQHandler)
-    USART_ClearFlag                          0x0800b4b1   Thumb Code     8  at32f4xx_usart.o(i.USART_ClearFlag)
-    USART_ClearITPendingBit                  0x0800b4b9   Thumb Code    16  at32f4xx_usart.o(i.USART_ClearITPendingBit)
-    USART_ClockInit                          0x0800b4c9   Thumb Code    30  at32f4xx_usart.o(i.USART_ClockInit)
-    USART_Cmd                                0x0800b4e7   Thumb Code    24  at32f4xx_usart.o(i.USART_Cmd)
-    USART_GetFlagStatus                      0x0800b4ff   Thumb Code    14  at32f4xx_usart.o(i.USART_GetFlagStatus)
-    USART_GetITStatus                        0x0800b50d   Thumb Code    64  at32f4xx_usart.o(i.USART_GetITStatus)
-    USART_INTConfig                          0x0800b54d   Thumb Code    54  at32f4xx_usart.o(i.USART_INTConfig)
-    USART_Init                               0x0800b585   Thumb Code   178  at32f4xx_usart.o(i.USART_Init)
-    USART_ReceiveData                        0x0800b649   Thumb Code     8  at32f4xx_usart.o(i.USART_ReceiveData)
-    USART_SendData                           0x0800b651   Thumb Code     8  at32f4xx_usart.o(i.USART_SendData)
-    UartInit                                 0x0800b659   Thumb Code    26  uart.o(i.UartInit)
-    UpdateCRC16                              0x0800b675   Thumb Code    58  main.o(i.UpdateCRC16)
-    UsageFault_Handler                       0x0800b6b5   Thumb Code     2  at32f4xx_it.o(i.UsageFault_Handler)
-    WatchDog1                                0x0800b6c5   Thumb Code    44  main.o(i.WatchDog1)
-    WriteFlashData                           0x0800b6f5   Thumb Code    82  main.o(i.WriteFlashData)
-    WriteFlashData_Word                      0x0800b775   Thumb Code   106  main.o(i.WriteFlashData_Word)
-    __0printf$8                              0x0800b7e1   Thumb Code    22  printf8.o(i.__0printf$8)
-    __1printf$8                              0x0800b7e1   Thumb Code     0  printf8.o(i.__0printf$8)
-    __2printf                                0x0800b7e1   Thumb Code     0  printf8.o(i.__0printf$8)
-    __0sprintf$8                             0x0800b801   Thumb Code    34  printf8.o(i.__0sprintf$8)
-    __1sprintf$8                             0x0800b801   Thumb Code     0  printf8.o(i.__0sprintf$8)
-    __2sprintf                               0x0800b801   Thumb Code     0  printf8.o(i.__0sprintf$8)
-    __aeabi_errno_addr                       0x0800b829   Thumb Code     4  errno.o(i.__aeabi_errno_addr)
-    __rt_errno_addr                          0x0800b829   Thumb Code     0  errno.o(i.__aeabi_errno_addr)
-    __hardfp_difftime                        0x0800b831   Thumb Code    42  difftime.o(i.__hardfp_difftime)
-    __scatterload_copy                       0x0800b85b   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x0800b869   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x0800b86b   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    basic_settings                           0x0800bcd9   Thumb Code   592  main.o(i.basic_settings)
-    batch_command_processing                 0x0800c279   Thumb Code   192  main.o(i.batch_command_processing)
-    buffer_read                              0x0800c365   Thumb Code    42  main.o(i.buffer_read)
-    buffer_write                             0x0800c38f   Thumb Code    30  main.o(i.buffer_write)
-    calculate_checksum                       0x0800c3ad   Thumb Code    96  main.o(i.calculate_checksum)
-    change_state                             0x0800c481   Thumb Code   350  main.o(i.change_state)
-    checkCavliBootStepsFlag                  0x0800c601   Thumb Code   122  app_cavli.o(i.checkCavliBootStepsFlag)
-    checkCavliBusyFlag                       0x0800c6a5   Thumb Code   204  app_cavli.o(i.checkCavliBusyFlag)
-    checkCavliClientChannelStatus            0x0800c7a9   Thumb Code   102  app_cavli.o(i.checkCavliClientChannelStatus)
-    checkCavliSendStatusFlag                 0x0800c841   Thumb Code    38  app_cavli.o(i.checkCavliSendStatusFlag)
-    checkCavliSend_RespondFlag               0x0800c86d   Thumb Code    22  app_cavli.o(i.checkCavliSend_RespondFlag)
-    checkIfHESCommandsAreConcatenated        0x0800c889   Thumb Code   124  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
-    checkIfSendCommandsAreConcatenated       0x0800c9bd   Thumb Code   248  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
-    crl_u_MD5_Finish                         0x0800cb59   Thumb Code   210  crypto.o(i.crl_u_MD5_Finish)
-    crl_u_MD5_Update                         0x0800cc31   Thumb Code   150  crypto.o(i.crl_u_MD5_Update)
-    custom_localtime                         0x0800ccc9   Thumb Code   180  main.o(i.custom_localtime)
-    days_in_month                            0x0800cd81   Thumb Code    52  main.o(i.days_in_month)
-    evaluate_commandAM1                      0x0800cdb5   Thumb Code  1504  main.o(i.evaluate_commandAM1)
-    evaluate_commandAM2                      0x0800d3d9   Thumb Code  1584  main.o(i.evaluate_commandAM2)
-    extractTcpConnectedChannels              0x0800daad   Thumb Code   128  app_cavli.o(i.extractTcpConnectedChannels)
-    findAndProcessData                       0x0800dbc9   Thumb Code   268  main.o(i.findAndProcessData)
-    findConcatenatedCommands                 0x0800ddd9   Thumb Code   316  app_cavli.o(i.findConcatenatedCommands)
-    flag_based_time_counting_funtion         0x0800e01d   Thumb Code  2750  main.o(i.flag_based_time_counting_funtion)
-    flag_status                              0x0800eb35   Thumb Code  9670  main.o(i.flag_status)
-    flash_Information                        0x08011171   Thumb Code   504  main.o(i.flash_Information)
-    flashsetfuntion                          0x08011751   Thumb Code   330  main.o(i.flashsetfuntion)
-    fputc                                    0x08011909   Thumb Code    38  main.o(i.fputc)
-    free                                     0x08011939   Thumb Code    76  malloc.o(i.free)
-    getErrorMessage                          0x08011989   Thumb Code    42  app_cavli.o(i.getErrorMessage)
-    is_leap_year                             0x08011b35   Thumb Code    38  main.o(i.is_leap_year)
-    main                                     0x08011b5d   Thumb Code  1962  main.o(i.main)
-    malloc                                   0x080123c1   Thumb Code    92  malloc.o(i.malloc)
-    mktime64                                 0x08012c3d   Thumb Code   162  main.o(i.mktime64)
-    on_Demand_Task_Assembly                  0x08012ced   Thumb Code   470  main.o(i.on_Demand_Task_Assembly)
-    parseLength                              0x08012f5d   Thumb Code    58  main.o(i.parseLength)
-    periodicallyCloseClientChannels          0x08012fb1   Thumb Code    74  app_cavli.o(i.periodicallyCloseClientChannels)
-    preprocessData                           0x0801303d   Thumb Code    52  main.o(i.preprocessData)
-    processCommand                           0x08013071   Thumb Code  2030  main.o(i.processCommand)
-    process_uart_data                        0x080139b5   Thumb Code   340  main.o(i.process_uart_data)
-    receive_queue                            0x08013b45   Thumb Code    98  main.o(i.receive_queue)
-    register_command                         0x08013bd1   Thumb Code   156  main.o(i.register_command)
-    reset_buffer                             0x08013cc1   Thumb Code    24  main.o(i.reset_buffer)
-    sendAscii                                0x08013ce1   Thumb Code    72  main.o(i.sendAscii)
-    send_OTARafael_command                   0x08013d45   Thumb Code   200  ota.o(i.send_OTARafael_command)
-    send_Rafael_command                      0x08013e35   Thumb Code   146  main.o(i.send_Rafael_command)
-    set_Test                                 0x08013ee9   Thumb Code   184  main.o(i.set_Test)
-    uart_set                                 0x08013fa9   Thumb Code    30  main.o(i.uart_set)
-    udf_AES_GCM_Decrypt                      0x08013fd9   Thumb Code   442  main.o(i.udf_AES_GCM_Decrypt)
-    udf_AES_GCM_Encrypt                      0x08014259   Thumb Code   432  main.o(i.udf_AES_GCM_Encrypt)
-    udf_Action_Transmit                      0x080144cd   Thumb Code   802  main.o(i.udf_Action_Transmit)
-    udf_Alarm_Register1                      0x08014845   Thumb Code     2  main.o(i.udf_Alarm_Register1)
-    udf_Broadcast_Rafael_data                0x08014849   Thumb Code   200  main.o(i.udf_Broadcast_Rafael_data)
-    udf_CAVLI_CFUN                           0x0801492d   Thumb Code    36  app_cavli.o(i.udf_CAVLI_CFUN)
-    udf_CavliBootSteps_Actions               0x08014979   Thumb Code   254  app_cavli.o(i.udf_CavliBootSteps_Actions)
-    udf_Cavli_Arrived_Actions                0x08014b6d   Thumb Code   270  app_cavli.o(i.udf_Cavli_Arrived_Actions)
-    udf_Cavli_Bootup                         0x08014d7d   Thumb Code   108  app_cavli.o(i.udf_Cavli_Bootup)
-    udf_Cavli_Command                        0x08014df5   Thumb Code  2062  app_cavli.o(i.udf_Cavli_Command)
-    udf_Cavli_Send                           0x08015685   Thumb Code    98  app_cavli.o(i.udf_Cavli_Send)
-    udf_Cavli_atcmd                          0x08015709   Thumb Code    50  app_cavli.o(i.udf_Cavli_atcmd)
-    udf_Check_USART1_IT                      0x08015745   Thumb Code    42  main.o(i.udf_Check_USART1_IT)
-    udf_Check_USART1_MAIN                    0x0801577d   Thumb Code    34  main.o(i.udf_Check_USART1_MAIN)
-    udf_Check_USART2_IT                      0x080157a5   Thumb Code    70  main.o(i.udf_Check_USART2_IT)
-    udf_Check_USART2_MAIN                    0x080157f9   Thumb Code    34  main.o(i.udf_Check_USART2_MAIN)
-    udf_Check_USART3_IT                      0x08015821   Thumb Code   140  main.o(i.udf_Check_USART3_IT)
-    udf_Check_USART3_MAIN                    0x080158c9   Thumb Code    34  main.o(i.udf_Check_USART3_MAIN)
-    udf_DAS_Transmit                         0x080158f1   Thumb Code   390  main.o(i.udf_DAS_Transmit)
-    udf_GetData_Request                      0x08015ad5   Thumb Code   744  main.o(i.udf_GetData_Request)
-    udf_Get_ALT                              0x08015e1d   Thumb Code    30  main.o(i.udf_Get_ALT)
-    udf_Get_Loadprofile                      0x08015e55   Thumb Code    30  main.o(i.udf_Get_Loadprofile)
-    udf_Get_Midnight                         0x08015e8d   Thumb Code    30  main.o(i.udf_Get_Midnight)
-    udf_Get_New_Number_of_pens               0x08015ec5   Thumb Code   292  main.o(i.udf_Get_New_Number_of_pens)
-    udf_Get_continue                         0x0801601d   Thumb Code   254  main.o(i.udf_Get_continue)
-    udf_Han_Client                           0x08016171   Thumb Code   278  main.o(i.udf_Han_Client)
-    udf_Management_Client                    0x080162c9   Thumb Code   278  main.o(i.udf_Management_Client)
-    udf_Meter_Process                        0x08016429   Thumb Code  4136  main.o(i.udf_Meter_Process)
-    udf_Power_Off_action                     0x08017525   Thumb Code   242  main.o(i.udf_Power_Off_action)
-    udf_Rafael_Evkdata                       0x08017695   Thumb Code   106  main.o(i.udf_Rafael_Evkdata)
-    udf_Rafael_data                          0x08017705   Thumb Code   676  main.o(i.udf_Rafael_data)
-    udf_SMIP_Res                             0x08017a71   Thumb Code   118  main.o(i.udf_SMIP_Res)
-    udf_Send_AARQ                            0x08017b11   Thumb Code   524  main.o(i.udf_Send_AARQ)
-    udf_Send_DISC                            0x08017d7d   Thumb Code   142  main.o(i.udf_Send_DISC)
-    udf_Send_SNRM                            0x08017e79   Thumb Code   146  main.o(i.udf_Send_SNRM)
-    udf_Set_Transmit                         0x08017f79   Thumb Code   714  main.o(i.udf_Set_Transmit)
-    udf_Systick_AMobile2                     0x08018289   Thumb Code   372  main.o(i.udf_Systick_AMobile2)
-    udf_UART7_Process                        0x08018401   Thumb Code  2226  main.o(i.udf_UART7_Process)
-    udf_USART1_Process                       0x08018db1   Thumb Code    90  main.o(i.udf_USART1_Process)
-    udf_USART2_Process                       0x08018e15   Thumb Code  6112  main.o(i.udf_USART2_Process)
-    udf_USART3_Process                       0x0801a605   Thumb Code  1848  main.o(i.udf_USART3_Process)
-    udf_get_noEn                             0x0801adb1   Thumb Code   146  main.o(i.udf_get_noEn)
-    udf_printf                               0x0801ae85   Thumb Code    58  main.o(i.udf_printf)
-    udf_uart1_disable                        0x0801aec9   Thumb Code    32  main.o(i.udf_uart1_disable)
-    Sbox                                     0x0801bb04   Data         256  crypto.o(.constdata)
-    InvSbox                                  0x0801bc04   Data         256  crypto.o(.constdata)
-    rcon                                     0x0801bd04   Data          40  crypto.o(.constdata)
-    enc_table                                0x0801bd2c   Data        1024  crypto.o(.constdata)
-    dec_table                                0x0801c12c   Data        1024  crypto.o(.constdata)
-    SP1                                      0x0801c74c   Data         256  crypto.o(.constdata)
-    SP2                                      0x0801c84c   Data         256  crypto.o(.constdata)
-    SP3                                      0x0801c94c   Data         256  crypto.o(.constdata)
-    SP4                                      0x0801ca4c   Data         256  crypto.o(.constdata)
-    SP5                                      0x0801cb4c   Data         256  crypto.o(.constdata)
-    SP6                                      0x0801cc4c   Data         256  crypto.o(.constdata)
-    SP7                                      0x0801cd4c   Data         256  crypto.o(.constdata)
-    SP8                                      0x0801ce4c   Data         256  crypto.o(.constdata)
-    K256                                     0x0801cf4c   Data         256  crypto.o(.constdata)
-    __ctype_table                            0x0801d29c   Data         129  ctype_o.o(.constdata)
-    Region$$Table$$Base                      0x08020680   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x080206a0   Number         0  anon$$obj.o(Region$$Table)
+    BroadcastsendFuntion                     0x08006b8d   Thumb Code   336  main.o(i.BroadcastsendFuntion)
+    BusFault_Handler                         0x08006d39   Thumb Code     2  at32f4xx_it.o(i.BusFault_Handler)
+    CERG_Command_respond                     0x08006d3d   Thumb Code   162  app_cavli.o(i.CERG_Command_respond)
+    CME_Error_Function                       0x08006f5d   Thumb Code    98  app_cavli.o(i.CME_Error_Function)
+    CRC_COMPUTE                              0x08007005   Thumb Code    82  main.o(i.CRC_COMPUTE)
+    CavliPeriodicDetection                   0x08007071   Thumb Code    34  app_cavli.o(i.CavliPeriodicDetection)
+    CavliSendActionFunction                  0x08007095   Thumb Code    80  app_cavli.o(i.CavliSendActionFunction)
+    Cavli_Command_Retry                      0x08007125   Thumb Code   338  app_cavli.o(i.Cavli_Command_Retry)
+    Change_the_Virtual_Leader_IPv6           0x080073bd   Thumb Code    52  main.o(i.Change_the_Virtual_Leader_IPv6)
+    Check_Demand_Type                        0x08007431   Thumb Code   366  main.o(i.Check_Demand_Type)
+    Check_Meter_Res                          0x08007641   Thumb Code   192  main.o(i.Check_Meter_Res)
+    Check_OTA_state                          0x08007731   Thumb Code   270  ota.o(i.Check_OTA_state)
+    Crypto_DeInit                            0x080078fd   Thumb Code     8  crypto.o(i.Crypto_DeInit)
+    DebugMon_Handler                         0x08007905   Thumb Code     2  at32f4xx_it.o(i.DebugMon_Handler)
+    Delay2                                   0x08007907   Thumb Code    76  main.o(i.Delay2)
+    EraseFlashAndRetry                       0x08007955   Thumb Code    72  ota.o(i.EraseFlashAndRetry)
+    EraseFlashPages                          0x08007a0d   Thumb Code    70  ota.o(i.EraseFlashPages)
+    FLASH_ClearFlag                          0x08007aa5   Thumb Code    24  at32f4xx_flash.o(i.FLASH_ClearFlag)
+    FLASH_ErasePage                          0x08007ac1   Thumb Code   172  at32f4xx_flash.o(i.FLASH_ErasePage)
+    FLASH_GetBank1Status                     0x08007b75   Thumb Code    34  at32f4xx_flash.o(i.FLASH_GetBank1Status)
+    FLASH_GetBank2Status                     0x08007b9d   Thumb Code    34  at32f4xx_flash.o(i.FLASH_GetBank2Status)
+    FLASH_GetBank3Status                     0x08007bc5   Thumb Code    40  at32f4xx_flash.o(i.FLASH_GetBank3Status)
+    FLASH_Lock                               0x08007bf1   Thumb Code    20  at32f4xx_flash.o(i.FLASH_Lock)
+    FLASH_ProgramHalfWord                    0x08007c09   Thumb Code   148  at32f4xx_flash.o(i.FLASH_ProgramHalfWord)
+    FLASH_ProgramWord                        0x08007ca5   Thumb Code   148  at32f4xx_flash.o(i.FLASH_ProgramWord)
+    FLASH_Unlock                             0x08007d41   Thumb Code    16  at32f4xx_flash.o(i.FLASH_Unlock)
+    FLASH_WaitForBank1Process                0x08007d5d   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForBank1Process)
+    FLASH_WaitForBank2Process                0x08007d7d   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForBank2Process)
+    FLASH_WaitForBank3Process                0x08007d9d   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForBank3Process)
+    FLASH_WaitForProcess                     0x08007dbd   Thumb Code    32  at32f4xx_flash.o(i.FLASH_WaitForProcess)
+    FW_MD5Generation                         0x08007ddd   Thumb Code    98  ota.o(i.FW_MD5Generation)
+    Firewall_Set_Check                       0x08007e45   Thumb Code    82  main.o(i.Firewall_Set_Check)
+    GPIO_Configuration                       0x08007ea1   Thumb Code   250  main.o(i.GPIO_Configuration)
+    GPIO_Init                                0x08007fa9   Thumb Code   166  at32f4xx_gpio.o(i.GPIO_Init)
+    GPIO_PinsRemapConfig                     0x08008051   Thumb Code  1100  at32f4xx_gpio.o(i.GPIO_PinsRemapConfig)
+    GPIO_ReadInputDataBit                    0x0800849d   Thumb Code    14  at32f4xx_gpio.o(i.GPIO_ReadInputDataBit)
+    GPIO_ResetBits                           0x080084ab   Thumb Code     4  at32f4xx_gpio.o(i.GPIO_ResetBits)
+    GPIO_SetBits                             0x080084af   Thumb Code     4  at32f4xx_gpio.o(i.GPIO_SetBits)
+    Get_Init_METER_ID                        0x080084b5   Thumb Code   594  main.o(i.Get_Init_METER_ID)
+    HardFault_Handler                        0x08008809   Thumb Code     2  at32f4xx_it.o(i.HardFault_Handler)
+    IWDG_Enable                              0x0800880d   Thumb Code    10  at32f4xx_iwdg.o(i.IWDG_Enable)
+    IWDG_KeyRegWrite                         0x0800881d   Thumb Code     6  at32f4xx_iwdg.o(i.IWDG_KeyRegWrite)
+    IWDG_ReloadCounter                       0x08008829   Thumb Code    10  at32f4xx_iwdg.o(i.IWDG_ReloadCounter)
+    IWDG_SetPrescaler                        0x08008839   Thumb Code     6  at32f4xx_iwdg.o(i.IWDG_SetPrescaler)
+    IWDG_SetReload                           0x08008845   Thumb Code     6  at32f4xx_iwdg.o(i.IWDG_SetReload)
+    Key_Information                          0x08008851   Thumb Code   132  main.o(i.Key_Information)
+    LSE_Enable                               0x08008929   Thumb Code    80  main.o(i.LSE_Enable)
+    Light_control                            0x08008979   Thumb Code   170  main.o(i.Light_control)
+    MD5_Append                               0x08008a2d   Thumb Code    42  crypto.o(i.MD5_Append)
+    MD5_Finish                               0x08008a57   Thumb Code   144  crypto.o(i.MD5_Finish)
+    MD5_Init                                 0x08008ae9   Thumb Code    44  crypto.o(i.MD5_Init)
+    MemManage_Handler                        0x08008b25   Thumb Code     2  at32f4xx_it.o(i.MemManage_Handler)
+    NMI_Handler                              0x08008b27   Thumb Code     2  at32f4xx_it.o(i.NMI_Handler)
+    NVIC_Configuration                       0x08008b29   Thumb Code    62  main.o(i.NVIC_Configuration)
+    NVIC_Init                                0x08008b69   Thumb Code    96  misc.o(i.NVIC_Init)
+    NVIC_PriorityGroupConfig                 0x08008bcd   Thumb Code    10  misc.o(i.NVIC_PriorityGroupConfig)
+    OTA_Action                               0x08008c6d   Thumb Code    30  ota.o(i.OTA_Action)
+    OTA_C2_AckCheck                          0x08008c91   Thumb Code   154  main.o(i.OTA_C2_AckCheck)
+    OTA_C3_AckCheck                          0x08008d69   Thumb Code   186  main.o(i.OTA_C3_AckCheck)
+    OTA_C4_AckCheck                          0x08008e5d   Thumb Code   174  main.o(i.OTA_C4_AckCheck)
+    OTA_RetryCommand                         0x08008f49   Thumb Code   574  ota.o(i.OTA_RetryCommand)
+    OTA_SEND_RT581_Action                    0x08009271   Thumb Code   220  ota.o(i.OTA_SEND_RT581_Action)
+    OTA_SaveFlash                            0x080093cd   Thumb Code   874  ota.o(i.OTA_SaveFlash)
+    OTA_function                             0x08009851   Thumb Code    76  ota.o(i.OTA_function)
+    On_Demand_date                           0x080098a9   Thumb Code   318  main.o(i.On_Demand_date)
+    PWR_BackupAccessCtrl                     0x08009a41   Thumb Code     6  at32f4xx_pwr.o(i.PWR_BackupAccessCtrl)
+    PendSV_Handler                           0x08009a4d   Thumb Code     2  at32f4xx_it.o(i.PendSV_Handler)
+    Ping_Meter                               0x08009a51   Thumb Code    82  main.o(i.Ping_Meter)
+    Power_Off_Function                       0x08009aad   Thumb Code   372  main.o(i.Power_Off_Function)
+    Power_On_Event_Log_Return                0x08009c85   Thumb Code   592  main.o(i.Power_On_Event_Log_Return)
+    Queue_processing                         0x08009f89   Thumb Code   576  main.o(i.Queue_processing)
+    RCC_AHBPeriphClockCmd                    0x0800a24d   Thumb Code    22  at32f4xx_rcc.o(i.RCC_AHBPeriphClockCmd)
+    RCC_APB1PeriphClockCmd                   0x0800a269   Thumb Code    22  at32f4xx_rcc.o(i.RCC_APB1PeriphClockCmd)
+    RCC_APB2PeriphClockCmd                   0x0800a285   Thumb Code    22  at32f4xx_rcc.o(i.RCC_APB2PeriphClockCmd)
+    RCC_GetClocksFreq                        0x0800a2a1   Thumb Code   260  at32f4xx_rcc.o(i.RCC_GetClocksFreq)
+    RCC_GetFlagStatus                        0x0800a3c1   Thumb Code    42  at32f4xx_rcc.o(i.RCC_GetFlagStatus)
+    RCC_LSEConfig                            0x0800a3f1   Thumb Code    34  at32f4xx_rcc.o(i.RCC_LSEConfig)
+    RCC_RTCCLKCmd                            0x0800a419   Thumb Code     6  at32f4xx_rcc.o(i.RCC_RTCCLKCmd)
+    RCC_RTCCLKConfig                         0x0800a425   Thumb Code    10  at32f4xx_rcc.o(i.RCC_RTCCLKConfig)
+    RFSTART                                  0x0800a435   Thumb Code    56  main.o(i.RFSTART)
+    RTC_ClearINTPendingBit                   0x0800a489   Thumb Code    10  at32f4xx_rtc.o(i.RTC_ClearINTPendingBit)
+    RTC_EnterConfigMode                      0x0800a499   Thumb Code    12  at32f4xx_rtc.o(i.RTC_EnterConfigMode)
+    RTC_ExitConfigMode                       0x0800a4a9   Thumb Code    12  at32f4xx_rtc.o(i.RTC_ExitConfigMode)
+    RTC_GetINTStatus                         0x0800a4b9   Thumb Code    28  at32f4xx_rtc.o(i.RTC_GetINTStatus)
+    RTC_INTConfig                            0x0800a4d9   Thumb Code    22  at32f4xx_rtc.o(i.RTC_INTConfig)
+    RTC_IRQHandler                           0x0800a4f5   Thumb Code   114  at32f4xx_it.o(i.RTC_IRQHandler)
+    RTC_NVIC_Config                          0x0800a5b9   Thumb Code    32  main.o(i.RTC_NVIC_Config)
+    RTC_SetDIV                               0x0800a5d9   Thumb Code    28  at32f4xx_rtc.o(i.RTC_SetDIV)
+    RTC_WaitForLastTask                      0x0800a5f9   Thumb Code    10  at32f4xx_rtc.o(i.RTC_WaitForLastTask)
+    RTC_WaitForSynchro                       0x0800a609   Thumb Code    18  at32f4xx_rtc.o(i.RTC_WaitForSynchro)
+    Rafael_Register                          0x0800a621   Thumb Code   708  main.o(i.Rafael_Register)
+    ReadFlashData_Normal                     0x0800a971   Thumb Code    38  main.o(i.ReadFlashData_Normal)
+    ReadFlashData_Word                       0x0800a9a1   Thumb Code    62  main.o(i.ReadFlashData_Word)
+    Reset_FAN                                0x0800a9ed   Thumb Code   102  main.o(i.Reset_FAN)
+    SET_FAN_TIME                             0x0800aa5d   Thumb Code    76  main.o(i.SET_FAN_TIME)
+    SQBrespone                               0x0800aaad   Thumb Code   162  main.o(i.SQBrespone)
+    SVC_Handler                              0x0800ab79   Thumb Code     2  at32f4xx_it.o(i.SVC_Handler)
+    SaveKey                                  0x0800ab7d   Thumb Code    84  main.o(i.SaveKey)
+    Set_Command_Select                       0x0800aca5   Thumb Code   428  main.o(i.Set_Command_Select)
+    Set_IP                                   0x0800aee1   Thumb Code   126  main.o(i.Set_IP)
+    Set_TOU_C2                               0x0800afd5   Thumb Code   134  main.o(i.Set_TOU_C2)
+    SysTick_Handler                          0x0800b0c9   Thumb Code    56  at32f4xx_it.o(i.SysTick_Handler)
+    SystemInit                               0x0800b109   Thumb Code    84  system_at32f4xx.o(i.SystemInit)
+    TMR2_GLOBAL_IRQHandler                   0x0800b175   Thumb Code    22  at32f4xx_it.o(i.TMR2_GLOBAL_IRQHandler)
+    TMR_GetFlagStatus                        0x0800b18b   Thumb Code    14  at32f4xx_tim.o(i.TMR_GetFlagStatus)
+    UART7_IRQHandler                         0x0800b199   Thumb Code    48  at32f4xx_it.o(i.UART7_IRQHandler)
+    UART_GPIO_Config                         0x0800b1d1   Thumb Code   220  uart.o(i.UART_GPIO_Config)
+    UART_RCC_Config                          0x0800b2c5   Thumb Code   110  uart.o(i.UART_RCC_Config)
+    UART_Set                                 0x0800b345   Thumb Code   376  uart.o(i.UART_Set)
+    USART1_IRQHandler                        0x0800b4cd   Thumb Code    26  at32f4xx_it.o(i.USART1_IRQHandler)
+    USART2_IRQHandler                        0x0800b4ed   Thumb Code    38  at32f4xx_it.o(i.USART2_IRQHandler)
+    USART3_IRQHandler                        0x0800b519   Thumb Code    38  at32f4xx_it.o(i.USART3_IRQHandler)
+    USART_ClearFlag                          0x0800b545   Thumb Code     8  at32f4xx_usart.o(i.USART_ClearFlag)
+    USART_ClearITPendingBit                  0x0800b54d   Thumb Code    16  at32f4xx_usart.o(i.USART_ClearITPendingBit)
+    USART_ClockInit                          0x0800b55d   Thumb Code    30  at32f4xx_usart.o(i.USART_ClockInit)
+    USART_Cmd                                0x0800b57b   Thumb Code    24  at32f4xx_usart.o(i.USART_Cmd)
+    USART_GetFlagStatus                      0x0800b593   Thumb Code    14  at32f4xx_usart.o(i.USART_GetFlagStatus)
+    USART_GetITStatus                        0x0800b5a1   Thumb Code    64  at32f4xx_usart.o(i.USART_GetITStatus)
+    USART_INTConfig                          0x0800b5e1   Thumb Code    54  at32f4xx_usart.o(i.USART_INTConfig)
+    USART_Init                               0x0800b619   Thumb Code   178  at32f4xx_usart.o(i.USART_Init)
+    USART_ReceiveData                        0x0800b6dd   Thumb Code     8  at32f4xx_usart.o(i.USART_ReceiveData)
+    USART_SendData                           0x0800b6e5   Thumb Code     8  at32f4xx_usart.o(i.USART_SendData)
+    UartInit                                 0x0800b6ed   Thumb Code    26  uart.o(i.UartInit)
+    UpdateCRC16                              0x0800b709   Thumb Code    58  main.o(i.UpdateCRC16)
+    UsageFault_Handler                       0x0800b749   Thumb Code     2  at32f4xx_it.o(i.UsageFault_Handler)
+    WatchDog1                                0x0800b759   Thumb Code    44  main.o(i.WatchDog1)
+    WriteFlashData                           0x0800b789   Thumb Code    82  main.o(i.WriteFlashData)
+    WriteFlashData_Word                      0x0800b809   Thumb Code   106  main.o(i.WriteFlashData_Word)
+    __0printf$8                              0x0800b875   Thumb Code    22  printf8.o(i.__0printf$8)
+    __1printf$8                              0x0800b875   Thumb Code     0  printf8.o(i.__0printf$8)
+    __2printf                                0x0800b875   Thumb Code     0  printf8.o(i.__0printf$8)
+    __0sprintf$8                             0x0800b895   Thumb Code    34  printf8.o(i.__0sprintf$8)
+    __1sprintf$8                             0x0800b895   Thumb Code     0  printf8.o(i.__0sprintf$8)
+    __2sprintf                               0x0800b895   Thumb Code     0  printf8.o(i.__0sprintf$8)
+    __aeabi_errno_addr                       0x0800b8bd   Thumb Code     4  errno.o(i.__aeabi_errno_addr)
+    __rt_errno_addr                          0x0800b8bd   Thumb Code     0  errno.o(i.__aeabi_errno_addr)
+    __hardfp_difftime                        0x0800b8c5   Thumb Code    42  difftime.o(i.__hardfp_difftime)
+    __scatterload_copy                       0x0800b8ef   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x0800b8fd   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x0800b8ff   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    basic_settings                           0x0800bd6d   Thumb Code   592  main.o(i.basic_settings)
+    batch_command_processing                 0x0800c30d   Thumb Code   192  main.o(i.batch_command_processing)
+    buffer_read                              0x0800c3f9   Thumb Code    42  main.o(i.buffer_read)
+    buffer_write                             0x0800c423   Thumb Code    30  main.o(i.buffer_write)
+    calculate_checksum                       0x0800c441   Thumb Code    96  main.o(i.calculate_checksum)
+    change_state                             0x0800c515   Thumb Code   350  main.o(i.change_state)
+    checkCavliBootStepsFlag                  0x0800c695   Thumb Code   122  app_cavli.o(i.checkCavliBootStepsFlag)
+    checkCavliBusyFlag                       0x0800c739   Thumb Code   204  app_cavli.o(i.checkCavliBusyFlag)
+    checkCavliClientChannelStatus            0x0800c83d   Thumb Code   102  app_cavli.o(i.checkCavliClientChannelStatus)
+    checkCavliSendStatusFlag                 0x0800c8d5   Thumb Code    38  app_cavli.o(i.checkCavliSendStatusFlag)
+    checkCavliSend_RespondFlag               0x0800c901   Thumb Code    22  app_cavli.o(i.checkCavliSend_RespondFlag)
+    checkIfHESCommandsAreConcatenated        0x0800c91d   Thumb Code   124  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
+    checkIfSendCommandsAreConcatenated       0x0800ca51   Thumb Code   248  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
+    crl_u_MD5_Finish                         0x0800cbed   Thumb Code   210  crypto.o(i.crl_u_MD5_Finish)
+    crl_u_MD5_Update                         0x0800ccc5   Thumb Code   150  crypto.o(i.crl_u_MD5_Update)
+    custom_localtime                         0x0800cd5d   Thumb Code   180  main.o(i.custom_localtime)
+    days_in_month                            0x0800ce15   Thumb Code    52  main.o(i.days_in_month)
+    evaluate_commandAM1                      0x0800ce49   Thumb Code  1504  main.o(i.evaluate_commandAM1)
+    evaluate_commandAM2                      0x0800d46d   Thumb Code  1610  main.o(i.evaluate_commandAM2)
+    extractTcpConnectedChannels              0x0800db69   Thumb Code   128  app_cavli.o(i.extractTcpConnectedChannels)
+    findAndProcessData                       0x0800dc85   Thumb Code   268  main.o(i.findAndProcessData)
+    findConcatenatedCommands                 0x0800de95   Thumb Code   316  app_cavli.o(i.findConcatenatedCommands)
+    flag_based_time_counting_funtion         0x0800e0d9   Thumb Code  2812  main.o(i.flag_based_time_counting_funtion)
+    flag_status                              0x0800ec49   Thumb Code 10370  main.o(i.flag_status)
+    flash_Information                        0x080114f5   Thumb Code   504  main.o(i.flash_Information)
+    flashsetfuntion                          0x08011ad5   Thumb Code   330  main.o(i.flashsetfuntion)
+    fputc                                    0x08011c8d   Thumb Code    38  main.o(i.fputc)
+    free                                     0x08011cbd   Thumb Code    76  malloc.o(i.free)
+    getErrorMessage                          0x08011d0d   Thumb Code    42  app_cavli.o(i.getErrorMessage)
+    is_leap_year                             0x08011eb9   Thumb Code    38  main.o(i.is_leap_year)
+    main                                     0x08011ee1   Thumb Code  1962  main.o(i.main)
+    malloc                                   0x08012745   Thumb Code    92  malloc.o(i.malloc)
+    mktime64                                 0x08012fc1   Thumb Code   162  main.o(i.mktime64)
+    on_Demand_Task_Assembly                  0x08013071   Thumb Code   470  main.o(i.on_Demand_Task_Assembly)
+    parseLength                              0x080132e1   Thumb Code    58  main.o(i.parseLength)
+    periodicallyCloseClientChannels          0x08013335   Thumb Code    74  app_cavli.o(i.periodicallyCloseClientChannels)
+    preprocessData                           0x080133c1   Thumb Code    52  main.o(i.preprocessData)
+    processCommand                           0x080133f5   Thumb Code  2030  main.o(i.processCommand)
+    process_uart_data                        0x08013d39   Thumb Code   340  main.o(i.process_uart_data)
+    receive_queue                            0x08013ec9   Thumb Code    98  main.o(i.receive_queue)
+    register_command                         0x08013f55   Thumb Code   156  main.o(i.register_command)
+    reset_buffer                             0x08014045   Thumb Code    24  main.o(i.reset_buffer)
+    sendAscii                                0x08014065   Thumb Code    72  main.o(i.sendAscii)
+    send_OTARafael_command                   0x080140c9   Thumb Code   200  ota.o(i.send_OTARafael_command)
+    send_Rafael_command                      0x080141b9   Thumb Code   146  main.o(i.send_Rafael_command)
+    set_Test                                 0x0801426d   Thumb Code   184  main.o(i.set_Test)
+    uart_set                                 0x0801432d   Thumb Code    30  main.o(i.uart_set)
+    udf_AES_GCM_Decrypt                      0x0801435d   Thumb Code   442  main.o(i.udf_AES_GCM_Decrypt)
+    udf_AES_GCM_Encrypt                      0x080145dd   Thumb Code   432  main.o(i.udf_AES_GCM_Encrypt)
+    udf_Action_Transmit                      0x08014851   Thumb Code   802  main.o(i.udf_Action_Transmit)
+    udf_Alarm_Register1                      0x08014bc9   Thumb Code     2  main.o(i.udf_Alarm_Register1)
+    udf_Broadcast_Rafael_data                0x08014bcd   Thumb Code   200  main.o(i.udf_Broadcast_Rafael_data)
+    udf_CAVLI_CFUN                           0x08014cb1   Thumb Code    36  app_cavli.o(i.udf_CAVLI_CFUN)
+    udf_CavliBootSteps_Actions               0x08014cfd   Thumb Code   254  app_cavli.o(i.udf_CavliBootSteps_Actions)
+    udf_Cavli_Arrived_Actions                0x08014ef1   Thumb Code   270  app_cavli.o(i.udf_Cavli_Arrived_Actions)
+    udf_Cavli_Bootup                         0x08015101   Thumb Code   108  app_cavli.o(i.udf_Cavli_Bootup)
+    udf_Cavli_Command                        0x08015179   Thumb Code  2062  app_cavli.o(i.udf_Cavli_Command)
+    udf_Cavli_Send                           0x08015a09   Thumb Code    98  app_cavli.o(i.udf_Cavli_Send)
+    udf_Cavli_atcmd                          0x08015a8d   Thumb Code    50  app_cavli.o(i.udf_Cavli_atcmd)
+    udf_Check_USART1_IT                      0x08015ac9   Thumb Code    42  main.o(i.udf_Check_USART1_IT)
+    udf_Check_USART1_MAIN                    0x08015b01   Thumb Code    34  main.o(i.udf_Check_USART1_MAIN)
+    udf_Check_USART2_IT                      0x08015b29   Thumb Code    70  main.o(i.udf_Check_USART2_IT)
+    udf_Check_USART2_MAIN                    0x08015b7d   Thumb Code    34  main.o(i.udf_Check_USART2_MAIN)
+    udf_Check_USART3_IT                      0x08015ba5   Thumb Code   140  main.o(i.udf_Check_USART3_IT)
+    udf_Check_USART3_MAIN                    0x08015c4d   Thumb Code    34  main.o(i.udf_Check_USART3_MAIN)
+    udf_DAS_Transmit                         0x08015c75   Thumb Code   390  main.o(i.udf_DAS_Transmit)
+    udf_GetData_Request                      0x08015e59   Thumb Code   744  main.o(i.udf_GetData_Request)
+    udf_Get_ALT                              0x080161a1   Thumb Code    30  main.o(i.udf_Get_ALT)
+    udf_Get_Loadprofile                      0x080161d9   Thumb Code    30  main.o(i.udf_Get_Loadprofile)
+    udf_Get_Midnight                         0x08016211   Thumb Code    30  main.o(i.udf_Get_Midnight)
+    udf_Get_New_Number_of_pens               0x08016249   Thumb Code   292  main.o(i.udf_Get_New_Number_of_pens)
+    udf_Get_continue                         0x080163a1   Thumb Code   254  main.o(i.udf_Get_continue)
+    udf_Han_Client                           0x080164f5   Thumb Code   278  main.o(i.udf_Han_Client)
+    udf_Management_Client                    0x0801664d   Thumb Code   278  main.o(i.udf_Management_Client)
+    udf_Meter_Process                        0x080167ad   Thumb Code  4134  main.o(i.udf_Meter_Process)
+    udf_Power_Off_action                     0x080178a9   Thumb Code   242  main.o(i.udf_Power_Off_action)
+    udf_Rafael_Evkdata                       0x08017a19   Thumb Code   138  main.o(i.udf_Rafael_Evkdata)
+    udf_Rafael_data                          0x08017af5   Thumb Code   676  main.o(i.udf_Rafael_data)
+    udf_SMIP_Res                             0x08017e61   Thumb Code   118  main.o(i.udf_SMIP_Res)
+    udf_Send_AARQ                            0x08017f01   Thumb Code   524  main.o(i.udf_Send_AARQ)
+    udf_Send_DISC                            0x0801816d   Thumb Code   142  main.o(i.udf_Send_DISC)
+    udf_Send_SNRM                            0x08018269   Thumb Code   146  main.o(i.udf_Send_SNRM)
+    udf_Set_Transmit                         0x08018369   Thumb Code   714  main.o(i.udf_Set_Transmit)
+    udf_Systick_AMobile2                     0x08018679   Thumb Code   372  main.o(i.udf_Systick_AMobile2)
+    udf_UART7_Process                        0x080187f1   Thumb Code  2262  main.o(i.udf_UART7_Process)
+    udf_USART1_Process                       0x080191c1   Thumb Code    90  main.o(i.udf_USART1_Process)
+    udf_USART2_Process                       0x08019225   Thumb Code  6108  main.o(i.udf_USART2_Process)
+    udf_USART3_Process                       0x0801aa11   Thumb Code  1774  main.o(i.udf_USART3_Process)
+    udf_get_noEn                             0x0801b1e1   Thumb Code   146  main.o(i.udf_get_noEn)
+    udf_printf                               0x0801b2b5   Thumb Code    58  main.o(i.udf_printf)
+    udf_uart1_disable                        0x0801b2f9   Thumb Code    32  main.o(i.udf_uart1_disable)
+    Sbox                                     0x0801bf34   Data         256  crypto.o(.constdata)
+    InvSbox                                  0x0801c034   Data         256  crypto.o(.constdata)
+    rcon                                     0x0801c134   Data          40  crypto.o(.constdata)
+    enc_table                                0x0801c15c   Data        1024  crypto.o(.constdata)
+    dec_table                                0x0801c55c   Data        1024  crypto.o(.constdata)
+    SP1                                      0x0801cb7c   Data         256  crypto.o(.constdata)
+    SP2                                      0x0801cc7c   Data         256  crypto.o(.constdata)
+    SP3                                      0x0801cd7c   Data         256  crypto.o(.constdata)
+    SP4                                      0x0801ce7c   Data         256  crypto.o(.constdata)
+    SP5                                      0x0801cf7c   Data         256  crypto.o(.constdata)
+    SP6                                      0x0801d07c   Data         256  crypto.o(.constdata)
+    SP7                                      0x0801d17c   Data         256  crypto.o(.constdata)
+    SP8                                      0x0801d27c   Data         256  crypto.o(.constdata)
+    K256                                     0x0801d37c   Data         256  crypto.o(.constdata)
+    __ctype_table                            0x0801d6cc   Data         129  ctype_o.o(.constdata)
+    Region$$Table$$Base                      0x08020c5c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08020c7c   Number         0  anon$$obj.o(Region$$Table)
     OTASTART                                 0x20000000   Data           1  ota.o(.data)
     OTA_Role                                 0x20000001   Data           1  ota.o(.data)
     OTADEBUG                                 0x20000002   Data           1  ota.o(.data)
@@ -4240,95 +4242,96 @@ Image Symbol Table
     Broadcast_delaysend_start                0x20000238   Data           8  main.o(.data)
     Socket_CONNECT_StartTime                 0x20000240   Data           8  main.o(.data)
     Continueflagstarttime                    0x20000248   Data           8  main.o(.data)
-    EVKREADSTART                             0x20000258   Data           8  main.o(.data)
-    now_time                                 0x20000260   Data           8  main.o(.data)
-    MAAFlagNot3                              0x20000268   Data           8  main.o(.data)
-    Rafael_time                              0x20000270   Data           8  main.o(.data)
-    now_timer                                0x20000278   Data           8  main.o(.data)
-    RT581_state_check                        0x20000280   Data           8  main.o(.data)
-    receivebusyflagstart                     0x20000288   Data           8  main.o(.data)
-    sendrfbusyflagstart                      0x20000290   Data           8  main.o(.data)
-    sendels61busyflagstart                   0x20000298   Data           8  main.o(.data)
-    continuebusyflagstart                    0x200002a0   Data           8  main.o(.data)
-    ondemandreadingstart                     0x200002a8   Data           8  main.o(.data)
-    ObtainIPv6StartTime                      0x200002b0   Data           8  main.o(.data)
-    UART7InitializationSTART                 0x200002b8   Data           8  main.o(.data)
-    registartimestart                        0x200002c0   Data           8  main.o(.data)
-    RegistrationprocessStart                 0x200002c8   Data           8  main.o(.data)
-    Batch_reading_of_delay_start             0x200002d0   Data           8  main.o(.data)
-    Batch_reading_of_delay_end               0x200002d8   Data           8  main.o(.data)
-    Configuration_processtimestart           0x200002e0   Data           8  main.o(.data)
-    ChangeLeaderstart                        0x200002e8   Data           8  main.o(.data)
-    ResetRFstart                             0x200002f0   Data           8  main.o(.data)
-    CFUN_flag_StartTime                      0x200002f8   Data           8  main.o(.data)
-    Register_StartTime                       0x20000300   Data           8  main.o(.data)
-    system_ekey                              0x20000308   Data          16  main.o(.data)
-    system_add                               0x20000318   Data          17  main.o(.data)
-    system_ic                                0x20000329   Data          12  main.o(.data)
-    tpc_mkey                                 0x20000335   Data          16  main.o(.data)
-    tpc_guk                                  0x20000345   Data          16  main.o(.data)
-    tpc_dk                                   0x20000355   Data          16  main.o(.data)
-    tpc_c_iv                                 0x20000365   Data          12  main.o(.data)
-    tpc_c_iv_h                               0x20000371   Data          12  main.o(.data)
-    tpc_s_iv                                 0x2000037d   Data          12  main.o(.data)
-    tpc_s_iv_h                               0x20000389   Data          12  main.o(.data)
-    tpc_gcm_ak                               0x20000395   Data          17  main.o(.data)
-    tpc_gmac_ak                              0x200003a6   Data          25  main.o(.data)
-    kek_chipher                              0x200003bf   Data          24  main.o(.data)
-    begin                                    0x200003d8   Data          28  main.o(.data)
-    Serial_Number                            0x200003f4   Data          12  main.o(.data)
-    FACTORY_ID                               0x20000400   Data          12  main.o(.data)
-    flash_test                               0x2000040c   Data         200  main.o(.data)
-    CAVLI_Abnormal_State_Starttime           0x20000520   Data           8  main.o(.data)
-    CAVLI_Data_Len                           0x20000528   Data           2  main.o(.data)
-    systick_count                            0x2000052a   Data           2  at32f4xx_it.o(.data)
-    Event_Notification                       0x2000052c   Data           4  event.o(.data)
-    Event_Notification_Buff                  0x20000530   Data          40  event.o(.data)
-    SystemCoreClock                          0x20000558   Data           4  system_at32f4xx.o(.data)
-    AHBPscTable                              0x2000055c   Data          16  system_at32f4xx.o(.data)
-    __stdout                                 0x2000056c   Data           4  stdout.o(.data)
-    __microlib_freelist                      0x20000570   Data           4  mvars.o(.data)
-    __microlib_freelist_initialised          0x20000574   Data           4  mvars.o(.data)
-    FWMD5generation                          0x2000057c   Data          16  ota.o(.bss)
-    MD5Context                               0x2000058c   Data         116  ota.o(.bss)
-    OTA_MDK                                  0x20000600   Data          16  ota.o(.bss)
-    cavli_databuff                           0x20000610   Data        1500  app_cavli.o(.bss)
-    Channels                                 0x20000bec   Data          32  app_cavli.o(.bss)
-    saveSETdata                              0x20000c0c   Data        2000  main.o(.bss)
-    Meter_ALL_ID                             0x200013dc   Data          48  main.o(.bss)
-    SQBbuf                                   0x2000140c   Data        1600  main.o(.bss)
-    On_Demand_Task_Command                   0x20001a4c   Data         200  main.o(.bss)
-    On_Demand_Task_Buff                      0x20001b14   Data        1000  main.o(.bss)
-    Broadcast_buffer                         0x20001efc   Data        1500  main.o(.bss)
-    Virtual_leader_ipv6                      0x200024d8   Data          40  main.o(.bss)
-    uart_read_data1                          0x20002500   Data        1500  main.o(.bss)
-    uart_read_data2                          0x20002adc   Data        1500  main.o(.bss)
-    uart_read_data3                          0x200030b8   Data        1500  main.o(.bss)
-    uart_read_data7                          0x20003694   Data        1500  main.o(.bss)
-    actionkey_response                       0x20003c70   Data         128  main.o(.bss)
-    Initial_Value                            0x20003cf0   Data         256  main.o(.bss)
-    Configuration_Page                       0x20003df0   Data         200  main.o(.bss)
-    Power_Off_buff                           0x20003eb8   Data        1500  main.o(.bss)
-    auto_read_loadprofile_data               0x20004494   Data         779  main.o(.bss)
-    auto_read_Midnight_data                  0x2000479f   Data         779  main.o(.bss)
-    auto_read_ALT_data                       0x20004aaa   Data         779  main.o(.bss)
-    event_notification_data                  0x20004db5   Data          80  main.o(.bss)
-    ucMeterPacket                            0x20004e05   Data         350  main.o(.bss)
-    res_data                                 0x20004f63   Data         256  main.o(.bss)
-    kek_plaint                               0x20005063   Data          16  main.o(.bss)
-    RT581version                             0x20005073   Data         200  main.o(.bss)
-    ELS61_Block_Queue                        0x2000513b   Data       30000  main.o(.bss)
-    RF_Block_Queue                           0x2000c66b   Data       75000  main.o(.bss)
-    Send_RF_lastcommand                      0x2001eb63   Data        1500  main.o(.bss)
-    ipv6_output                              0x2001f13f   Data          40  main.o(.bss)
-    Virtual_IPv6                             0x2001f167   Data          40  main.o(.bss)
-    Reading_command_buffer                   0x2001f18f   Data        5000  main.o(.bss)
-    OTA_IPv6                                 0x20020517   Data          40  main.o(.bss)
-    UART7Handler_Queue                       0x2002053f   Data       15000  main.o(.bss)
-    uartBuffer                               0x200243c0   Data        2052  main.o(.bss)
-    __heap_base                              0x20024bc8   Data           0  startup_at32f403acgt7.o(HEAP)
-    __heap_limit                             0x20024dc8   Data           0  startup_at32f403acgt7.o(HEAP)
-    __initial_sp                             0x20026dc8   Data           0  startup_at32f403acgt7.o(STACK)
+    now_time                                 0x20000258   Data           8  main.o(.data)
+    MAAFlagNot3                              0x20000260   Data           8  main.o(.data)
+    Rafael_time                              0x20000268   Data           8  main.o(.data)
+    now_timer                                0x20000270   Data           8  main.o(.data)
+    RT581_state_check                        0x20000278   Data           8  main.o(.data)
+    receivebusyflagstart                     0x20000280   Data           8  main.o(.data)
+    sendrfbusyflagstart                      0x20000288   Data           8  main.o(.data)
+    sendels61busyflagstart                   0x20000290   Data           8  main.o(.data)
+    continuebusyflagstart                    0x20000298   Data           8  main.o(.data)
+    ondemandreadingstart                     0x200002a0   Data           8  main.o(.data)
+    ObtainIPv6StartTime                      0x200002a8   Data           8  main.o(.data)
+    UART7InitializationSTART                 0x200002b0   Data           8  main.o(.data)
+    registartimestart                        0x200002b8   Data           8  main.o(.data)
+    RegistrationprocessStart                 0x200002c0   Data           8  main.o(.data)
+    Batch_reading_of_delay_start             0x200002c8   Data           8  main.o(.data)
+    Batch_reading_of_delay_end               0x200002d0   Data           8  main.o(.data)
+    Configuration_processtimestart           0x200002d8   Data           8  main.o(.data)
+    ChangeLeaderstart                        0x200002e0   Data           8  main.o(.data)
+    ResetRFstart                             0x200002e8   Data           8  main.o(.data)
+    CFUN_flag_StartTime                      0x200002f0   Data           8  main.o(.data)
+    Register_StartTime                       0x200002f8   Data           8  main.o(.data)
+    EVKREADSTART                             0x20000300   Data           8  main.o(.data)
+    EVK_Broadcast_delaysend_start            0x20000308   Data           8  main.o(.data)
+    system_ekey                              0x20000310   Data          16  main.o(.data)
+    system_add                               0x20000320   Data          17  main.o(.data)
+    system_ic                                0x20000331   Data          12  main.o(.data)
+    tpc_mkey                                 0x2000033d   Data          16  main.o(.data)
+    tpc_guk                                  0x2000034d   Data          16  main.o(.data)
+    tpc_dk                                   0x2000035d   Data          16  main.o(.data)
+    tpc_c_iv                                 0x2000036d   Data          12  main.o(.data)
+    tpc_c_iv_h                               0x20000379   Data          12  main.o(.data)
+    tpc_s_iv                                 0x20000385   Data          12  main.o(.data)
+    tpc_s_iv_h                               0x20000391   Data          12  main.o(.data)
+    tpc_gcm_ak                               0x2000039d   Data          17  main.o(.data)
+    tpc_gmac_ak                              0x200003ae   Data          25  main.o(.data)
+    kek_chipher                              0x200003c7   Data          24  main.o(.data)
+    begin                                    0x200003e0   Data          28  main.o(.data)
+    Serial_Number                            0x200003fc   Data          12  main.o(.data)
+    FACTORY_ID                               0x20000408   Data          12  main.o(.data)
+    flash_test                               0x20000414   Data         200  main.o(.data)
+    CAVLI_Abnormal_State_Starttime           0x20000528   Data           8  main.o(.data)
+    CAVLI_Data_Len                           0x20000530   Data           2  main.o(.data)
+    systick_count                            0x20000532   Data           2  at32f4xx_it.o(.data)
+    Event_Notification                       0x20000534   Data           4  event.o(.data)
+    Event_Notification_Buff                  0x20000538   Data          40  event.o(.data)
+    SystemCoreClock                          0x20000560   Data           4  system_at32f4xx.o(.data)
+    AHBPscTable                              0x20000564   Data          16  system_at32f4xx.o(.data)
+    __stdout                                 0x20000574   Data           4  stdout.o(.data)
+    __microlib_freelist                      0x20000578   Data           4  mvars.o(.data)
+    __microlib_freelist_initialised          0x2000057c   Data           4  mvars.o(.data)
+    FWMD5generation                          0x20000584   Data          16  ota.o(.bss)
+    MD5Context                               0x20000594   Data         116  ota.o(.bss)
+    OTA_MDK                                  0x20000608   Data          16  ota.o(.bss)
+    cavli_databuff                           0x20000618   Data        1500  app_cavli.o(.bss)
+    Channels                                 0x20000bf4   Data          32  app_cavli.o(.bss)
+    saveSETdata                              0x20000c14   Data        2000  main.o(.bss)
+    Meter_ALL_ID                             0x200013e4   Data          48  main.o(.bss)
+    SQBbuf                                   0x20001414   Data        1600  main.o(.bss)
+    On_Demand_Task_Command                   0x20001a54   Data         200  main.o(.bss)
+    On_Demand_Task_Buff                      0x20001b1c   Data        1000  main.o(.bss)
+    Broadcast_buffer                         0x20001f04   Data        1500  main.o(.bss)
+    Virtual_leader_ipv6                      0x200024e0   Data          40  main.o(.bss)
+    uart_read_data1                          0x20002508   Data        1500  main.o(.bss)
+    uart_read_data2                          0x20002ae4   Data        1500  main.o(.bss)
+    uart_read_data3                          0x200030c0   Data        1500  main.o(.bss)
+    uart_read_data7                          0x2000369c   Data        1500  main.o(.bss)
+    actionkey_response                       0x20003c78   Data         128  main.o(.bss)
+    Initial_Value                            0x20003cf8   Data         256  main.o(.bss)
+    Configuration_Page                       0x20003df8   Data         200  main.o(.bss)
+    Power_Off_buff                           0x20003ec0   Data        1500  main.o(.bss)
+    auto_read_loadprofile_data               0x2000449c   Data         779  main.o(.bss)
+    auto_read_Midnight_data                  0x200047a7   Data         779  main.o(.bss)
+    auto_read_ALT_data                       0x20004ab2   Data         779  main.o(.bss)
+    event_notification_data                  0x20004dbd   Data          80  main.o(.bss)
+    ucMeterPacket                            0x20004e0d   Data         350  main.o(.bss)
+    res_data                                 0x20004f6b   Data         256  main.o(.bss)
+    kek_plaint                               0x2000506b   Data          16  main.o(.bss)
+    RT581version                             0x2000507b   Data         200  main.o(.bss)
+    ELS61_Block_Queue                        0x20005143   Data       30000  main.o(.bss)
+    RF_Block_Queue                           0x2000c673   Data       75000  main.o(.bss)
+    Send_RF_lastcommand                      0x2001eb6b   Data        1500  main.o(.bss)
+    ipv6_output                              0x2001f147   Data          40  main.o(.bss)
+    Virtual_IPv6                             0x2001f16f   Data          40  main.o(.bss)
+    Reading_command_buffer                   0x2001f197   Data        5000  main.o(.bss)
+    OTA_IPv6                                 0x2002051f   Data          40  main.o(.bss)
+    UART7Handler_Queue                       0x20020547   Data       15000  main.o(.bss)
+    uartBuffer                               0x200243c8   Data        2052  main.o(.bss)
+    __heap_base                              0x20024bd0   Data           0  startup_at32f403acgt7.o(HEAP)
+    __heap_limit                             0x20024dd0   Data           0  startup_at32f403acgt7.o(HEAP)
+    __initial_sp                             0x20026dd0   Data           0  startup_at32f403acgt7.o(STACK)
 
 
 
@@ -4338,9 +4341,9 @@ Memory Map of the image
 
   Image Entry point : 0x0800417d
 
-  Load Region LR_IROM1 (Base: 0x08004000, Size: 0x0001cc1c, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0001c870])
+  Load Region LR_IROM1 (Base: 0x08004000, Size: 0x0001d200, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0001ce4c])
 
-    Execution Region ER_IROM1 (Exec base: 0x08004000, Load base: 0x08004000, Size: 0x0001c6a0, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08004000, Load base: 0x08004000, Size: 0x0001cc7c, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4423,278 +4426,278 @@ Memory Map of the image
     0x080068e0   0x080068e0   0x00000014   Code   RO          747    i.Auto_MAA          main.o
     0x080068f4   0x080068f4   0x00000224   Code   RO          748    i.Auto_Read_AMobile2  main.o
     0x08006b18   0x08006b18   0x00000074   Code   RO          749    i.Broadcast_delay   main.o
-    0x08006b8c   0x08006b8c   0x0000011c   Code   RO          750    i.BroadcastsendFuntion  main.o
-    0x08006ca8   0x08006ca8   0x00000002   Code   RO         2004    i.BusFault_Handler  at32f4xx_it.o
-    0x08006caa   0x08006caa   0x00000002   PAD
-    0x08006cac   0x08006cac   0x00000220   Code   RO          397    i.CERG_Command_respond  app_cavli.o
-    0x08006ecc   0x08006ecc   0x000000a8   Code   RO          398    i.CME_Error_Function  app_cavli.o
-    0x08006f74   0x08006f74   0x0000006c   Code   RO          751    i.CRC_COMPUTE       main.o
-    0x08006fe0   0x08006fe0   0x00000022   Code   RO          399    i.CavliPeriodicDetection  app_cavli.o
-    0x08007002   0x08007002   0x00000002   PAD
-    0x08007004   0x08007004   0x00000090   Code   RO          400    i.CavliSendActionFunction  app_cavli.o
-    0x08007094   0x08007094   0x00000298   Code   RO          401    i.Cavli_Command_Retry  app_cavli.o
-    0x0800732c   0x0800732c   0x00000074   Code   RO          752    i.Change_the_Virtual_Leader_IPv6  main.o
-    0x080073a0   0x080073a0   0x00000210   Code   RO          754    i.Check_Demand_Type  main.o
-    0x080075b0   0x080075b0   0x000000f0   Code   RO          755    i.Check_Meter_Res   main.o
-    0x080076a0   0x080076a0   0x000001cc   Code   RO            4    i.Check_OTA_state   ota.o
-    0x0800786c   0x0800786c   0x00000008   Code   RO         4978    i.Crypto_DeInit     M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08007874   0x08007874   0x00000002   Code   RO         2005    i.DebugMon_Handler  at32f4xx_it.o
-    0x08007876   0x08007876   0x0000004c   Code   RO          759    i.Delay2            main.o
-    0x080078c2   0x080078c2   0x00000002   PAD
-    0x080078c4   0x080078c4   0x000000b8   Code   RO            5    i.EraseFlashAndRetry  ota.o
-    0x0800797c   0x0800797c   0x00000098   Code   RO            6    i.EraseFlashPages   ota.o
-    0x08007a14   0x08007a14   0x0000001c   Code   RO         4566    i.FLASH_ClearFlag   at32f4xx_flash.o
-    0x08007a30   0x08007a30   0x000000b4   Code   RO         4572    i.FLASH_ErasePage   at32f4xx_flash.o
-    0x08007ae4   0x08007ae4   0x00000028   Code   RO         4574    i.FLASH_GetBank1Status  at32f4xx_flash.o
-    0x08007b0c   0x08007b0c   0x00000028   Code   RO         4575    i.FLASH_GetBank2Status  at32f4xx_flash.o
-    0x08007b34   0x08007b34   0x0000002c   Code   RO         4576    i.FLASH_GetBank3Status  at32f4xx_flash.o
-    0x08007b60   0x08007b60   0x00000018   Code   RO         4589    i.FLASH_Lock        at32f4xx_flash.o
-    0x08007b78   0x08007b78   0x0000009c   Code   RO         4594    i.FLASH_ProgramHalfWord  at32f4xx_flash.o
-    0x08007c14   0x08007c14   0x0000009c   Code   RO         4596    i.FLASH_ProgramWord  at32f4xx_flash.o
-    0x08007cb0   0x08007cb0   0x0000001c   Code   RO         4600    i.FLASH_Unlock      at32f4xx_flash.o
-    0x08007ccc   0x08007ccc   0x00000020   Code   RO         4605    i.FLASH_WaitForBank1Process  at32f4xx_flash.o
-    0x08007cec   0x08007cec   0x00000020   Code   RO         4606    i.FLASH_WaitForBank2Process  at32f4xx_flash.o
-    0x08007d0c   0x08007d0c   0x00000020   Code   RO         4607    i.FLASH_WaitForBank3Process  at32f4xx_flash.o
-    0x08007d2c   0x08007d2c   0x00000020   Code   RO         4608    i.FLASH_WaitForProcess  at32f4xx_flash.o
-    0x08007d4c   0x08007d4c   0x00000068   Code   RO            7    i.FW_MD5Generation  ota.o
-    0x08007db4   0x08007db4   0x0000005c   Code   RO          760    i.Firewall_Set_Check  main.o
-    0x08007e10   0x08007e10   0x00000108   Code   RO          761    i.GPIO_Configuration  main.o
-    0x08007f18   0x08007f18   0x000000a6   Code   RO         2730    i.GPIO_Init         at32f4xx_gpio.o
-    0x08007fbe   0x08007fbe   0x00000002   PAD
-    0x08007fc0   0x08007fc0   0x0000044c   Code   RO         2734    i.GPIO_PinsRemapConfig  at32f4xx_gpio.o
-    0x0800840c   0x0800840c   0x0000000e   Code   RO         2736    i.GPIO_ReadInputDataBit  at32f4xx_gpio.o
-    0x0800841a   0x0800841a   0x00000004   Code   RO         2740    i.GPIO_ResetBits    at32f4xx_gpio.o
-    0x0800841e   0x0800841e   0x00000004   Code   RO         2741    i.GPIO_SetBits      at32f4xx_gpio.o
-    0x08008422   0x08008422   0x00000002   PAD
-    0x08008424   0x08008424   0x00000354   Code   RO          762    i.Get_Init_METER_ID  main.o
-    0x08008778   0x08008778   0x00000002   Code   RO         2006    i.HardFault_Handler  at32f4xx_it.o
-    0x0800877a   0x0800877a   0x00000002   PAD
-    0x0800877c   0x0800877c   0x00000010   Code   RO         4852    i.IWDG_Enable       at32f4xx_iwdg.o
-    0x0800878c   0x0800878c   0x0000000c   Code   RO         4854    i.IWDG_KeyRegWrite  at32f4xx_iwdg.o
-    0x08008798   0x08008798   0x00000010   Code   RO         4855    i.IWDG_ReloadCounter  at32f4xx_iwdg.o
-    0x080087a8   0x080087a8   0x0000000c   Code   RO         4856    i.IWDG_SetPrescaler  at32f4xx_iwdg.o
-    0x080087b4   0x080087b4   0x0000000c   Code   RO         4857    i.IWDG_SetReload    at32f4xx_iwdg.o
-    0x080087c0   0x080087c0   0x000000d8   Code   RO          763    i.Key_Information   main.o
-    0x08008898   0x08008898   0x00000050   Code   RO          764    i.LSE_Enable        main.o
-    0x080088e8   0x080088e8   0x000000b4   Code   RO          765    i.Light_control     main.o
-    0x0800899c   0x0800899c   0x0000002a   Code   RO         5043    i.MD5_Append        M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x080089c6   0x080089c6   0x00000090   Code   RO         5044    i.MD5_Finish        M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08008a56   0x08008a56   0x00000002   PAD
-    0x08008a58   0x08008a58   0x0000003c   Code   RO         5045    i.MD5_Init          M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08008a94   0x08008a94   0x00000002   Code   RO         2007    i.MemManage_Handler  at32f4xx_it.o
-    0x08008a96   0x08008a96   0x00000002   Code   RO         2008    i.NMI_Handler       at32f4xx_it.o
-    0x08008a98   0x08008a98   0x0000003e   Code   RO          766    i.NVIC_Configuration  main.o
-    0x08008ad6   0x08008ad6   0x00000002   PAD
-    0x08008ad8   0x08008ad8   0x00000064   Code   RO         3308    i.NVIC_Init         misc.o
-    0x08008b3c   0x08008b3c   0x00000014   Code   RO         3309    i.NVIC_PriorityGroupConfig  misc.o
-    0x08008b50   0x08008b50   0x00000020   Code   RO          767    i.NVIC_SetPriority  main.o
-    0x08008b70   0x08008b70   0x00000024   Code   RO            8    i.NVIC_SystemReset  ota.o
-    0x08008b94   0x08008b94   0x00000024   Code   RO          402    i.NVIC_SystemReset  app_cavli.o
-    0x08008bb8   0x08008bb8   0x00000024   Code   RO          768    i.NVIC_SystemReset  main.o
-    0x08008bdc   0x08008bdc   0x00000024   Code   RO            9    i.OTA_Action        ota.o
-    0x08008c00   0x08008c00   0x000000d8   Code   RO          771    i.OTA_C2_AckCheck   main.o
-    0x08008cd8   0x08008cd8   0x000000f4   Code   RO          772    i.OTA_C3_AckCheck   main.o
-    0x08008dcc   0x08008dcc   0x000000ec   Code   RO          773    i.OTA_C4_AckCheck   main.o
-    0x08008eb8   0x08008eb8   0x00000328   Code   RO           10    i.OTA_RetryCommand  ota.o
-    0x080091e0   0x080091e0   0x0000015c   Code   RO           11    i.OTA_SEND_RT581_Action  ota.o
-    0x0800933c   0x0800933c   0x00000484   Code   RO           12    i.OTA_SaveFlash     ota.o
-    0x080097c0   0x080097c0   0x00000058   Code   RO           13    i.OTA_function      ota.o
-    0x08009818   0x08009818   0x00000198   Code   RO          775    i.On_Demand_date    main.o
-    0x080099b0   0x080099b0   0x0000000c   Code   RO         3572    i.PWR_BackupAccessCtrl  at32f4xx_pwr.o
-    0x080099bc   0x080099bc   0x00000002   Code   RO         2009    i.PendSV_Handler    at32f4xx_it.o
-    0x080099be   0x080099be   0x00000002   PAD
-    0x080099c0   0x080099c0   0x0000005c   Code   RO          778    i.Ping_Meter        main.o
-    0x08009a1c   0x08009a1c   0x000001d8   Code   RO          779    i.Power_Off_Function  main.o
-    0x08009bf4   0x08009bf4   0x00000304   Code   RO          780    i.Power_On_Event_Log_Return  main.o
-    0x08009ef8   0x08009ef8   0x000002c0   Code   RO          781    i.Queue_processing  main.o
-    0x0800a1b8   0x0800a1b8   0x0000001c   Code   RO         2865    i.RCC_AHBPeriphClockCmd  at32f4xx_rcc.o
-    0x0800a1d4   0x0800a1d4   0x0000001c   Code   RO         2868    i.RCC_APB1PeriphClockCmd  at32f4xx_rcc.o
-    0x0800a1f0   0x0800a1f0   0x0000001c   Code   RO         2871    i.RCC_APB2PeriphClockCmd  at32f4xx_rcc.o
-    0x0800a20c   0x0800a20c   0x00000120   Code   RO         2877    i.RCC_GetClocksFreq  at32f4xx_rcc.o
-    0x0800a32c   0x0800a32c   0x00000030   Code   RO         2878    i.RCC_GetFlagStatus  at32f4xx_rcc.o
-    0x0800a35c   0x0800a35c   0x00000028   Code   RO         2889    i.RCC_LSEConfig     at32f4xx_rcc.o
-    0x0800a384   0x0800a384   0x0000000c   Code   RO         2894    i.RCC_RTCCLKCmd     at32f4xx_rcc.o
-    0x0800a390   0x0800a390   0x00000010   Code   RO         2895    i.RCC_RTCCLKConfig  at32f4xx_rcc.o
-    0x0800a3a0   0x0800a3a0   0x00000054   Code   RO          784    i.RFSTART           main.o
-    0x0800a3f4   0x0800a3f4   0x00000010   Code   RO         3651    i.RTC_ClearINTPendingBit  at32f4xx_rtc.o
-    0x0800a404   0x0800a404   0x00000010   Code   RO         3652    i.RTC_EnterConfigMode  at32f4xx_rtc.o
-    0x0800a414   0x0800a414   0x00000010   Code   RO         3653    i.RTC_ExitConfigMode  at32f4xx_rtc.o
-    0x0800a424   0x0800a424   0x00000020   Code   RO         3657    i.RTC_GetINTStatus  at32f4xx_rtc.o
-    0x0800a444   0x0800a444   0x0000001c   Code   RO         3658    i.RTC_INTConfig     at32f4xx_rtc.o
-    0x0800a460   0x0800a460   0x000000c4   Code   RO         2010    i.RTC_IRQHandler    at32f4xx_it.o
-    0x0800a524   0x0800a524   0x00000020   Code   RO          786    i.RTC_NVIC_Config   main.o
-    0x0800a544   0x0800a544   0x00000020   Code   RO         3661    i.RTC_SetDIV        at32f4xx_rtc.o
-    0x0800a564   0x0800a564   0x00000010   Code   RO         3662    i.RTC_WaitForLastTask  at32f4xx_rtc.o
-    0x0800a574   0x0800a574   0x00000018   Code   RO         3663    i.RTC_WaitForSynchro  at32f4xx_rtc.o
-    0x0800a58c   0x0800a58c   0x00000350   Code   RO          787    i.Rafael_Register   main.o
-    0x0800a8dc   0x0800a8dc   0x00000030   Code   RO          788    i.ReadFlashData_Normal  main.o
-    0x0800a90c   0x0800a90c   0x0000004c   Code   RO          789    i.ReadFlashData_Word  main.o
-    0x0800a958   0x0800a958   0x00000070   Code   RO          790    i.Reset_FAN         main.o
-    0x0800a9c8   0x0800a9c8   0x00000050   Code   RO          791    i.SET_FAN_TIME      main.o
-    0x0800aa18   0x0800aa18   0x000000cc   Code   RO          792    i.SQBrespone        main.o
-    0x0800aae4   0x0800aae4   0x00000002   Code   RO         2011    i.SVC_Handler       at32f4xx_it.o
-    0x0800aae6   0x0800aae6   0x00000002   PAD
-    0x0800aae8   0x0800aae8   0x0000006c   Code   RO          794    i.SaveKey           main.o
-    0x0800ab54   0x0800ab54   0x00000004   Code   RO         2667    i.SetSysClock       system_at32f4xx.o
-    0x0800ab58   0x0800ab58   0x000000b8   Code   RO         2668    i.SetSysClockTo200MHSI  system_at32f4xx.o
-    0x0800ac10   0x0800ac10   0x0000023c   Code   RO          798    i.Set_Command_Select  main.o
-    0x0800ae4c   0x0800ae4c   0x000000f4   Code   RO          799    i.Set_IP            main.o
-    0x0800af40   0x0800af40   0x000000cc   Code   RO          800    i.Set_TOU_C2        main.o
-    0x0800b00c   0x0800b00c   0x00000028   Code   RO          803    i.SysTick_Config    main.o
-    0x0800b034   0x0800b034   0x00000040   Code   RO         2012    i.SysTick_Handler   at32f4xx_it.o
-    0x0800b074   0x0800b074   0x0000006c   Code   RO         2670    i.SystemInit        system_at32f4xx.o
-    0x0800b0e0   0x0800b0e0   0x00000016   Code   RO         2013    i.TMR2_GLOBAL_IRQHandler  at32f4xx_it.o
-    0x0800b0f6   0x0800b0f6   0x0000000e   Code   RO         4035    i.TMR_GetFlagStatus  at32f4xx_tim.o
-    0x0800b104   0x0800b104   0x00000038   Code   RO         2014    i.UART7_IRQHandler  at32f4xx_it.o
-    0x0800b13c   0x0800b13c   0x000000f4   Code   RO         2183    i.UART_GPIO_Config  uart.o
-    0x0800b230   0x0800b230   0x00000080   Code   RO         2185    i.UART_RCC_Config   uart.o
-    0x0800b2b0   0x0800b2b0   0x00000188   Code   RO         2186    i.UART_Set          uart.o
-    0x0800b438   0x0800b438   0x00000020   Code   RO         2015    i.USART1_IRQHandler  at32f4xx_it.o
-    0x0800b458   0x0800b458   0x0000002c   Code   RO         2016    i.USART2_IRQHandler  at32f4xx_it.o
-    0x0800b484   0x0800b484   0x0000002c   Code   RO         2017    i.USART3_IRQHandler  at32f4xx_it.o
-    0x0800b4b0   0x0800b4b0   0x00000008   Code   RO         3128    i.USART_ClearFlag   at32f4xx_usart.o
-    0x0800b4b8   0x0800b4b8   0x00000010   Code   RO         3129    i.USART_ClearITPendingBit  at32f4xx_usart.o
-    0x0800b4c8   0x0800b4c8   0x0000001e   Code   RO         3130    i.USART_ClockInit   at32f4xx_usart.o
-    0x0800b4e6   0x0800b4e6   0x00000018   Code   RO         3132    i.USART_Cmd         at32f4xx_usart.o
-    0x0800b4fe   0x0800b4fe   0x0000000e   Code   RO         3134    i.USART_GetFlagStatus  at32f4xx_usart.o
-    0x0800b50c   0x0800b50c   0x00000040   Code   RO         3135    i.USART_GetITStatus  at32f4xx_usart.o
-    0x0800b54c   0x0800b54c   0x00000036   Code   RO         3137    i.USART_INTConfig   at32f4xx_usart.o
-    0x0800b582   0x0800b582   0x00000002   PAD
-    0x0800b584   0x0800b584   0x000000c4   Code   RO         3138    i.USART_Init        at32f4xx_usart.o
-    0x0800b648   0x0800b648   0x00000008   Code   RO         3143    i.USART_ReceiveData  at32f4xx_usart.o
-    0x0800b650   0x0800b650   0x00000008   Code   RO         3147    i.USART_SendData    at32f4xx_usart.o
-    0x0800b658   0x0800b658   0x0000001a   Code   RO         2187    i.UartInit          uart.o
-    0x0800b672   0x0800b672   0x00000002   PAD
-    0x0800b674   0x0800b674   0x00000040   Code   RO          804    i.UpdateCRC16       main.o
-    0x0800b6b4   0x0800b6b4   0x00000002   Code   RO         2018    i.UsageFault_Handler  at32f4xx_it.o
-    0x0800b6b6   0x0800b6b6   0x0000000c   Code   RO         2671    i.WaitHseStbl       system_at32f4xx.o
-    0x0800b6c2   0x0800b6c2   0x00000002   PAD
-    0x0800b6c4   0x0800b6c4   0x00000030   Code   RO          805    i.WatchDog1         main.o
-    0x0800b6f4   0x0800b6f4   0x00000080   Code   RO          806    i.WriteFlashData    main.o
-    0x0800b774   0x0800b774   0x0000006a   Code   RO          807    i.WriteFlashData_Word  main.o
-    0x0800b7de   0x0800b7de   0x00000002   PAD
-    0x0800b7e0   0x0800b7e0   0x00000020   Code   RO         5618    i.__0printf$8       mc_w.l(printf8.o)
-    0x0800b800   0x0800b800   0x00000028   Code   RO         5620    i.__0sprintf$8      mc_w.l(printf8.o)
-    0x0800b828   0x0800b828   0x00000008   Code   RO         5755    i.__aeabi_errno_addr  mc_w.l(errno.o)
-    0x0800b830   0x0800b830   0x0000002a   Code   RO         5342    i.__hardfp_difftime  m_wm.l(difftime.o)
-    0x0800b85a   0x0800b85a   0x0000000e   Code   RO         5786    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x0800b868   0x0800b868   0x00000002   Code   RO         5787    i.__scatterload_null  mc_w.l(handlers.o)
-    0x0800b86a   0x0800b86a   0x0000000e   Code   RO         5788    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x0800b878   0x0800b878   0x00000404   Code   RO         5625    i._printf_core      mc_w.l(printf8.o)
-    0x0800bc7c   0x0800bc7c   0x00000024   Code   RO         5626    i._printf_post_padding  mc_w.l(printf8.o)
-    0x0800bca0   0x0800bca0   0x0000002e   Code   RO         5627    i._printf_pre_padding  mc_w.l(printf8.o)
-    0x0800bcce   0x0800bcce   0x0000000a   Code   RO         5629    i._sputc            mc_w.l(printf8.o)
-    0x0800bcd8   0x0800bcd8   0x000005a0   Code   RO          810    i.basic_settings    main.o
-    0x0800c278   0x0800c278   0x000000ec   Code   RO          811    i.batch_command_processing  main.o
-    0x0800c364   0x0800c364   0x0000002a   Code   RO          814    i.buffer_read       main.o
-    0x0800c38e   0x0800c38e   0x0000001e   Code   RO          815    i.buffer_write      main.o
-    0x0800c3ac   0x0800c3ac   0x000000d4   Code   RO          817    i.calculate_checksum  main.o
-    0x0800c480   0x0800c480   0x00000180   Code   RO          818    i.change_state      main.o
-    0x0800c600   0x0800c600   0x000000a4   Code   RO          403    i.checkCavliBootStepsFlag  app_cavli.o
-    0x0800c6a4   0x0800c6a4   0x00000104   Code   RO          404    i.checkCavliBusyFlag  app_cavli.o
-    0x0800c7a8   0x0800c7a8   0x00000098   Code   RO          405    i.checkCavliClientChannelStatus  app_cavli.o
-    0x0800c840   0x0800c840   0x0000002c   Code   RO          406    i.checkCavliSendStatusFlag  app_cavli.o
-    0x0800c86c   0x0800c86c   0x0000001c   Code   RO          407    i.checkCavliSend_RespondFlag  app_cavli.o
-    0x0800c888   0x0800c888   0x00000134   Code   RO          408    i.checkIfHESCommandsAreConcatenated  app_cavli.o
-    0x0800c9bc   0x0800c9bc   0x0000019c   Code   RO          409    i.checkIfSendCommandsAreConcatenated  app_cavli.o
-    0x0800cb58   0x0800cb58   0x000000d8   Code   RO         5115    i.crl_u_MD5_Finish  M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0800cc30   0x0800cc30   0x00000096   Code   RO         5117    i.crl_u_MD5_Update  M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0800ccc6   0x0800ccc6   0x00000002   PAD
-    0x0800ccc8   0x0800ccc8   0x000000b8   Code   RO          820    i.custom_localtime  main.o
-    0x0800cd80   0x0800cd80   0x00000034   Code   RO          821    i.days_in_month     main.o
-    0x0800cdb4   0x0800cdb4   0x00000624   Code   RO          822    i.evaluate_commandAM1  main.o
-    0x0800d3d8   0x0800d3d8   0x000006d4   Code   RO          823    i.evaluate_commandAM2  main.o
-    0x0800daac   0x0800daac   0x0000011c   Code   RO          410    i.extractTcpConnectedChannels  app_cavli.o
-    0x0800dbc8   0x0800dbc8   0x00000210   Code   RO          825    i.findAndProcessData  main.o
-    0x0800ddd8   0x0800ddd8   0x00000244   Code   RO          411    i.findConcatenatedCommands  app_cavli.o
-    0x0800e01c   0x0800e01c   0x00000b18   Code   RO          827    i.flag_based_time_counting_funtion  main.o
-    0x0800eb34   0x0800eb34   0x0000263c   Code   RO          828    i.flag_status       main.o
-    0x08011170   0x08011170   0x000005e0   Code   RO          829    i.flash_Information  main.o
-    0x08011750   0x08011750   0x000001b8   Code   RO          830    i.flashsetfuntion   main.o
-    0x08011908   0x08011908   0x00000030   Code   RO          831    i.fputc             main.o
-    0x08011938   0x08011938   0x00000050   Code   RO         5672    i.free              mc_w.l(malloc.o)
-    0x08011988   0x08011988   0x00000040   Code   RO          412    i.getErrorMessage   app_cavli.o
-    0x080119c8   0x080119c8   0x0000016c   Code   RO         5120    i.gfmul             M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08011b34   0x08011b34   0x00000026   Code   RO          833    i.is_leap_year      main.o
-    0x08011b5a   0x08011b5a   0x00000002   PAD
-    0x08011b5c   0x08011b5c   0x00000864   Code   RO          834    i.main              main.o
-    0x080123c0   0x080123c0   0x0000006c   Code   RO         5673    i.malloc            mc_w.l(malloc.o)
-    0x0801242c   0x0801242c   0x00000810   Code   RO         5121    i.md5_process       M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08012c3c   0x08012c3c   0x000000b0   Code   RO          835    i.mktime64          main.o
-    0x08012cec   0x08012cec   0x00000270   Code   RO          836    i.on_Demand_Task_Assembly  main.o
-    0x08012f5c   0x08012f5c   0x00000054   Code   RO          837    i.parseLength       main.o
-    0x08012fb0   0x08012fb0   0x0000008c   Code   RO          413    i.periodicallyCloseClientChannels  app_cavli.o
-    0x0801303c   0x0801303c   0x00000034   Code   RO          839    i.preprocessData    main.o
-    0x08013070   0x08013070   0x00000944   Code   RO          841    i.processCommand    main.o
-    0x080139b4   0x080139b4   0x00000190   Code   RO          842    i.process_uart_data  main.o
-    0x08013b44   0x08013b44   0x0000008c   Code   RO          843    i.receive_queue     main.o
-    0x08013bd0   0x08013bd0   0x000000f0   Code   RO          844    i.register_command  main.o
-    0x08013cc0   0x08013cc0   0x00000020   Code   RO          845    i.reset_buffer      main.o
-    0x08013ce0   0x08013ce0   0x00000064   Code   RO          846    i.sendAscii         main.o
-    0x08013d44   0x08013d44   0x000000f0   Code   RO           14    i.send_OTARafael_command  ota.o
-    0x08013e34   0x08013e34   0x000000b4   Code   RO          847    i.send_Rafael_command  main.o
-    0x08013ee8   0x08013ee8   0x000000c0   Code   RO          848    i.set_Test          main.o
-    0x08013fa8   0x08013fa8   0x00000030   Code   RO          849    i.uart_set          main.o
-    0x08013fd8   0x08013fd8   0x00000280   Code   RO          850    i.udf_AES_GCM_Decrypt  main.o
-    0x08014258   0x08014258   0x00000274   Code   RO          851    i.udf_AES_GCM_Encrypt  main.o
-    0x080144cc   0x080144cc   0x00000378   Code   RO          855    i.udf_Action_Transmit  main.o
-    0x08014844   0x08014844   0x00000002   Code   RO          856    i.udf_Alarm_Register1  main.o
-    0x08014846   0x08014846   0x00000002   PAD
-    0x08014848   0x08014848   0x000000e4   Code   RO          857    i.udf_Broadcast_Rafael_data  main.o
-    0x0801492c   0x0801492c   0x0000004c   Code   RO          414    i.udf_CAVLI_CFUN    app_cavli.o
-    0x08014978   0x08014978   0x000001f4   Code   RO          415    i.udf_CavliBootSteps_Actions  app_cavli.o
-    0x08014b6c   0x08014b6c   0x00000210   Code   RO          416    i.udf_Cavli_Arrived_Actions  app_cavli.o
-    0x08014d7c   0x08014d7c   0x00000078   Code   RO          417    i.udf_Cavli_Bootup  app_cavli.o
-    0x08014df4   0x08014df4   0x00000890   Code   RO          418    i.udf_Cavli_Command  app_cavli.o
-    0x08015684   0x08015684   0x00000084   Code   RO          419    i.udf_Cavli_Send    app_cavli.o
-    0x08015708   0x08015708   0x0000003c   Code   RO          420    i.udf_Cavli_atcmd   app_cavli.o
-    0x08015744   0x08015744   0x00000038   Code   RO          861    i.udf_Check_USART1_IT  main.o
-    0x0801577c   0x0801577c   0x00000028   Code   RO          862    i.udf_Check_USART1_MAIN  main.o
-    0x080157a4   0x080157a4   0x00000054   Code   RO          863    i.udf_Check_USART2_IT  main.o
-    0x080157f8   0x080157f8   0x00000028   Code   RO          864    i.udf_Check_USART2_MAIN  main.o
-    0x08015820   0x08015820   0x000000a8   Code   RO          865    i.udf_Check_USART3_IT  main.o
-    0x080158c8   0x080158c8   0x00000028   Code   RO          866    i.udf_Check_USART3_MAIN  main.o
-    0x080158f0   0x080158f0   0x000001e4   Code   RO          867    i.udf_DAS_Transmit  main.o
-    0x08015ad4   0x08015ad4   0x00000348   Code   RO          869    i.udf_GetData_Request  main.o
-    0x08015e1c   0x08015e1c   0x00000038   Code   RO          870    i.udf_Get_ALT       main.o
-    0x08015e54   0x08015e54   0x00000038   Code   RO          872    i.udf_Get_Loadprofile  main.o
-    0x08015e8c   0x08015e8c   0x00000038   Code   RO          873    i.udf_Get_Midnight  main.o
-    0x08015ec4   0x08015ec4   0x00000158   Code   RO          874    i.udf_Get_New_Number_of_pens  main.o
-    0x0801601c   0x0801601c   0x00000154   Code   RO          878    i.udf_Get_continue  main.o
-    0x08016170   0x08016170   0x00000158   Code   RO          880    i.udf_Han_Client    main.o
-    0x080162c8   0x080162c8   0x00000160   Code   RO          883    i.udf_Management_Client  main.o
-    0x08016428   0x08016428   0x000010fc   Code   RO          885    i.udf_Meter_Process  main.o
-    0x08017524   0x08017524   0x00000170   Code   RO          887    i.udf_Power_Off_action  main.o
-    0x08017694   0x08017694   0x00000070   Code   RO          889    i.udf_Rafael_Evkdata  main.o
-    0x08017704   0x08017704   0x0000036c   Code   RO          890    i.udf_Rafael_data   main.o
-    0x08017a70   0x08017a70   0x000000a0   Code   RO          894    i.udf_SMIP_Res      main.o
-    0x08017b10   0x08017b10   0x0000026c   Code   RO          900    i.udf_Send_AARQ     main.o
-    0x08017d7c   0x08017d7c   0x000000fc   Code   RO          901    i.udf_Send_DISC     main.o
-    0x08017e78   0x08017e78   0x00000100   Code   RO          902    i.udf_Send_SNRM     main.o
-    0x08017f78   0x08017f78   0x00000310   Code   RO          905    i.udf_Set_Transmit  main.o
-    0x08018288   0x08018288   0x00000178   Code   RO          906    i.udf_Systick_AMobile2  main.o
-    0x08018400   0x08018400   0x000009b0   Code   RO          907    i.udf_UART7_Process  main.o
-    0x08018db0   0x08018db0   0x00000064   Code   RO          908    i.udf_USART1_Process  main.o
-    0x08018e14   0x08018e14   0x000017f0   Code   RO          909    i.udf_USART2_Process  main.o
-    0x0801a604   0x0801a604   0x000007ac   Code   RO          910    i.udf_USART3_Process  main.o
-    0x0801adb0   0x0801adb0   0x000000d4   Code   RO          913    i.udf_get_noEn      main.o
-    0x0801ae84   0x0801ae84   0x00000044   Code   RO          915    i.udf_printf        main.o
-    0x0801aec8   0x0801aec8   0x00000024   Code   RO          916    i.udf_uart1_disable  main.o
-    0x0801aeec   0x0801aeec   0x00000188   Data   RO          422    .constdata          app_cavli.o
-    0x0801b074   0x0801b074   0x00000a7f   Data   RO          927    .constdata          main.o
-    0x0801baf3   0x0801baf3   0x00000010   Data   RO         2904    .constdata          at32f4xx_rcc.o
-    0x0801bb03   0x0801bb03   0x00000001   PAD
-    0x0801bb04   0x0801bb04   0x00001798   Data   RO         5122    .constdata          M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0801d29c   0x0801d29c   0x00000081   Data   RO         5354    .constdata          mc_w.l(ctype_o.o)
-    0x0801d31d   0x0801d31d   0x00000003   PAD
-    0x0801d320   0x0801d320   0x00000004   Data   RO         5355    .constdata          mc_w.l(ctype_o.o)
-    0x0801d324   0x0801d324   0x000006c1   Data   RO          423    .conststring        app_cavli.o
-    0x0801d9e5   0x0801d9e5   0x00000003   PAD
-    0x0801d9e8   0x0801d9e8   0x00002c98   Data   RO          928    .conststring        main.o
-    0x08020680   0x08020680   0x00000020   Data   RO         5784    Region$$Table       anon$$obj.o
+    0x08006b8c   0x08006b8c   0x000001ac   Code   RO          750    i.BroadcastsendFuntion  main.o
+    0x08006d38   0x08006d38   0x00000002   Code   RO         2004    i.BusFault_Handler  at32f4xx_it.o
+    0x08006d3a   0x08006d3a   0x00000002   PAD
+    0x08006d3c   0x08006d3c   0x00000220   Code   RO          397    i.CERG_Command_respond  app_cavli.o
+    0x08006f5c   0x08006f5c   0x000000a8   Code   RO          398    i.CME_Error_Function  app_cavli.o
+    0x08007004   0x08007004   0x0000006c   Code   RO          751    i.CRC_COMPUTE       main.o
+    0x08007070   0x08007070   0x00000022   Code   RO          399    i.CavliPeriodicDetection  app_cavli.o
+    0x08007092   0x08007092   0x00000002   PAD
+    0x08007094   0x08007094   0x00000090   Code   RO          400    i.CavliSendActionFunction  app_cavli.o
+    0x08007124   0x08007124   0x00000298   Code   RO          401    i.Cavli_Command_Retry  app_cavli.o
+    0x080073bc   0x080073bc   0x00000074   Code   RO          752    i.Change_the_Virtual_Leader_IPv6  main.o
+    0x08007430   0x08007430   0x00000210   Code   RO          754    i.Check_Demand_Type  main.o
+    0x08007640   0x08007640   0x000000f0   Code   RO          755    i.Check_Meter_Res   main.o
+    0x08007730   0x08007730   0x000001cc   Code   RO            4    i.Check_OTA_state   ota.o
+    0x080078fc   0x080078fc   0x00000008   Code   RO         4978    i.Crypto_DeInit     M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08007904   0x08007904   0x00000002   Code   RO         2005    i.DebugMon_Handler  at32f4xx_it.o
+    0x08007906   0x08007906   0x0000004c   Code   RO          759    i.Delay2            main.o
+    0x08007952   0x08007952   0x00000002   PAD
+    0x08007954   0x08007954   0x000000b8   Code   RO            5    i.EraseFlashAndRetry  ota.o
+    0x08007a0c   0x08007a0c   0x00000098   Code   RO            6    i.EraseFlashPages   ota.o
+    0x08007aa4   0x08007aa4   0x0000001c   Code   RO         4566    i.FLASH_ClearFlag   at32f4xx_flash.o
+    0x08007ac0   0x08007ac0   0x000000b4   Code   RO         4572    i.FLASH_ErasePage   at32f4xx_flash.o
+    0x08007b74   0x08007b74   0x00000028   Code   RO         4574    i.FLASH_GetBank1Status  at32f4xx_flash.o
+    0x08007b9c   0x08007b9c   0x00000028   Code   RO         4575    i.FLASH_GetBank2Status  at32f4xx_flash.o
+    0x08007bc4   0x08007bc4   0x0000002c   Code   RO         4576    i.FLASH_GetBank3Status  at32f4xx_flash.o
+    0x08007bf0   0x08007bf0   0x00000018   Code   RO         4589    i.FLASH_Lock        at32f4xx_flash.o
+    0x08007c08   0x08007c08   0x0000009c   Code   RO         4594    i.FLASH_ProgramHalfWord  at32f4xx_flash.o
+    0x08007ca4   0x08007ca4   0x0000009c   Code   RO         4596    i.FLASH_ProgramWord  at32f4xx_flash.o
+    0x08007d40   0x08007d40   0x0000001c   Code   RO         4600    i.FLASH_Unlock      at32f4xx_flash.o
+    0x08007d5c   0x08007d5c   0x00000020   Code   RO         4605    i.FLASH_WaitForBank1Process  at32f4xx_flash.o
+    0x08007d7c   0x08007d7c   0x00000020   Code   RO         4606    i.FLASH_WaitForBank2Process  at32f4xx_flash.o
+    0x08007d9c   0x08007d9c   0x00000020   Code   RO         4607    i.FLASH_WaitForBank3Process  at32f4xx_flash.o
+    0x08007dbc   0x08007dbc   0x00000020   Code   RO         4608    i.FLASH_WaitForProcess  at32f4xx_flash.o
+    0x08007ddc   0x08007ddc   0x00000068   Code   RO            7    i.FW_MD5Generation  ota.o
+    0x08007e44   0x08007e44   0x0000005c   Code   RO          760    i.Firewall_Set_Check  main.o
+    0x08007ea0   0x08007ea0   0x00000108   Code   RO          761    i.GPIO_Configuration  main.o
+    0x08007fa8   0x08007fa8   0x000000a6   Code   RO         2730    i.GPIO_Init         at32f4xx_gpio.o
+    0x0800804e   0x0800804e   0x00000002   PAD
+    0x08008050   0x08008050   0x0000044c   Code   RO         2734    i.GPIO_PinsRemapConfig  at32f4xx_gpio.o
+    0x0800849c   0x0800849c   0x0000000e   Code   RO         2736    i.GPIO_ReadInputDataBit  at32f4xx_gpio.o
+    0x080084aa   0x080084aa   0x00000004   Code   RO         2740    i.GPIO_ResetBits    at32f4xx_gpio.o
+    0x080084ae   0x080084ae   0x00000004   Code   RO         2741    i.GPIO_SetBits      at32f4xx_gpio.o
+    0x080084b2   0x080084b2   0x00000002   PAD
+    0x080084b4   0x080084b4   0x00000354   Code   RO          762    i.Get_Init_METER_ID  main.o
+    0x08008808   0x08008808   0x00000002   Code   RO         2006    i.HardFault_Handler  at32f4xx_it.o
+    0x0800880a   0x0800880a   0x00000002   PAD
+    0x0800880c   0x0800880c   0x00000010   Code   RO         4852    i.IWDG_Enable       at32f4xx_iwdg.o
+    0x0800881c   0x0800881c   0x0000000c   Code   RO         4854    i.IWDG_KeyRegWrite  at32f4xx_iwdg.o
+    0x08008828   0x08008828   0x00000010   Code   RO         4855    i.IWDG_ReloadCounter  at32f4xx_iwdg.o
+    0x08008838   0x08008838   0x0000000c   Code   RO         4856    i.IWDG_SetPrescaler  at32f4xx_iwdg.o
+    0x08008844   0x08008844   0x0000000c   Code   RO         4857    i.IWDG_SetReload    at32f4xx_iwdg.o
+    0x08008850   0x08008850   0x000000d8   Code   RO          763    i.Key_Information   main.o
+    0x08008928   0x08008928   0x00000050   Code   RO          764    i.LSE_Enable        main.o
+    0x08008978   0x08008978   0x000000b4   Code   RO          765    i.Light_control     main.o
+    0x08008a2c   0x08008a2c   0x0000002a   Code   RO         5043    i.MD5_Append        M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08008a56   0x08008a56   0x00000090   Code   RO         5044    i.MD5_Finish        M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08008ae6   0x08008ae6   0x00000002   PAD
+    0x08008ae8   0x08008ae8   0x0000003c   Code   RO         5045    i.MD5_Init          M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08008b24   0x08008b24   0x00000002   Code   RO         2007    i.MemManage_Handler  at32f4xx_it.o
+    0x08008b26   0x08008b26   0x00000002   Code   RO         2008    i.NMI_Handler       at32f4xx_it.o
+    0x08008b28   0x08008b28   0x0000003e   Code   RO          766    i.NVIC_Configuration  main.o
+    0x08008b66   0x08008b66   0x00000002   PAD
+    0x08008b68   0x08008b68   0x00000064   Code   RO         3308    i.NVIC_Init         misc.o
+    0x08008bcc   0x08008bcc   0x00000014   Code   RO         3309    i.NVIC_PriorityGroupConfig  misc.o
+    0x08008be0   0x08008be0   0x00000020   Code   RO          767    i.NVIC_SetPriority  main.o
+    0x08008c00   0x08008c00   0x00000024   Code   RO            8    i.NVIC_SystemReset  ota.o
+    0x08008c24   0x08008c24   0x00000024   Code   RO          402    i.NVIC_SystemReset  app_cavli.o
+    0x08008c48   0x08008c48   0x00000024   Code   RO          768    i.NVIC_SystemReset  main.o
+    0x08008c6c   0x08008c6c   0x00000024   Code   RO            9    i.OTA_Action        ota.o
+    0x08008c90   0x08008c90   0x000000d8   Code   RO          771    i.OTA_C2_AckCheck   main.o
+    0x08008d68   0x08008d68   0x000000f4   Code   RO          772    i.OTA_C3_AckCheck   main.o
+    0x08008e5c   0x08008e5c   0x000000ec   Code   RO          773    i.OTA_C4_AckCheck   main.o
+    0x08008f48   0x08008f48   0x00000328   Code   RO           10    i.OTA_RetryCommand  ota.o
+    0x08009270   0x08009270   0x0000015c   Code   RO           11    i.OTA_SEND_RT581_Action  ota.o
+    0x080093cc   0x080093cc   0x00000484   Code   RO           12    i.OTA_SaveFlash     ota.o
+    0x08009850   0x08009850   0x00000058   Code   RO           13    i.OTA_function      ota.o
+    0x080098a8   0x080098a8   0x00000198   Code   RO          775    i.On_Demand_date    main.o
+    0x08009a40   0x08009a40   0x0000000c   Code   RO         3572    i.PWR_BackupAccessCtrl  at32f4xx_pwr.o
+    0x08009a4c   0x08009a4c   0x00000002   Code   RO         2009    i.PendSV_Handler    at32f4xx_it.o
+    0x08009a4e   0x08009a4e   0x00000002   PAD
+    0x08009a50   0x08009a50   0x0000005c   Code   RO          778    i.Ping_Meter        main.o
+    0x08009aac   0x08009aac   0x000001d8   Code   RO          779    i.Power_Off_Function  main.o
+    0x08009c84   0x08009c84   0x00000304   Code   RO          780    i.Power_On_Event_Log_Return  main.o
+    0x08009f88   0x08009f88   0x000002c4   Code   RO          781    i.Queue_processing  main.o
+    0x0800a24c   0x0800a24c   0x0000001c   Code   RO         2865    i.RCC_AHBPeriphClockCmd  at32f4xx_rcc.o
+    0x0800a268   0x0800a268   0x0000001c   Code   RO         2868    i.RCC_APB1PeriphClockCmd  at32f4xx_rcc.o
+    0x0800a284   0x0800a284   0x0000001c   Code   RO         2871    i.RCC_APB2PeriphClockCmd  at32f4xx_rcc.o
+    0x0800a2a0   0x0800a2a0   0x00000120   Code   RO         2877    i.RCC_GetClocksFreq  at32f4xx_rcc.o
+    0x0800a3c0   0x0800a3c0   0x00000030   Code   RO         2878    i.RCC_GetFlagStatus  at32f4xx_rcc.o
+    0x0800a3f0   0x0800a3f0   0x00000028   Code   RO         2889    i.RCC_LSEConfig     at32f4xx_rcc.o
+    0x0800a418   0x0800a418   0x0000000c   Code   RO         2894    i.RCC_RTCCLKCmd     at32f4xx_rcc.o
+    0x0800a424   0x0800a424   0x00000010   Code   RO         2895    i.RCC_RTCCLKConfig  at32f4xx_rcc.o
+    0x0800a434   0x0800a434   0x00000054   Code   RO          784    i.RFSTART           main.o
+    0x0800a488   0x0800a488   0x00000010   Code   RO         3651    i.RTC_ClearINTPendingBit  at32f4xx_rtc.o
+    0x0800a498   0x0800a498   0x00000010   Code   RO         3652    i.RTC_EnterConfigMode  at32f4xx_rtc.o
+    0x0800a4a8   0x0800a4a8   0x00000010   Code   RO         3653    i.RTC_ExitConfigMode  at32f4xx_rtc.o
+    0x0800a4b8   0x0800a4b8   0x00000020   Code   RO         3657    i.RTC_GetINTStatus  at32f4xx_rtc.o
+    0x0800a4d8   0x0800a4d8   0x0000001c   Code   RO         3658    i.RTC_INTConfig     at32f4xx_rtc.o
+    0x0800a4f4   0x0800a4f4   0x000000c4   Code   RO         2010    i.RTC_IRQHandler    at32f4xx_it.o
+    0x0800a5b8   0x0800a5b8   0x00000020   Code   RO          786    i.RTC_NVIC_Config   main.o
+    0x0800a5d8   0x0800a5d8   0x00000020   Code   RO         3661    i.RTC_SetDIV        at32f4xx_rtc.o
+    0x0800a5f8   0x0800a5f8   0x00000010   Code   RO         3662    i.RTC_WaitForLastTask  at32f4xx_rtc.o
+    0x0800a608   0x0800a608   0x00000018   Code   RO         3663    i.RTC_WaitForSynchro  at32f4xx_rtc.o
+    0x0800a620   0x0800a620   0x00000350   Code   RO          787    i.Rafael_Register   main.o
+    0x0800a970   0x0800a970   0x00000030   Code   RO          788    i.ReadFlashData_Normal  main.o
+    0x0800a9a0   0x0800a9a0   0x0000004c   Code   RO          789    i.ReadFlashData_Word  main.o
+    0x0800a9ec   0x0800a9ec   0x00000070   Code   RO          790    i.Reset_FAN         main.o
+    0x0800aa5c   0x0800aa5c   0x00000050   Code   RO          791    i.SET_FAN_TIME      main.o
+    0x0800aaac   0x0800aaac   0x000000cc   Code   RO          792    i.SQBrespone        main.o
+    0x0800ab78   0x0800ab78   0x00000002   Code   RO         2011    i.SVC_Handler       at32f4xx_it.o
+    0x0800ab7a   0x0800ab7a   0x00000002   PAD
+    0x0800ab7c   0x0800ab7c   0x0000006c   Code   RO          794    i.SaveKey           main.o
+    0x0800abe8   0x0800abe8   0x00000004   Code   RO         2667    i.SetSysClock       system_at32f4xx.o
+    0x0800abec   0x0800abec   0x000000b8   Code   RO         2668    i.SetSysClockTo200MHSI  system_at32f4xx.o
+    0x0800aca4   0x0800aca4   0x0000023c   Code   RO          798    i.Set_Command_Select  main.o
+    0x0800aee0   0x0800aee0   0x000000f4   Code   RO          799    i.Set_IP            main.o
+    0x0800afd4   0x0800afd4   0x000000cc   Code   RO          800    i.Set_TOU_C2        main.o
+    0x0800b0a0   0x0800b0a0   0x00000028   Code   RO          803    i.SysTick_Config    main.o
+    0x0800b0c8   0x0800b0c8   0x00000040   Code   RO         2012    i.SysTick_Handler   at32f4xx_it.o
+    0x0800b108   0x0800b108   0x0000006c   Code   RO         2670    i.SystemInit        system_at32f4xx.o
+    0x0800b174   0x0800b174   0x00000016   Code   RO         2013    i.TMR2_GLOBAL_IRQHandler  at32f4xx_it.o
+    0x0800b18a   0x0800b18a   0x0000000e   Code   RO         4035    i.TMR_GetFlagStatus  at32f4xx_tim.o
+    0x0800b198   0x0800b198   0x00000038   Code   RO         2014    i.UART7_IRQHandler  at32f4xx_it.o
+    0x0800b1d0   0x0800b1d0   0x000000f4   Code   RO         2183    i.UART_GPIO_Config  uart.o
+    0x0800b2c4   0x0800b2c4   0x00000080   Code   RO         2185    i.UART_RCC_Config   uart.o
+    0x0800b344   0x0800b344   0x00000188   Code   RO         2186    i.UART_Set          uart.o
+    0x0800b4cc   0x0800b4cc   0x00000020   Code   RO         2015    i.USART1_IRQHandler  at32f4xx_it.o
+    0x0800b4ec   0x0800b4ec   0x0000002c   Code   RO         2016    i.USART2_IRQHandler  at32f4xx_it.o
+    0x0800b518   0x0800b518   0x0000002c   Code   RO         2017    i.USART3_IRQHandler  at32f4xx_it.o
+    0x0800b544   0x0800b544   0x00000008   Code   RO         3128    i.USART_ClearFlag   at32f4xx_usart.o
+    0x0800b54c   0x0800b54c   0x00000010   Code   RO         3129    i.USART_ClearITPendingBit  at32f4xx_usart.o
+    0x0800b55c   0x0800b55c   0x0000001e   Code   RO         3130    i.USART_ClockInit   at32f4xx_usart.o
+    0x0800b57a   0x0800b57a   0x00000018   Code   RO         3132    i.USART_Cmd         at32f4xx_usart.o
+    0x0800b592   0x0800b592   0x0000000e   Code   RO         3134    i.USART_GetFlagStatus  at32f4xx_usart.o
+    0x0800b5a0   0x0800b5a0   0x00000040   Code   RO         3135    i.USART_GetITStatus  at32f4xx_usart.o
+    0x0800b5e0   0x0800b5e0   0x00000036   Code   RO         3137    i.USART_INTConfig   at32f4xx_usart.o
+    0x0800b616   0x0800b616   0x00000002   PAD
+    0x0800b618   0x0800b618   0x000000c4   Code   RO         3138    i.USART_Init        at32f4xx_usart.o
+    0x0800b6dc   0x0800b6dc   0x00000008   Code   RO         3143    i.USART_ReceiveData  at32f4xx_usart.o
+    0x0800b6e4   0x0800b6e4   0x00000008   Code   RO         3147    i.USART_SendData    at32f4xx_usart.o
+    0x0800b6ec   0x0800b6ec   0x0000001a   Code   RO         2187    i.UartInit          uart.o
+    0x0800b706   0x0800b706   0x00000002   PAD
+    0x0800b708   0x0800b708   0x00000040   Code   RO          804    i.UpdateCRC16       main.o
+    0x0800b748   0x0800b748   0x00000002   Code   RO         2018    i.UsageFault_Handler  at32f4xx_it.o
+    0x0800b74a   0x0800b74a   0x0000000c   Code   RO         2671    i.WaitHseStbl       system_at32f4xx.o
+    0x0800b756   0x0800b756   0x00000002   PAD
+    0x0800b758   0x0800b758   0x00000030   Code   RO          805    i.WatchDog1         main.o
+    0x0800b788   0x0800b788   0x00000080   Code   RO          806    i.WriteFlashData    main.o
+    0x0800b808   0x0800b808   0x0000006a   Code   RO          807    i.WriteFlashData_Word  main.o
+    0x0800b872   0x0800b872   0x00000002   PAD
+    0x0800b874   0x0800b874   0x00000020   Code   RO         5618    i.__0printf$8       mc_w.l(printf8.o)
+    0x0800b894   0x0800b894   0x00000028   Code   RO         5620    i.__0sprintf$8      mc_w.l(printf8.o)
+    0x0800b8bc   0x0800b8bc   0x00000008   Code   RO         5755    i.__aeabi_errno_addr  mc_w.l(errno.o)
+    0x0800b8c4   0x0800b8c4   0x0000002a   Code   RO         5342    i.__hardfp_difftime  m_wm.l(difftime.o)
+    0x0800b8ee   0x0800b8ee   0x0000000e   Code   RO         5786    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x0800b8fc   0x0800b8fc   0x00000002   Code   RO         5787    i.__scatterload_null  mc_w.l(handlers.o)
+    0x0800b8fe   0x0800b8fe   0x0000000e   Code   RO         5788    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x0800b90c   0x0800b90c   0x00000404   Code   RO         5625    i._printf_core      mc_w.l(printf8.o)
+    0x0800bd10   0x0800bd10   0x00000024   Code   RO         5626    i._printf_post_padding  mc_w.l(printf8.o)
+    0x0800bd34   0x0800bd34   0x0000002e   Code   RO         5627    i._printf_pre_padding  mc_w.l(printf8.o)
+    0x0800bd62   0x0800bd62   0x0000000a   Code   RO         5629    i._sputc            mc_w.l(printf8.o)
+    0x0800bd6c   0x0800bd6c   0x000005a0   Code   RO          810    i.basic_settings    main.o
+    0x0800c30c   0x0800c30c   0x000000ec   Code   RO          811    i.batch_command_processing  main.o
+    0x0800c3f8   0x0800c3f8   0x0000002a   Code   RO          814    i.buffer_read       main.o
+    0x0800c422   0x0800c422   0x0000001e   Code   RO          815    i.buffer_write      main.o
+    0x0800c440   0x0800c440   0x000000d4   Code   RO          817    i.calculate_checksum  main.o
+    0x0800c514   0x0800c514   0x00000180   Code   RO          818    i.change_state      main.o
+    0x0800c694   0x0800c694   0x000000a4   Code   RO          403    i.checkCavliBootStepsFlag  app_cavli.o
+    0x0800c738   0x0800c738   0x00000104   Code   RO          404    i.checkCavliBusyFlag  app_cavli.o
+    0x0800c83c   0x0800c83c   0x00000098   Code   RO          405    i.checkCavliClientChannelStatus  app_cavli.o
+    0x0800c8d4   0x0800c8d4   0x0000002c   Code   RO          406    i.checkCavliSendStatusFlag  app_cavli.o
+    0x0800c900   0x0800c900   0x0000001c   Code   RO          407    i.checkCavliSend_RespondFlag  app_cavli.o
+    0x0800c91c   0x0800c91c   0x00000134   Code   RO          408    i.checkIfHESCommandsAreConcatenated  app_cavli.o
+    0x0800ca50   0x0800ca50   0x0000019c   Code   RO          409    i.checkIfSendCommandsAreConcatenated  app_cavli.o
+    0x0800cbec   0x0800cbec   0x000000d8   Code   RO         5115    i.crl_u_MD5_Finish  M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0800ccc4   0x0800ccc4   0x00000096   Code   RO         5117    i.crl_u_MD5_Update  M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0800cd5a   0x0800cd5a   0x00000002   PAD
+    0x0800cd5c   0x0800cd5c   0x000000b8   Code   RO          820    i.custom_localtime  main.o
+    0x0800ce14   0x0800ce14   0x00000034   Code   RO          821    i.days_in_month     main.o
+    0x0800ce48   0x0800ce48   0x00000624   Code   RO          822    i.evaluate_commandAM1  main.o
+    0x0800d46c   0x0800d46c   0x000006fc   Code   RO          823    i.evaluate_commandAM2  main.o
+    0x0800db68   0x0800db68   0x0000011c   Code   RO          410    i.extractTcpConnectedChannels  app_cavli.o
+    0x0800dc84   0x0800dc84   0x00000210   Code   RO          825    i.findAndProcessData  main.o
+    0x0800de94   0x0800de94   0x00000244   Code   RO          411    i.findConcatenatedCommands  app_cavli.o
+    0x0800e0d8   0x0800e0d8   0x00000b70   Code   RO          827    i.flag_based_time_counting_funtion  main.o
+    0x0800ec48   0x0800ec48   0x000028ac   Code   RO          828    i.flag_status       main.o
+    0x080114f4   0x080114f4   0x000005e0   Code   RO          829    i.flash_Information  main.o
+    0x08011ad4   0x08011ad4   0x000001b8   Code   RO          830    i.flashsetfuntion   main.o
+    0x08011c8c   0x08011c8c   0x00000030   Code   RO          831    i.fputc             main.o
+    0x08011cbc   0x08011cbc   0x00000050   Code   RO         5672    i.free              mc_w.l(malloc.o)
+    0x08011d0c   0x08011d0c   0x00000040   Code   RO          412    i.getErrorMessage   app_cavli.o
+    0x08011d4c   0x08011d4c   0x0000016c   Code   RO         5120    i.gfmul             M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08011eb8   0x08011eb8   0x00000026   Code   RO          833    i.is_leap_year      main.o
+    0x08011ede   0x08011ede   0x00000002   PAD
+    0x08011ee0   0x08011ee0   0x00000864   Code   RO          834    i.main              main.o
+    0x08012744   0x08012744   0x0000006c   Code   RO         5673    i.malloc            mc_w.l(malloc.o)
+    0x080127b0   0x080127b0   0x00000810   Code   RO         5121    i.md5_process       M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08012fc0   0x08012fc0   0x000000b0   Code   RO          835    i.mktime64          main.o
+    0x08013070   0x08013070   0x00000270   Code   RO          836    i.on_Demand_Task_Assembly  main.o
+    0x080132e0   0x080132e0   0x00000054   Code   RO          837    i.parseLength       main.o
+    0x08013334   0x08013334   0x0000008c   Code   RO          413    i.periodicallyCloseClientChannels  app_cavli.o
+    0x080133c0   0x080133c0   0x00000034   Code   RO          839    i.preprocessData    main.o
+    0x080133f4   0x080133f4   0x00000944   Code   RO          841    i.processCommand    main.o
+    0x08013d38   0x08013d38   0x00000190   Code   RO          842    i.process_uart_data  main.o
+    0x08013ec8   0x08013ec8   0x0000008c   Code   RO          843    i.receive_queue     main.o
+    0x08013f54   0x08013f54   0x000000f0   Code   RO          844    i.register_command  main.o
+    0x08014044   0x08014044   0x00000020   Code   RO          845    i.reset_buffer      main.o
+    0x08014064   0x08014064   0x00000064   Code   RO          846    i.sendAscii         main.o
+    0x080140c8   0x080140c8   0x000000f0   Code   RO           14    i.send_OTARafael_command  ota.o
+    0x080141b8   0x080141b8   0x000000b4   Code   RO          847    i.send_Rafael_command  main.o
+    0x0801426c   0x0801426c   0x000000c0   Code   RO          848    i.set_Test          main.o
+    0x0801432c   0x0801432c   0x00000030   Code   RO          849    i.uart_set          main.o
+    0x0801435c   0x0801435c   0x00000280   Code   RO          850    i.udf_AES_GCM_Decrypt  main.o
+    0x080145dc   0x080145dc   0x00000274   Code   RO          851    i.udf_AES_GCM_Encrypt  main.o
+    0x08014850   0x08014850   0x00000378   Code   RO          855    i.udf_Action_Transmit  main.o
+    0x08014bc8   0x08014bc8   0x00000002   Code   RO          856    i.udf_Alarm_Register1  main.o
+    0x08014bca   0x08014bca   0x00000002   PAD
+    0x08014bcc   0x08014bcc   0x000000e4   Code   RO          857    i.udf_Broadcast_Rafael_data  main.o
+    0x08014cb0   0x08014cb0   0x0000004c   Code   RO          414    i.udf_CAVLI_CFUN    app_cavli.o
+    0x08014cfc   0x08014cfc   0x000001f4   Code   RO          415    i.udf_CavliBootSteps_Actions  app_cavli.o
+    0x08014ef0   0x08014ef0   0x00000210   Code   RO          416    i.udf_Cavli_Arrived_Actions  app_cavli.o
+    0x08015100   0x08015100   0x00000078   Code   RO          417    i.udf_Cavli_Bootup  app_cavli.o
+    0x08015178   0x08015178   0x00000890   Code   RO          418    i.udf_Cavli_Command  app_cavli.o
+    0x08015a08   0x08015a08   0x00000084   Code   RO          419    i.udf_Cavli_Send    app_cavli.o
+    0x08015a8c   0x08015a8c   0x0000003c   Code   RO          420    i.udf_Cavli_atcmd   app_cavli.o
+    0x08015ac8   0x08015ac8   0x00000038   Code   RO          861    i.udf_Check_USART1_IT  main.o
+    0x08015b00   0x08015b00   0x00000028   Code   RO          862    i.udf_Check_USART1_MAIN  main.o
+    0x08015b28   0x08015b28   0x00000054   Code   RO          863    i.udf_Check_USART2_IT  main.o
+    0x08015b7c   0x08015b7c   0x00000028   Code   RO          864    i.udf_Check_USART2_MAIN  main.o
+    0x08015ba4   0x08015ba4   0x000000a8   Code   RO          865    i.udf_Check_USART3_IT  main.o
+    0x08015c4c   0x08015c4c   0x00000028   Code   RO          866    i.udf_Check_USART3_MAIN  main.o
+    0x08015c74   0x08015c74   0x000001e4   Code   RO          867    i.udf_DAS_Transmit  main.o
+    0x08015e58   0x08015e58   0x00000348   Code   RO          869    i.udf_GetData_Request  main.o
+    0x080161a0   0x080161a0   0x00000038   Code   RO          870    i.udf_Get_ALT       main.o
+    0x080161d8   0x080161d8   0x00000038   Code   RO          872    i.udf_Get_Loadprofile  main.o
+    0x08016210   0x08016210   0x00000038   Code   RO          873    i.udf_Get_Midnight  main.o
+    0x08016248   0x08016248   0x00000158   Code   RO          874    i.udf_Get_New_Number_of_pens  main.o
+    0x080163a0   0x080163a0   0x00000154   Code   RO          878    i.udf_Get_continue  main.o
+    0x080164f4   0x080164f4   0x00000158   Code   RO          880    i.udf_Han_Client    main.o
+    0x0801664c   0x0801664c   0x00000160   Code   RO          883    i.udf_Management_Client  main.o
+    0x080167ac   0x080167ac   0x000010fc   Code   RO          885    i.udf_Meter_Process  main.o
+    0x080178a8   0x080178a8   0x00000170   Code   RO          887    i.udf_Power_Off_action  main.o
+    0x08017a18   0x08017a18   0x000000dc   Code   RO          889    i.udf_Rafael_Evkdata  main.o
+    0x08017af4   0x08017af4   0x0000036c   Code   RO          890    i.udf_Rafael_data   main.o
+    0x08017e60   0x08017e60   0x000000a0   Code   RO          894    i.udf_SMIP_Res      main.o
+    0x08017f00   0x08017f00   0x0000026c   Code   RO          900    i.udf_Send_AARQ     main.o
+    0x0801816c   0x0801816c   0x000000fc   Code   RO          901    i.udf_Send_DISC     main.o
+    0x08018268   0x08018268   0x00000100   Code   RO          902    i.udf_Send_SNRM     main.o
+    0x08018368   0x08018368   0x00000310   Code   RO          905    i.udf_Set_Transmit  main.o
+    0x08018678   0x08018678   0x00000178   Code   RO          906    i.udf_Systick_AMobile2  main.o
+    0x080187f0   0x080187f0   0x000009d0   Code   RO          907    i.udf_UART7_Process  main.o
+    0x080191c0   0x080191c0   0x00000064   Code   RO          908    i.udf_USART1_Process  main.o
+    0x08019224   0x08019224   0x000017ec   Code   RO          909    i.udf_USART2_Process  main.o
+    0x0801aa10   0x0801aa10   0x000007d0   Code   RO          910    i.udf_USART3_Process  main.o
+    0x0801b1e0   0x0801b1e0   0x000000d4   Code   RO          913    i.udf_get_noEn      main.o
+    0x0801b2b4   0x0801b2b4   0x00000044   Code   RO          915    i.udf_printf        main.o
+    0x0801b2f8   0x0801b2f8   0x00000024   Code   RO          916    i.udf_uart1_disable  main.o
+    0x0801b31c   0x0801b31c   0x00000188   Data   RO          422    .constdata          app_cavli.o
+    0x0801b4a4   0x0801b4a4   0x00000a7f   Data   RO          927    .constdata          main.o
+    0x0801bf23   0x0801bf23   0x00000010   Data   RO         2904    .constdata          at32f4xx_rcc.o
+    0x0801bf33   0x0801bf33   0x00000001   PAD
+    0x0801bf34   0x0801bf34   0x00001798   Data   RO         5122    .constdata          M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0801d6cc   0x0801d6cc   0x00000081   Data   RO         5354    .constdata          mc_w.l(ctype_o.o)
+    0x0801d74d   0x0801d74d   0x00000003   PAD
+    0x0801d750   0x0801d750   0x00000004   Data   RO         5355    .constdata          mc_w.l(ctype_o.o)
+    0x0801d754   0x0801d754   0x000006c1   Data   RO          423    .conststring        app_cavli.o
+    0x0801de15   0x0801de15   0x00000003   PAD
+    0x0801de18   0x0801de18   0x00002e44   Data   RO          928    .conststring        main.o
+    0x08020c5c   0x08020c5c   0x00000020   Data   RO         5784    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080206a0, Size: 0x00026dc8, Max: 0x00038000, ABSOLUTE, COMPRESSED[0x000001d0])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08020c7c, Size: 0x00026dd0, Max: 0x00038000, ABSOLUTE, COMPRESSED[0x000001d0])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4703,22 +4706,22 @@ Memory Map of the image
     0x20000051   COMPRESSED   0x00000001   Data   RW           19    .data               ota.o
     0x20000052   COMPRESSED   0x00000006   PAD
     0x20000058   COMPRESSED   0x00000038   Data   RW          424    .data               app_cavli.o
-    0x20000090   COMPRESSED   0x00000490   Data   RW          930    .data               main.o
-    0x20000520   COMPRESSED   0x00000008   Data   RW         1071    .data               main.o
-    0x20000528   COMPRESSED   0x00000002   Data   RW         1073    .data               main.o
-    0x2000052a   COMPRESSED   0x00000002   Data   RW         2019    .data               at32f4xx_it.o
-    0x2000052c   COMPRESSED   0x0000002c   Data   RW         2431    .data               event.o
-    0x20000558   COMPRESSED   0x00000014   Data   RW         2672    .data               system_at32f4xx.o
-    0x2000056c   COMPRESSED   0x00000004   Data   RW         5744    .data               mc_w.l(stdout.o)
-    0x20000570   COMPRESSED   0x00000004   Data   RW         5753    .data               mc_w.l(mvars.o)
-    0x20000574   COMPRESSED   0x00000004   Data   RW         5754    .data               mc_w.l(mvars.o)
-    0x20000578   COMPRESSED   0x00000004   Data   RW         5758    .data               mc_w.l(errno.o)
-    0x2000057c        -       0x00000094   Zero   RW           15    .bss                ota.o
-    0x20000610        -       0x000005fc   Zero   RW          421    .bss                app_cavli.o
-    0x20000c0c        -       0x00023fb8   Zero   RW          917    .bss                main.o
-    0x20024bc4   COMPRESSED   0x00000004   PAD
-    0x20024bc8        -       0x00000200   Zero   RW         2716    HEAP                startup_at32f403acgt7.o
-    0x20024dc8        -       0x00002000   Zero   RW         2715    STACK               startup_at32f403acgt7.o
+    0x20000090   COMPRESSED   0x00000498   Data   RW          930    .data               main.o
+    0x20000528   COMPRESSED   0x00000008   Data   RW         1071    .data               main.o
+    0x20000530   COMPRESSED   0x00000002   Data   RW         1073    .data               main.o
+    0x20000532   COMPRESSED   0x00000002   Data   RW         2019    .data               at32f4xx_it.o
+    0x20000534   COMPRESSED   0x0000002c   Data   RW         2431    .data               event.o
+    0x20000560   COMPRESSED   0x00000014   Data   RW         2672    .data               system_at32f4xx.o
+    0x20000574   COMPRESSED   0x00000004   Data   RW         5744    .data               mc_w.l(stdout.o)
+    0x20000578   COMPRESSED   0x00000004   Data   RW         5753    .data               mc_w.l(mvars.o)
+    0x2000057c   COMPRESSED   0x00000004   Data   RW         5754    .data               mc_w.l(mvars.o)
+    0x20000580   COMPRESSED   0x00000004   Data   RW         5758    .data               mc_w.l(errno.o)
+    0x20000584        -       0x00000094   Zero   RW           15    .bss                ota.o
+    0x20000618        -       0x000005fc   Zero   RW          421    .bss                app_cavli.o
+    0x20000c14        -       0x00023fb8   Zero   RW          917    .bss                main.o
+    0x20024bcc   COMPRESSED   0x00000004   PAD
+    0x20024bd0        -       0x00000200   Zero   RW         2716    HEAP                startup_at32f403acgt7.o
+    0x20024dd0        -       0x00002000   Zero   RW         2715    STACK               startup_at32f403acgt7.o
 
 
 ==============================================================================
@@ -4739,7 +4742,7 @@ Image component sizes
         14          0          0          0          0       1428   at32f4xx_tim.o
        422         18          0          0          0       9928   at32f4xx_usart.o
          0          0          0         44          0        901   event.o
-     62916      18804      14103       1178     147384     176084   main.o
+     63988      19102      14531       1186     147384     176978   main.o
        120         14          0          0          0       2027   misc.o
       3612       1110          0         82        148     276220   ota.o
         36          8        380          0       8704        992   startup_at32f403acgt7.o
@@ -4747,7 +4750,7 @@ Image component sizes
        790         58          0          0          0       3707   uart.o
 
     ----------------------------------------------------------------------
-     79216      23902      16656       1388     157772    1120908   Object Totals
+     80288      24200      17084       1396     157772    1121802   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         30          0          4          6          4          0   (incl. Padding)
 
@@ -4836,15 +4839,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     93552      24386      22832       1404     157772    1102040   Grand Totals
-     93552      24386      22832        464     157772    1102040   ELF Image Totals (compressed)
-     93552      24386      22832        464          0          0   ROM Totals
+     94624      24684      23260       1412     157772    1102934   Grand Totals
+     94624      24684      23260        464     157772    1102934   ELF Image Totals (compressed)
+     94624      24684      23260        464          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)               116384 ( 113.66kB)
-    Total RW  Size (RW Data + ZI Data)            159176 ( 155.45kB)
-    Total ROM Size (Code + RO Data + RW Data)     116848 ( 114.11kB)
+    Total RO  Size (Code + RO Data)               117884 ( 115.12kB)
+    Total RW  Size (RW Data + ZI Data)            159184 ( 155.45kB)
+    Total ROM Size (Code + RO Data + RW Data)     118348 ( 115.57kB)
 
 ==============================================================================
 
