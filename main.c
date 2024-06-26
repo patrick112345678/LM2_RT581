@@ -13435,7 +13435,7 @@ void flag_status(void)
 			log_info("===================================================\r\n");
 	}
 	if(receivebusyflag || sendrfbusyflag || sendels61busyflag || On_Demand_Reading_Type || CONTINUE_BUSY || Broadcast_flag || ResetRF_Flag || Socket_CONNECT || 
-		_CavliSendStatus == _BUSY || Cavli_Send == CIPSEND || Cavli_Send == CIPCLOSE || RegisterFlag || _CavliBootSteps == Cavli_Preliminary_Work_Completed )
+		_CavliSendStatus == _BUSY || Cavli_Send == CIPSEND || Cavli_Send == CIPCLOSE || RegisterFlag || _CavliBootSteps == Cavli_Preliminary_Work_Completed || EVK_READ_FLAG || EVK_BOARDCAST_READ_FLAG)
 	{
 		log_info("=============================================================   Flag   =============================================================");
 		if(receivebusyflag)
