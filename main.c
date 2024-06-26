@@ -3112,10 +3112,11 @@ void udf_UART7_Process(void)
 					if (memcmp(evk_br, &uart_read_data7[4], 4) == 0)// evk broadcast
 					{
 							log_info("Evk boardcast");
+							EVK_Broadcast_delaysend_start  = (uint64_t)now_time + RTC_CNT;
 							EVK_BOARDCAST_READ_FLAG = EVK_READ_BOARDCAST_START;
-							for (i = 0; i < uart_read_data7[2] - 2; i++)
+							for (i = 0; i < uart_read_data7[2] - 2 - 4; i++)
 							{
-								USART_SendData(USART1, uart_read_data7[i+4]);
+								USART_SendData(USART1, uart_read_data7[i+8]);
 								while (!(USART1->STS & USART_FLAG_TXE));
 							}
 					}
@@ -13426,6 +13427,7 @@ void flag_status(void)
 			if (EVK_BOARDCAST_READ_FLAG)
 			{
 					log_info("EVK_BOARDCAST_READ_FLAG                         :      %-6d ", EVK_BOARDCAST_READ_FLAG);
+					EVK_Broadcast_delaysend_end = (uint64_t)now_time + RTC_CNT;
 					countdown = (denominator%Broadcastmeterdelay) - (EVK_Broadcast_delaysend_end - EVK_Broadcast_delaysend_start);
 					countdown = countdown < 0 ? 0 : countdown;
 					log_info("Remaining time until EVK_BOARDCAST_READ_FLAG    :      %-6d      (s)", (int)countdown);
