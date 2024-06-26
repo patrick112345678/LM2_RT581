@@ -1235,7 +1235,7 @@ void udf_Systick_AMobile2(void)
                 }
             }
 
-            if (p.tm_min == 4 && p.tm_sec == 0)
+            if ((p.tm_min%LoadprofileAB) == 4 && p.tm_sec == 0)
             {
                 if (flag_loadprofile_it == 0)
                 {
@@ -1251,7 +1251,7 @@ void udf_Systick_AMobile2(void)
         }
         else // every hour
         {
-            if (p.tm_min == 1 && p.tm_sec == 0)
+            if ((p.tm_min%LoadprofileAB) == 1 && p.tm_sec == 0)
             {
                 if (flag_loadprofile_it == 0)
                 {
@@ -1280,7 +1280,7 @@ void udf_Systick_AMobile2(void)
             }
         }
 
-        if (p.tm_min == 30 && p.tm_sec == 30)
+        if (p.tm_min == 34 && p.tm_sec == 30)
         {
             if (flag_Alt_it == 0)
             {

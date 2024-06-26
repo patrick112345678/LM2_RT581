@@ -531,10 +531,10 @@ Section Cross References
     main.o(i.auto_send_type_buff) refers to main.o(.data) for .data
     main.o(i.auto_send_type_buff) refers to main.o(.bss) for .bss
     main.o(i.auto_send_type_buff) refers to main.o(.conststring) for .conststring
-    main.o(i.basic_settings) refers to printf8.o(i.__0printf$8) for __2printf
+    main.o(i.basic_settings) refers to main.o(i.udf_printf) for udf_printf
     main.o(i.basic_settings) refers to main.o(i.sendAscii) for sendAscii
     main.o(i.basic_settings) refers to printf8.o(i.__0sprintf$8) for __2sprintf
-    main.o(i.basic_settings) refers to main.o(i.udf_printf) for udf_printf
+    main.o(i.basic_settings) refers to printf8.o(i.__0printf$8) for __2printf
     main.o(i.basic_settings) refers to main.o(i.send_Rafael_command) for send_Rafael_command
     main.o(i.basic_settings) refers to main.o(.data) for .data
     main.o(i.basic_settings) refers to main.o(.conststring) for .conststring
@@ -3398,114 +3398,114 @@ Image Symbol Table
     i._sputc                                 0x0800bd62   Section        0  printf8.o(i._sputc)
     _sputc                                   0x0800bd63   Thumb Code    10  printf8.o(i._sputc)
     i.basic_settings                         0x0800bd6c   Section        0  main.o(i.basic_settings)
-    i.batch_command_processing               0x0800c30c   Section        0  main.o(i.batch_command_processing)
-    i.buffer_read                            0x0800c3f8   Section        0  main.o(i.buffer_read)
-    i.buffer_write                           0x0800c422   Section        0  main.o(i.buffer_write)
-    i.calculate_checksum                     0x0800c440   Section        0  main.o(i.calculate_checksum)
-    i.change_state                           0x0800c514   Section        0  main.o(i.change_state)
-    i.checkCavliBootStepsFlag                0x0800c694   Section        0  app_cavli.o(i.checkCavliBootStepsFlag)
-    i.checkCavliBusyFlag                     0x0800c738   Section        0  app_cavli.o(i.checkCavliBusyFlag)
-    i.checkCavliClientChannelStatus          0x0800c83c   Section        0  app_cavli.o(i.checkCavliClientChannelStatus)
-    i.checkCavliSendStatusFlag               0x0800c8d4   Section        0  app_cavli.o(i.checkCavliSendStatusFlag)
-    i.checkCavliSend_RespondFlag             0x0800c900   Section        0  app_cavli.o(i.checkCavliSend_RespondFlag)
-    i.checkIfHESCommandsAreConcatenated      0x0800c91c   Section        0  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
-    i.checkIfSendCommandsAreConcatenated     0x0800ca50   Section        0  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
-    i.crl_u_MD5_Finish                       0x0800cbec   Section        0  crypto.o(i.crl_u_MD5_Finish)
-    i.crl_u_MD5_Update                       0x0800ccc4   Section        0  crypto.o(i.crl_u_MD5_Update)
-    i.custom_localtime                       0x0800cd5c   Section        0  main.o(i.custom_localtime)
-    i.days_in_month                          0x0800ce14   Section        0  main.o(i.days_in_month)
-    i.evaluate_commandAM1                    0x0800ce48   Section        0  main.o(i.evaluate_commandAM1)
-    i.evaluate_commandAM2                    0x0800d46c   Section        0  main.o(i.evaluate_commandAM2)
-    i.extractTcpConnectedChannels            0x0800db68   Section        0  app_cavli.o(i.extractTcpConnectedChannels)
-    i.findAndProcessData                     0x0800dc84   Section        0  main.o(i.findAndProcessData)
-    i.findConcatenatedCommands               0x0800de94   Section        0  app_cavli.o(i.findConcatenatedCommands)
-    i.flag_based_time_counting_funtion       0x0800e0d8   Section        0  main.o(i.flag_based_time_counting_funtion)
-    i.flag_status                            0x0800ec48   Section        0  main.o(i.flag_status)
-    i.flash_Information                      0x08011500   Section        0  main.o(i.flash_Information)
-    i.flashsetfuntion                        0x08011ae0   Section        0  main.o(i.flashsetfuntion)
-    i.fputc                                  0x08011c98   Section        0  main.o(i.fputc)
-    i.free                                   0x08011cc8   Section        0  malloc.o(i.free)
-    i.getErrorMessage                        0x08011d18   Section        0  app_cavli.o(i.getErrorMessage)
-    i.gfmul                                  0x08011d58   Section        0  crypto.o(i.gfmul)
-    gfmul                                    0x08011d59   Thumb Code   360  crypto.o(i.gfmul)
-    i.is_leap_year                           0x08011ec4   Section        0  main.o(i.is_leap_year)
-    i.main                                   0x08011eec   Section        0  main.o(i.main)
-    i.malloc                                 0x08012750   Section        0  malloc.o(i.malloc)
-    i.md5_process                            0x080127bc   Section        0  crypto.o(i.md5_process)
-    md5_process                              0x080127bd   Thumb Code  1946  crypto.o(i.md5_process)
-    i.mktime64                               0x08012fcc   Section        0  main.o(i.mktime64)
-    i.on_Demand_Task_Assembly                0x0801307c   Section        0  main.o(i.on_Demand_Task_Assembly)
-    i.parseLength                            0x080132ec   Section        0  main.o(i.parseLength)
-    i.periodicallyCloseClientChannels        0x08013340   Section        0  app_cavli.o(i.periodicallyCloseClientChannels)
-    i.preprocessData                         0x080133cc   Section        0  main.o(i.preprocessData)
-    i.processCommand                         0x08013400   Section        0  main.o(i.processCommand)
-    i.process_uart_data                      0x08013d44   Section        0  main.o(i.process_uart_data)
-    i.receive_queue                          0x08013ed4   Section        0  main.o(i.receive_queue)
-    i.register_command                       0x08013f60   Section        0  main.o(i.register_command)
-    i.reset_buffer                           0x08014050   Section        0  main.o(i.reset_buffer)
-    i.sendAscii                              0x08014070   Section        0  main.o(i.sendAscii)
-    i.send_OTARafael_command                 0x080140d4   Section        0  ota.o(i.send_OTARafael_command)
-    i.send_Rafael_command                    0x080141c4   Section        0  main.o(i.send_Rafael_command)
-    i.set_Test                               0x08014278   Section        0  main.o(i.set_Test)
-    i.uart_set                               0x08014338   Section        0  main.o(i.uart_set)
-    i.udf_AES_GCM_Decrypt                    0x08014368   Section        0  main.o(i.udf_AES_GCM_Decrypt)
-    i.udf_AES_GCM_Encrypt                    0x080145e8   Section        0  main.o(i.udf_AES_GCM_Encrypt)
-    i.udf_Action_Transmit                    0x0801485c   Section        0  main.o(i.udf_Action_Transmit)
-    i.udf_Alarm_Register1                    0x08014bd4   Section        0  main.o(i.udf_Alarm_Register1)
-    i.udf_Broadcast_Rafael_data              0x08014bd8   Section        0  main.o(i.udf_Broadcast_Rafael_data)
-    i.udf_CAVLI_CFUN                         0x08014cbc   Section        0  app_cavli.o(i.udf_CAVLI_CFUN)
-    i.udf_CavliBootSteps_Actions             0x08014d08   Section        0  app_cavli.o(i.udf_CavliBootSteps_Actions)
-    i.udf_Cavli_Arrived_Actions              0x08014efc   Section        0  app_cavli.o(i.udf_Cavli_Arrived_Actions)
-    i.udf_Cavli_Bootup                       0x0801510c   Section        0  app_cavli.o(i.udf_Cavli_Bootup)
-    i.udf_Cavli_Command                      0x08015184   Section        0  app_cavli.o(i.udf_Cavli_Command)
-    i.udf_Cavli_Send                         0x08015a14   Section        0  app_cavli.o(i.udf_Cavli_Send)
-    i.udf_Cavli_atcmd                        0x08015a98   Section        0  app_cavli.o(i.udf_Cavli_atcmd)
-    i.udf_Check_USART1_IT                    0x08015ad4   Section        0  main.o(i.udf_Check_USART1_IT)
-    i.udf_Check_USART1_MAIN                  0x08015b0c   Section        0  main.o(i.udf_Check_USART1_MAIN)
-    i.udf_Check_USART2_IT                    0x08015b34   Section        0  main.o(i.udf_Check_USART2_IT)
-    i.udf_Check_USART2_MAIN                  0x08015b88   Section        0  main.o(i.udf_Check_USART2_MAIN)
-    i.udf_Check_USART3_IT                    0x08015bb0   Section        0  main.o(i.udf_Check_USART3_IT)
-    i.udf_Check_USART3_MAIN                  0x08015c58   Section        0  main.o(i.udf_Check_USART3_MAIN)
-    i.udf_DAS_Transmit                       0x08015c80   Section        0  main.o(i.udf_DAS_Transmit)
-    i.udf_GetData_Request                    0x08015e64   Section        0  main.o(i.udf_GetData_Request)
-    i.udf_Get_ALT                            0x080161ac   Section        0  main.o(i.udf_Get_ALT)
-    i.udf_Get_Loadprofile                    0x080161e4   Section        0  main.o(i.udf_Get_Loadprofile)
-    i.udf_Get_Midnight                       0x0801621c   Section        0  main.o(i.udf_Get_Midnight)
-    i.udf_Get_New_Number_of_pens             0x08016254   Section        0  main.o(i.udf_Get_New_Number_of_pens)
-    i.udf_Get_continue                       0x080163ac   Section        0  main.o(i.udf_Get_continue)
-    i.udf_Han_Client                         0x08016500   Section        0  main.o(i.udf_Han_Client)
-    i.udf_Management_Client                  0x08016658   Section        0  main.o(i.udf_Management_Client)
-    i.udf_Meter_Process                      0x080167b8   Section        0  main.o(i.udf_Meter_Process)
-    i.udf_Power_Off_action                   0x080178b4   Section        0  main.o(i.udf_Power_Off_action)
-    i.udf_Rafael_Evkdata                     0x08017a24   Section        0  main.o(i.udf_Rafael_Evkdata)
-    i.udf_Rafael_data                        0x08017b00   Section        0  main.o(i.udf_Rafael_data)
-    i.udf_SMIP_Res                           0x08017e6c   Section        0  main.o(i.udf_SMIP_Res)
-    i.udf_Send_AARQ                          0x08017f0c   Section        0  main.o(i.udf_Send_AARQ)
-    i.udf_Send_DISC                          0x08018178   Section        0  main.o(i.udf_Send_DISC)
-    i.udf_Send_SNRM                          0x08018274   Section        0  main.o(i.udf_Send_SNRM)
-    i.udf_Set_Transmit                       0x08018374   Section        0  main.o(i.udf_Set_Transmit)
-    i.udf_Systick_AMobile2                   0x08018684   Section        0  main.o(i.udf_Systick_AMobile2)
-    i.udf_UART7_Process                      0x080187fc   Section        0  main.o(i.udf_UART7_Process)
-    i.udf_USART1_Process                     0x080191dc   Section        0  main.o(i.udf_USART1_Process)
-    i.udf_USART2_Process                     0x08019240   Section        0  main.o(i.udf_USART2_Process)
-    i.udf_USART3_Process                     0x0801aa2c   Section        0  main.o(i.udf_USART3_Process)
-    i.udf_get_noEn                           0x0801b1fc   Section        0  main.o(i.udf_get_noEn)
-    i.udf_printf                             0x0801b2d0   Section        0  main.o(i.udf_printf)
-    i.udf_uart1_disable                      0x0801b314   Section        0  main.o(i.udf_uart1_disable)
-    .constdata                               0x0801b338   Section      392  app_cavli.o(.constdata)
-    .constdata                               0x0801b4c0   Section     2687  main.o(.constdata)
-    .constdata                               0x0801bf3f   Section       16  at32f4xx_rcc.o(.constdata)
-    APBAHBPscTable                           0x0801bf3f   Data           8  at32f4xx_rcc.o(.constdata)
-    ADCPscTable                              0x0801bf47   Data           8  at32f4xx_rcc.o(.constdata)
-    .constdata                               0x0801bf50   Section     6040  crypto.o(.constdata)
-    table_reduction8                         0x0801c978   Data         512  crypto.o(.constdata)
-    table_reduction4                         0x0801cb78   Data          32  crypto.o(.constdata)
-    pad                                      0x0801d508   Data          64  crypto.o(.constdata)
-    .constdata                               0x0801d6e8   Section      129  ctype_o.o(.constdata)
-    .constdata                               0x0801d76c   Section        4  ctype_o.o(.constdata)
-    table                                    0x0801d76c   Data           4  ctype_o.o(.constdata)
-    .conststring                             0x0801d770   Section     1729  app_cavli.o(.conststring)
-    .conststring                             0x0801de34   Section    11844  main.o(.conststring)
+    i.batch_command_processing               0x0800c3a4   Section        0  main.o(i.batch_command_processing)
+    i.buffer_read                            0x0800c490   Section        0  main.o(i.buffer_read)
+    i.buffer_write                           0x0800c4ba   Section        0  main.o(i.buffer_write)
+    i.calculate_checksum                     0x0800c4d8   Section        0  main.o(i.calculate_checksum)
+    i.change_state                           0x0800c5ac   Section        0  main.o(i.change_state)
+    i.checkCavliBootStepsFlag                0x0800c72c   Section        0  app_cavli.o(i.checkCavliBootStepsFlag)
+    i.checkCavliBusyFlag                     0x0800c7d0   Section        0  app_cavli.o(i.checkCavliBusyFlag)
+    i.checkCavliClientChannelStatus          0x0800c8d4   Section        0  app_cavli.o(i.checkCavliClientChannelStatus)
+    i.checkCavliSendStatusFlag               0x0800c96c   Section        0  app_cavli.o(i.checkCavliSendStatusFlag)
+    i.checkCavliSend_RespondFlag             0x0800c998   Section        0  app_cavli.o(i.checkCavliSend_RespondFlag)
+    i.checkIfHESCommandsAreConcatenated      0x0800c9b4   Section        0  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
+    i.checkIfSendCommandsAreConcatenated     0x0800cae8   Section        0  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
+    i.crl_u_MD5_Finish                       0x0800cc84   Section        0  crypto.o(i.crl_u_MD5_Finish)
+    i.crl_u_MD5_Update                       0x0800cd5c   Section        0  crypto.o(i.crl_u_MD5_Update)
+    i.custom_localtime                       0x0800cdf4   Section        0  main.o(i.custom_localtime)
+    i.days_in_month                          0x0800ceac   Section        0  main.o(i.days_in_month)
+    i.evaluate_commandAM1                    0x0800cee0   Section        0  main.o(i.evaluate_commandAM1)
+    i.evaluate_commandAM2                    0x0800d504   Section        0  main.o(i.evaluate_commandAM2)
+    i.extractTcpConnectedChannels            0x0800dc00   Section        0  app_cavli.o(i.extractTcpConnectedChannels)
+    i.findAndProcessData                     0x0800dd1c   Section        0  main.o(i.findAndProcessData)
+    i.findConcatenatedCommands               0x0800df2c   Section        0  app_cavli.o(i.findConcatenatedCommands)
+    i.flag_based_time_counting_funtion       0x0800e170   Section        0  main.o(i.flag_based_time_counting_funtion)
+    i.flag_status                            0x0800ece0   Section        0  main.o(i.flag_status)
+    i.flash_Information                      0x080115b8   Section        0  main.o(i.flash_Information)
+    i.flashsetfuntion                        0x08011b98   Section        0  main.o(i.flashsetfuntion)
+    i.fputc                                  0x08011d50   Section        0  main.o(i.fputc)
+    i.free                                   0x08011d80   Section        0  malloc.o(i.free)
+    i.getErrorMessage                        0x08011dd0   Section        0  app_cavli.o(i.getErrorMessage)
+    i.gfmul                                  0x08011e10   Section        0  crypto.o(i.gfmul)
+    gfmul                                    0x08011e11   Thumb Code   360  crypto.o(i.gfmul)
+    i.is_leap_year                           0x08011f7c   Section        0  main.o(i.is_leap_year)
+    i.main                                   0x08011fa4   Section        0  main.o(i.main)
+    i.malloc                                 0x08012808   Section        0  malloc.o(i.malloc)
+    i.md5_process                            0x08012874   Section        0  crypto.o(i.md5_process)
+    md5_process                              0x08012875   Thumb Code  1946  crypto.o(i.md5_process)
+    i.mktime64                               0x08013084   Section        0  main.o(i.mktime64)
+    i.on_Demand_Task_Assembly                0x08013134   Section        0  main.o(i.on_Demand_Task_Assembly)
+    i.parseLength                            0x080133a4   Section        0  main.o(i.parseLength)
+    i.periodicallyCloseClientChannels        0x080133f8   Section        0  app_cavli.o(i.periodicallyCloseClientChannels)
+    i.preprocessData                         0x08013484   Section        0  main.o(i.preprocessData)
+    i.processCommand                         0x080134b8   Section        0  main.o(i.processCommand)
+    i.process_uart_data                      0x08013dfc   Section        0  main.o(i.process_uart_data)
+    i.receive_queue                          0x08013f8c   Section        0  main.o(i.receive_queue)
+    i.register_command                       0x08014018   Section        0  main.o(i.register_command)
+    i.reset_buffer                           0x08014108   Section        0  main.o(i.reset_buffer)
+    i.sendAscii                              0x08014128   Section        0  main.o(i.sendAscii)
+    i.send_OTARafael_command                 0x0801418c   Section        0  ota.o(i.send_OTARafael_command)
+    i.send_Rafael_command                    0x0801427c   Section        0  main.o(i.send_Rafael_command)
+    i.set_Test                               0x08014330   Section        0  main.o(i.set_Test)
+    i.uart_set                               0x080143f0   Section        0  main.o(i.uart_set)
+    i.udf_AES_GCM_Decrypt                    0x08014420   Section        0  main.o(i.udf_AES_GCM_Decrypt)
+    i.udf_AES_GCM_Encrypt                    0x080146a0   Section        0  main.o(i.udf_AES_GCM_Encrypt)
+    i.udf_Action_Transmit                    0x08014914   Section        0  main.o(i.udf_Action_Transmit)
+    i.udf_Alarm_Register1                    0x08014c8c   Section        0  main.o(i.udf_Alarm_Register1)
+    i.udf_Broadcast_Rafael_data              0x08014c90   Section        0  main.o(i.udf_Broadcast_Rafael_data)
+    i.udf_CAVLI_CFUN                         0x08014d74   Section        0  app_cavli.o(i.udf_CAVLI_CFUN)
+    i.udf_CavliBootSteps_Actions             0x08014dc0   Section        0  app_cavli.o(i.udf_CavliBootSteps_Actions)
+    i.udf_Cavli_Arrived_Actions              0x08014fb4   Section        0  app_cavli.o(i.udf_Cavli_Arrived_Actions)
+    i.udf_Cavli_Bootup                       0x080151c4   Section        0  app_cavli.o(i.udf_Cavli_Bootup)
+    i.udf_Cavli_Command                      0x0801523c   Section        0  app_cavli.o(i.udf_Cavli_Command)
+    i.udf_Cavli_Send                         0x08015acc   Section        0  app_cavli.o(i.udf_Cavli_Send)
+    i.udf_Cavli_atcmd                        0x08015b50   Section        0  app_cavli.o(i.udf_Cavli_atcmd)
+    i.udf_Check_USART1_IT                    0x08015b8c   Section        0  main.o(i.udf_Check_USART1_IT)
+    i.udf_Check_USART1_MAIN                  0x08015bc4   Section        0  main.o(i.udf_Check_USART1_MAIN)
+    i.udf_Check_USART2_IT                    0x08015bec   Section        0  main.o(i.udf_Check_USART2_IT)
+    i.udf_Check_USART2_MAIN                  0x08015c40   Section        0  main.o(i.udf_Check_USART2_MAIN)
+    i.udf_Check_USART3_IT                    0x08015c68   Section        0  main.o(i.udf_Check_USART3_IT)
+    i.udf_Check_USART3_MAIN                  0x08015d10   Section        0  main.o(i.udf_Check_USART3_MAIN)
+    i.udf_DAS_Transmit                       0x08015d38   Section        0  main.o(i.udf_DAS_Transmit)
+    i.udf_GetData_Request                    0x08015f1c   Section        0  main.o(i.udf_GetData_Request)
+    i.udf_Get_ALT                            0x08016264   Section        0  main.o(i.udf_Get_ALT)
+    i.udf_Get_Loadprofile                    0x0801629c   Section        0  main.o(i.udf_Get_Loadprofile)
+    i.udf_Get_Midnight                       0x080162d4   Section        0  main.o(i.udf_Get_Midnight)
+    i.udf_Get_New_Number_of_pens             0x0801630c   Section        0  main.o(i.udf_Get_New_Number_of_pens)
+    i.udf_Get_continue                       0x08016464   Section        0  main.o(i.udf_Get_continue)
+    i.udf_Han_Client                         0x080165b8   Section        0  main.o(i.udf_Han_Client)
+    i.udf_Management_Client                  0x08016710   Section        0  main.o(i.udf_Management_Client)
+    i.udf_Meter_Process                      0x08016870   Section        0  main.o(i.udf_Meter_Process)
+    i.udf_Power_Off_action                   0x0801796c   Section        0  main.o(i.udf_Power_Off_action)
+    i.udf_Rafael_Evkdata                     0x08017adc   Section        0  main.o(i.udf_Rafael_Evkdata)
+    i.udf_Rafael_data                        0x08017bb8   Section        0  main.o(i.udf_Rafael_data)
+    i.udf_SMIP_Res                           0x08017f24   Section        0  main.o(i.udf_SMIP_Res)
+    i.udf_Send_AARQ                          0x08017fc4   Section        0  main.o(i.udf_Send_AARQ)
+    i.udf_Send_DISC                          0x08018230   Section        0  main.o(i.udf_Send_DISC)
+    i.udf_Send_SNRM                          0x0801832c   Section        0  main.o(i.udf_Send_SNRM)
+    i.udf_Set_Transmit                       0x0801842c   Section        0  main.o(i.udf_Set_Transmit)
+    i.udf_Systick_AMobile2                   0x0801873c   Section        0  main.o(i.udf_Systick_AMobile2)
+    i.udf_UART7_Process                      0x080188d0   Section        0  main.o(i.udf_UART7_Process)
+    i.udf_USART1_Process                     0x080192a4   Section        0  main.o(i.udf_USART1_Process)
+    i.udf_USART2_Process                     0x08019308   Section        0  main.o(i.udf_USART2_Process)
+    i.udf_USART3_Process                     0x0801aaf4   Section        0  main.o(i.udf_USART3_Process)
+    i.udf_get_noEn                           0x0801b2c4   Section        0  main.o(i.udf_get_noEn)
+    i.udf_printf                             0x0801b398   Section        0  main.o(i.udf_printf)
+    i.udf_uart1_disable                      0x0801b3dc   Section        0  main.o(i.udf_uart1_disable)
+    .constdata                               0x0801b400   Section      392  app_cavli.o(.constdata)
+    .constdata                               0x0801b588   Section     2687  main.o(.constdata)
+    .constdata                               0x0801c007   Section       16  at32f4xx_rcc.o(.constdata)
+    APBAHBPscTable                           0x0801c007   Data           8  at32f4xx_rcc.o(.constdata)
+    ADCPscTable                              0x0801c00f   Data           8  at32f4xx_rcc.o(.constdata)
+    .constdata                               0x0801c018   Section     6040  crypto.o(.constdata)
+    table_reduction8                         0x0801ca40   Data         512  crypto.o(.constdata)
+    table_reduction4                         0x0801cc40   Data          32  crypto.o(.constdata)
+    pad                                      0x0801d5d0   Data          64  crypto.o(.constdata)
+    .constdata                               0x0801d7b0   Section      129  ctype_o.o(.constdata)
+    .constdata                               0x0801d834   Section        4  ctype_o.o(.constdata)
+    table                                    0x0801d834   Data           4  ctype_o.o(.constdata)
+    .conststring                             0x0801d838   Section     1729  app_cavli.o(.conststring)
+    .conststring                             0x0801defc   Section    11844  main.o(.conststring)
     .data                                    0x20000000   Section       80  ota.o(.data)
     .data                                    0x20000050   Section        1  ota.o(.data)
     .data                                    0x20000051   Section        1  ota.o(.data)
@@ -3883,114 +3883,114 @@ Image Symbol Table
     __scatterload_copy                       0x0800b8ef   Thumb Code    14  handlers.o(i.__scatterload_copy)
     __scatterload_null                       0x0800b8fd   Thumb Code     2  handlers.o(i.__scatterload_null)
     __scatterload_zeroinit                   0x0800b8ff   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    basic_settings                           0x0800bd6d   Thumb Code   592  main.o(i.basic_settings)
-    batch_command_processing                 0x0800c30d   Thumb Code   192  main.o(i.batch_command_processing)
-    buffer_read                              0x0800c3f9   Thumb Code    42  main.o(i.buffer_read)
-    buffer_write                             0x0800c423   Thumb Code    30  main.o(i.buffer_write)
-    calculate_checksum                       0x0800c441   Thumb Code    96  main.o(i.calculate_checksum)
-    change_state                             0x0800c515   Thumb Code   350  main.o(i.change_state)
-    checkCavliBootStepsFlag                  0x0800c695   Thumb Code   122  app_cavli.o(i.checkCavliBootStepsFlag)
-    checkCavliBusyFlag                       0x0800c739   Thumb Code   204  app_cavli.o(i.checkCavliBusyFlag)
-    checkCavliClientChannelStatus            0x0800c83d   Thumb Code   102  app_cavli.o(i.checkCavliClientChannelStatus)
-    checkCavliSendStatusFlag                 0x0800c8d5   Thumb Code    38  app_cavli.o(i.checkCavliSendStatusFlag)
-    checkCavliSend_RespondFlag               0x0800c901   Thumb Code    22  app_cavli.o(i.checkCavliSend_RespondFlag)
-    checkIfHESCommandsAreConcatenated        0x0800c91d   Thumb Code   124  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
-    checkIfSendCommandsAreConcatenated       0x0800ca51   Thumb Code   248  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
-    crl_u_MD5_Finish                         0x0800cbed   Thumb Code   210  crypto.o(i.crl_u_MD5_Finish)
-    crl_u_MD5_Update                         0x0800ccc5   Thumb Code   150  crypto.o(i.crl_u_MD5_Update)
-    custom_localtime                         0x0800cd5d   Thumb Code   180  main.o(i.custom_localtime)
-    days_in_month                            0x0800ce15   Thumb Code    52  main.o(i.days_in_month)
-    evaluate_commandAM1                      0x0800ce49   Thumb Code  1504  main.o(i.evaluate_commandAM1)
-    evaluate_commandAM2                      0x0800d46d   Thumb Code  1610  main.o(i.evaluate_commandAM2)
-    extractTcpConnectedChannels              0x0800db69   Thumb Code   128  app_cavli.o(i.extractTcpConnectedChannels)
-    findAndProcessData                       0x0800dc85   Thumb Code   268  main.o(i.findAndProcessData)
-    findConcatenatedCommands                 0x0800de95   Thumb Code   316  app_cavli.o(i.findConcatenatedCommands)
-    flag_based_time_counting_funtion         0x0800e0d9   Thumb Code  2812  main.o(i.flag_based_time_counting_funtion)
-    flag_status                              0x0800ec49   Thumb Code 10384  main.o(i.flag_status)
-    flash_Information                        0x08011501   Thumb Code   504  main.o(i.flash_Information)
-    flashsetfuntion                          0x08011ae1   Thumb Code   330  main.o(i.flashsetfuntion)
-    fputc                                    0x08011c99   Thumb Code    38  main.o(i.fputc)
-    free                                     0x08011cc9   Thumb Code    76  malloc.o(i.free)
-    getErrorMessage                          0x08011d19   Thumb Code    42  app_cavli.o(i.getErrorMessage)
-    is_leap_year                             0x08011ec5   Thumb Code    38  main.o(i.is_leap_year)
-    main                                     0x08011eed   Thumb Code  1962  main.o(i.main)
-    malloc                                   0x08012751   Thumb Code    92  malloc.o(i.malloc)
-    mktime64                                 0x08012fcd   Thumb Code   162  main.o(i.mktime64)
-    on_Demand_Task_Assembly                  0x0801307d   Thumb Code   470  main.o(i.on_Demand_Task_Assembly)
-    parseLength                              0x080132ed   Thumb Code    58  main.o(i.parseLength)
-    periodicallyCloseClientChannels          0x08013341   Thumb Code    74  app_cavli.o(i.periodicallyCloseClientChannels)
-    preprocessData                           0x080133cd   Thumb Code    52  main.o(i.preprocessData)
-    processCommand                           0x08013401   Thumb Code  2030  main.o(i.processCommand)
-    process_uart_data                        0x08013d45   Thumb Code   340  main.o(i.process_uart_data)
-    receive_queue                            0x08013ed5   Thumb Code    98  main.o(i.receive_queue)
-    register_command                         0x08013f61   Thumb Code   156  main.o(i.register_command)
-    reset_buffer                             0x08014051   Thumb Code    24  main.o(i.reset_buffer)
-    sendAscii                                0x08014071   Thumb Code    72  main.o(i.sendAscii)
-    send_OTARafael_command                   0x080140d5   Thumb Code   200  ota.o(i.send_OTARafael_command)
-    send_Rafael_command                      0x080141c5   Thumb Code   146  main.o(i.send_Rafael_command)
-    set_Test                                 0x08014279   Thumb Code   184  main.o(i.set_Test)
-    uart_set                                 0x08014339   Thumb Code    30  main.o(i.uart_set)
-    udf_AES_GCM_Decrypt                      0x08014369   Thumb Code   442  main.o(i.udf_AES_GCM_Decrypt)
-    udf_AES_GCM_Encrypt                      0x080145e9   Thumb Code   432  main.o(i.udf_AES_GCM_Encrypt)
-    udf_Action_Transmit                      0x0801485d   Thumb Code   802  main.o(i.udf_Action_Transmit)
-    udf_Alarm_Register1                      0x08014bd5   Thumb Code     2  main.o(i.udf_Alarm_Register1)
-    udf_Broadcast_Rafael_data                0x08014bd9   Thumb Code   200  main.o(i.udf_Broadcast_Rafael_data)
-    udf_CAVLI_CFUN                           0x08014cbd   Thumb Code    36  app_cavli.o(i.udf_CAVLI_CFUN)
-    udf_CavliBootSteps_Actions               0x08014d09   Thumb Code   254  app_cavli.o(i.udf_CavliBootSteps_Actions)
-    udf_Cavli_Arrived_Actions                0x08014efd   Thumb Code   270  app_cavli.o(i.udf_Cavli_Arrived_Actions)
-    udf_Cavli_Bootup                         0x0801510d   Thumb Code   108  app_cavli.o(i.udf_Cavli_Bootup)
-    udf_Cavli_Command                        0x08015185   Thumb Code  2062  app_cavli.o(i.udf_Cavli_Command)
-    udf_Cavli_Send                           0x08015a15   Thumb Code    98  app_cavli.o(i.udf_Cavli_Send)
-    udf_Cavli_atcmd                          0x08015a99   Thumb Code    50  app_cavli.o(i.udf_Cavli_atcmd)
-    udf_Check_USART1_IT                      0x08015ad5   Thumb Code    42  main.o(i.udf_Check_USART1_IT)
-    udf_Check_USART1_MAIN                    0x08015b0d   Thumb Code    34  main.o(i.udf_Check_USART1_MAIN)
-    udf_Check_USART2_IT                      0x08015b35   Thumb Code    70  main.o(i.udf_Check_USART2_IT)
-    udf_Check_USART2_MAIN                    0x08015b89   Thumb Code    34  main.o(i.udf_Check_USART2_MAIN)
-    udf_Check_USART3_IT                      0x08015bb1   Thumb Code   140  main.o(i.udf_Check_USART3_IT)
-    udf_Check_USART3_MAIN                    0x08015c59   Thumb Code    34  main.o(i.udf_Check_USART3_MAIN)
-    udf_DAS_Transmit                         0x08015c81   Thumb Code   390  main.o(i.udf_DAS_Transmit)
-    udf_GetData_Request                      0x08015e65   Thumb Code   744  main.o(i.udf_GetData_Request)
-    udf_Get_ALT                              0x080161ad   Thumb Code    30  main.o(i.udf_Get_ALT)
-    udf_Get_Loadprofile                      0x080161e5   Thumb Code    30  main.o(i.udf_Get_Loadprofile)
-    udf_Get_Midnight                         0x0801621d   Thumb Code    30  main.o(i.udf_Get_Midnight)
-    udf_Get_New_Number_of_pens               0x08016255   Thumb Code   292  main.o(i.udf_Get_New_Number_of_pens)
-    udf_Get_continue                         0x080163ad   Thumb Code   254  main.o(i.udf_Get_continue)
-    udf_Han_Client                           0x08016501   Thumb Code   278  main.o(i.udf_Han_Client)
-    udf_Management_Client                    0x08016659   Thumb Code   278  main.o(i.udf_Management_Client)
-    udf_Meter_Process                        0x080167b9   Thumb Code  4134  main.o(i.udf_Meter_Process)
-    udf_Power_Off_action                     0x080178b5   Thumb Code   242  main.o(i.udf_Power_Off_action)
-    udf_Rafael_Evkdata                       0x08017a25   Thumb Code   138  main.o(i.udf_Rafael_Evkdata)
-    udf_Rafael_data                          0x08017b01   Thumb Code   676  main.o(i.udf_Rafael_data)
-    udf_SMIP_Res                             0x08017e6d   Thumb Code   118  main.o(i.udf_SMIP_Res)
-    udf_Send_AARQ                            0x08017f0d   Thumb Code   524  main.o(i.udf_Send_AARQ)
-    udf_Send_DISC                            0x08018179   Thumb Code   142  main.o(i.udf_Send_DISC)
-    udf_Send_SNRM                            0x08018275   Thumb Code   146  main.o(i.udf_Send_SNRM)
-    udf_Set_Transmit                         0x08018375   Thumb Code   714  main.o(i.udf_Set_Transmit)
-    udf_Systick_AMobile2                     0x08018685   Thumb Code   372  main.o(i.udf_Systick_AMobile2)
-    udf_UART7_Process                        0x080187fd   Thumb Code  2278  main.o(i.udf_UART7_Process)
-    udf_USART1_Process                       0x080191dd   Thumb Code    90  main.o(i.udf_USART1_Process)
-    udf_USART2_Process                       0x08019241   Thumb Code  6108  main.o(i.udf_USART2_Process)
-    udf_USART3_Process                       0x0801aa2d   Thumb Code  1774  main.o(i.udf_USART3_Process)
-    udf_get_noEn                             0x0801b1fd   Thumb Code   146  main.o(i.udf_get_noEn)
-    udf_printf                               0x0801b2d1   Thumb Code    58  main.o(i.udf_printf)
-    udf_uart1_disable                        0x0801b315   Thumb Code    32  main.o(i.udf_uart1_disable)
-    Sbox                                     0x0801bf50   Data         256  crypto.o(.constdata)
-    InvSbox                                  0x0801c050   Data         256  crypto.o(.constdata)
-    rcon                                     0x0801c150   Data          40  crypto.o(.constdata)
-    enc_table                                0x0801c178   Data        1024  crypto.o(.constdata)
-    dec_table                                0x0801c578   Data        1024  crypto.o(.constdata)
-    SP1                                      0x0801cb98   Data         256  crypto.o(.constdata)
-    SP2                                      0x0801cc98   Data         256  crypto.o(.constdata)
-    SP3                                      0x0801cd98   Data         256  crypto.o(.constdata)
-    SP4                                      0x0801ce98   Data         256  crypto.o(.constdata)
-    SP5                                      0x0801cf98   Data         256  crypto.o(.constdata)
-    SP6                                      0x0801d098   Data         256  crypto.o(.constdata)
-    SP7                                      0x0801d198   Data         256  crypto.o(.constdata)
-    SP8                                      0x0801d298   Data         256  crypto.o(.constdata)
-    K256                                     0x0801d398   Data         256  crypto.o(.constdata)
-    __ctype_table                            0x0801d6e8   Data         129  ctype_o.o(.constdata)
-    Region$$Table$$Base                      0x08020c78   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08020c98   Number         0  anon$$obj.o(Region$$Table)
+    basic_settings                           0x0800bd6d   Thumb Code   638  main.o(i.basic_settings)
+    batch_command_processing                 0x0800c3a5   Thumb Code   192  main.o(i.batch_command_processing)
+    buffer_read                              0x0800c491   Thumb Code    42  main.o(i.buffer_read)
+    buffer_write                             0x0800c4bb   Thumb Code    30  main.o(i.buffer_write)
+    calculate_checksum                       0x0800c4d9   Thumb Code    96  main.o(i.calculate_checksum)
+    change_state                             0x0800c5ad   Thumb Code   350  main.o(i.change_state)
+    checkCavliBootStepsFlag                  0x0800c72d   Thumb Code   122  app_cavli.o(i.checkCavliBootStepsFlag)
+    checkCavliBusyFlag                       0x0800c7d1   Thumb Code   204  app_cavli.o(i.checkCavliBusyFlag)
+    checkCavliClientChannelStatus            0x0800c8d5   Thumb Code   102  app_cavli.o(i.checkCavliClientChannelStatus)
+    checkCavliSendStatusFlag                 0x0800c96d   Thumb Code    38  app_cavli.o(i.checkCavliSendStatusFlag)
+    checkCavliSend_RespondFlag               0x0800c999   Thumb Code    22  app_cavli.o(i.checkCavliSend_RespondFlag)
+    checkIfHESCommandsAreConcatenated        0x0800c9b5   Thumb Code   124  app_cavli.o(i.checkIfHESCommandsAreConcatenated)
+    checkIfSendCommandsAreConcatenated       0x0800cae9   Thumb Code   248  app_cavli.o(i.checkIfSendCommandsAreConcatenated)
+    crl_u_MD5_Finish                         0x0800cc85   Thumb Code   210  crypto.o(i.crl_u_MD5_Finish)
+    crl_u_MD5_Update                         0x0800cd5d   Thumb Code   150  crypto.o(i.crl_u_MD5_Update)
+    custom_localtime                         0x0800cdf5   Thumb Code   180  main.o(i.custom_localtime)
+    days_in_month                            0x0800cead   Thumb Code    52  main.o(i.days_in_month)
+    evaluate_commandAM1                      0x0800cee1   Thumb Code  1504  main.o(i.evaluate_commandAM1)
+    evaluate_commandAM2                      0x0800d505   Thumb Code  1610  main.o(i.evaluate_commandAM2)
+    extractTcpConnectedChannels              0x0800dc01   Thumb Code   128  app_cavli.o(i.extractTcpConnectedChannels)
+    findAndProcessData                       0x0800dd1d   Thumb Code   268  main.o(i.findAndProcessData)
+    findConcatenatedCommands                 0x0800df2d   Thumb Code   316  app_cavli.o(i.findConcatenatedCommands)
+    flag_based_time_counting_funtion         0x0800e171   Thumb Code  2812  main.o(i.flag_based_time_counting_funtion)
+    flag_status                              0x0800ece1   Thumb Code 10420  main.o(i.flag_status)
+    flash_Information                        0x080115b9   Thumb Code   504  main.o(i.flash_Information)
+    flashsetfuntion                          0x08011b99   Thumb Code   330  main.o(i.flashsetfuntion)
+    fputc                                    0x08011d51   Thumb Code    38  main.o(i.fputc)
+    free                                     0x08011d81   Thumb Code    76  malloc.o(i.free)
+    getErrorMessage                          0x08011dd1   Thumb Code    42  app_cavli.o(i.getErrorMessage)
+    is_leap_year                             0x08011f7d   Thumb Code    38  main.o(i.is_leap_year)
+    main                                     0x08011fa5   Thumb Code  1962  main.o(i.main)
+    malloc                                   0x08012809   Thumb Code    92  malloc.o(i.malloc)
+    mktime64                                 0x08013085   Thumb Code   162  main.o(i.mktime64)
+    on_Demand_Task_Assembly                  0x08013135   Thumb Code   470  main.o(i.on_Demand_Task_Assembly)
+    parseLength                              0x080133a5   Thumb Code    58  main.o(i.parseLength)
+    periodicallyCloseClientChannels          0x080133f9   Thumb Code    74  app_cavli.o(i.periodicallyCloseClientChannels)
+    preprocessData                           0x08013485   Thumb Code    52  main.o(i.preprocessData)
+    processCommand                           0x080134b9   Thumb Code  2030  main.o(i.processCommand)
+    process_uart_data                        0x08013dfd   Thumb Code   340  main.o(i.process_uart_data)
+    receive_queue                            0x08013f8d   Thumb Code    98  main.o(i.receive_queue)
+    register_command                         0x08014019   Thumb Code   156  main.o(i.register_command)
+    reset_buffer                             0x08014109   Thumb Code    24  main.o(i.reset_buffer)
+    sendAscii                                0x08014129   Thumb Code    72  main.o(i.sendAscii)
+    send_OTARafael_command                   0x0801418d   Thumb Code   200  ota.o(i.send_OTARafael_command)
+    send_Rafael_command                      0x0801427d   Thumb Code   146  main.o(i.send_Rafael_command)
+    set_Test                                 0x08014331   Thumb Code   184  main.o(i.set_Test)
+    uart_set                                 0x080143f1   Thumb Code    30  main.o(i.uart_set)
+    udf_AES_GCM_Decrypt                      0x08014421   Thumb Code   442  main.o(i.udf_AES_GCM_Decrypt)
+    udf_AES_GCM_Encrypt                      0x080146a1   Thumb Code   432  main.o(i.udf_AES_GCM_Encrypt)
+    udf_Action_Transmit                      0x08014915   Thumb Code   802  main.o(i.udf_Action_Transmit)
+    udf_Alarm_Register1                      0x08014c8d   Thumb Code     2  main.o(i.udf_Alarm_Register1)
+    udf_Broadcast_Rafael_data                0x08014c91   Thumb Code   200  main.o(i.udf_Broadcast_Rafael_data)
+    udf_CAVLI_CFUN                           0x08014d75   Thumb Code    36  app_cavli.o(i.udf_CAVLI_CFUN)
+    udf_CavliBootSteps_Actions               0x08014dc1   Thumb Code   254  app_cavli.o(i.udf_CavliBootSteps_Actions)
+    udf_Cavli_Arrived_Actions                0x08014fb5   Thumb Code   270  app_cavli.o(i.udf_Cavli_Arrived_Actions)
+    udf_Cavli_Bootup                         0x080151c5   Thumb Code   108  app_cavli.o(i.udf_Cavli_Bootup)
+    udf_Cavli_Command                        0x0801523d   Thumb Code  2062  app_cavli.o(i.udf_Cavli_Command)
+    udf_Cavli_Send                           0x08015acd   Thumb Code    98  app_cavli.o(i.udf_Cavli_Send)
+    udf_Cavli_atcmd                          0x08015b51   Thumb Code    50  app_cavli.o(i.udf_Cavli_atcmd)
+    udf_Check_USART1_IT                      0x08015b8d   Thumb Code    42  main.o(i.udf_Check_USART1_IT)
+    udf_Check_USART1_MAIN                    0x08015bc5   Thumb Code    34  main.o(i.udf_Check_USART1_MAIN)
+    udf_Check_USART2_IT                      0x08015bed   Thumb Code    70  main.o(i.udf_Check_USART2_IT)
+    udf_Check_USART2_MAIN                    0x08015c41   Thumb Code    34  main.o(i.udf_Check_USART2_MAIN)
+    udf_Check_USART3_IT                      0x08015c69   Thumb Code   140  main.o(i.udf_Check_USART3_IT)
+    udf_Check_USART3_MAIN                    0x08015d11   Thumb Code    34  main.o(i.udf_Check_USART3_MAIN)
+    udf_DAS_Transmit                         0x08015d39   Thumb Code   390  main.o(i.udf_DAS_Transmit)
+    udf_GetData_Request                      0x08015f1d   Thumb Code   744  main.o(i.udf_GetData_Request)
+    udf_Get_ALT                              0x08016265   Thumb Code    30  main.o(i.udf_Get_ALT)
+    udf_Get_Loadprofile                      0x0801629d   Thumb Code    30  main.o(i.udf_Get_Loadprofile)
+    udf_Get_Midnight                         0x080162d5   Thumb Code    30  main.o(i.udf_Get_Midnight)
+    udf_Get_New_Number_of_pens               0x0801630d   Thumb Code   292  main.o(i.udf_Get_New_Number_of_pens)
+    udf_Get_continue                         0x08016465   Thumb Code   254  main.o(i.udf_Get_continue)
+    udf_Han_Client                           0x080165b9   Thumb Code   278  main.o(i.udf_Han_Client)
+    udf_Management_Client                    0x08016711   Thumb Code   278  main.o(i.udf_Management_Client)
+    udf_Meter_Process                        0x08016871   Thumb Code  4134  main.o(i.udf_Meter_Process)
+    udf_Power_Off_action                     0x0801796d   Thumb Code   242  main.o(i.udf_Power_Off_action)
+    udf_Rafael_Evkdata                       0x08017add   Thumb Code   138  main.o(i.udf_Rafael_Evkdata)
+    udf_Rafael_data                          0x08017bb9   Thumb Code   676  main.o(i.udf_Rafael_data)
+    udf_SMIP_Res                             0x08017f25   Thumb Code   118  main.o(i.udf_SMIP_Res)
+    udf_Send_AARQ                            0x08017fc5   Thumb Code   524  main.o(i.udf_Send_AARQ)
+    udf_Send_DISC                            0x08018231   Thumb Code   142  main.o(i.udf_Send_DISC)
+    udf_Send_SNRM                            0x0801832d   Thumb Code   146  main.o(i.udf_Send_SNRM)
+    udf_Set_Transmit                         0x0801842d   Thumb Code   714  main.o(i.udf_Set_Transmit)
+    udf_Systick_AMobile2                     0x0801873d   Thumb Code   400  main.o(i.udf_Systick_AMobile2)
+    udf_UART7_Process                        0x080188d1   Thumb Code  2266  main.o(i.udf_UART7_Process)
+    udf_USART1_Process                       0x080192a5   Thumb Code    90  main.o(i.udf_USART1_Process)
+    udf_USART2_Process                       0x08019309   Thumb Code  6108  main.o(i.udf_USART2_Process)
+    udf_USART3_Process                       0x0801aaf5   Thumb Code  1774  main.o(i.udf_USART3_Process)
+    udf_get_noEn                             0x0801b2c5   Thumb Code   146  main.o(i.udf_get_noEn)
+    udf_printf                               0x0801b399   Thumb Code    58  main.o(i.udf_printf)
+    udf_uart1_disable                        0x0801b3dd   Thumb Code    32  main.o(i.udf_uart1_disable)
+    Sbox                                     0x0801c018   Data         256  crypto.o(.constdata)
+    InvSbox                                  0x0801c118   Data         256  crypto.o(.constdata)
+    rcon                                     0x0801c218   Data          40  crypto.o(.constdata)
+    enc_table                                0x0801c240   Data        1024  crypto.o(.constdata)
+    dec_table                                0x0801c640   Data        1024  crypto.o(.constdata)
+    SP1                                      0x0801cc60   Data         256  crypto.o(.constdata)
+    SP2                                      0x0801cd60   Data         256  crypto.o(.constdata)
+    SP3                                      0x0801ce60   Data         256  crypto.o(.constdata)
+    SP4                                      0x0801cf60   Data         256  crypto.o(.constdata)
+    SP5                                      0x0801d060   Data         256  crypto.o(.constdata)
+    SP6                                      0x0801d160   Data         256  crypto.o(.constdata)
+    SP7                                      0x0801d260   Data         256  crypto.o(.constdata)
+    SP8                                      0x0801d360   Data         256  crypto.o(.constdata)
+    K256                                     0x0801d460   Data         256  crypto.o(.constdata)
+    __ctype_table                            0x0801d7b0   Data         129  ctype_o.o(.constdata)
+    Region$$Table$$Base                      0x08020d40   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08020d60   Number         0  anon$$obj.o(Region$$Table)
     OTASTART                                 0x20000000   Data           1  ota.o(.data)
     OTA_Role                                 0x20000001   Data           1  ota.o(.data)
     OTADEBUG                                 0x20000002   Data           1  ota.o(.data)
@@ -4341,9 +4341,9 @@ Memory Map of the image
 
   Image Entry point : 0x0800417d
 
-  Load Region LR_IROM1 (Base: 0x08004000, Size: 0x0001d21c, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0001ce68])
+  Load Region LR_IROM1 (Base: 0x08004000, Size: 0x0001d2e4, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0001cf30])
 
-    Execution Region ER_IROM1 (Exec base: 0x08004000, Load base: 0x08004000, Size: 0x0001cc98, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08004000, Load base: 0x08004000, Size: 0x0001cd60, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4587,117 +4587,117 @@ Memory Map of the image
     0x0800bd10   0x0800bd10   0x00000024   Code   RO         5626    i._printf_post_padding  mc_w.l(printf8.o)
     0x0800bd34   0x0800bd34   0x0000002e   Code   RO         5627    i._printf_pre_padding  mc_w.l(printf8.o)
     0x0800bd62   0x0800bd62   0x0000000a   Code   RO         5629    i._sputc            mc_w.l(printf8.o)
-    0x0800bd6c   0x0800bd6c   0x000005a0   Code   RO          810    i.basic_settings    main.o
-    0x0800c30c   0x0800c30c   0x000000ec   Code   RO          811    i.batch_command_processing  main.o
-    0x0800c3f8   0x0800c3f8   0x0000002a   Code   RO          814    i.buffer_read       main.o
-    0x0800c422   0x0800c422   0x0000001e   Code   RO          815    i.buffer_write      main.o
-    0x0800c440   0x0800c440   0x000000d4   Code   RO          817    i.calculate_checksum  main.o
-    0x0800c514   0x0800c514   0x00000180   Code   RO          818    i.change_state      main.o
-    0x0800c694   0x0800c694   0x000000a4   Code   RO          403    i.checkCavliBootStepsFlag  app_cavli.o
-    0x0800c738   0x0800c738   0x00000104   Code   RO          404    i.checkCavliBusyFlag  app_cavli.o
-    0x0800c83c   0x0800c83c   0x00000098   Code   RO          405    i.checkCavliClientChannelStatus  app_cavli.o
-    0x0800c8d4   0x0800c8d4   0x0000002c   Code   RO          406    i.checkCavliSendStatusFlag  app_cavli.o
-    0x0800c900   0x0800c900   0x0000001c   Code   RO          407    i.checkCavliSend_RespondFlag  app_cavli.o
-    0x0800c91c   0x0800c91c   0x00000134   Code   RO          408    i.checkIfHESCommandsAreConcatenated  app_cavli.o
-    0x0800ca50   0x0800ca50   0x0000019c   Code   RO          409    i.checkIfSendCommandsAreConcatenated  app_cavli.o
-    0x0800cbec   0x0800cbec   0x000000d8   Code   RO         5115    i.crl_u_MD5_Finish  M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0800ccc4   0x0800ccc4   0x00000096   Code   RO         5117    i.crl_u_MD5_Update  M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0800cd5a   0x0800cd5a   0x00000002   PAD
-    0x0800cd5c   0x0800cd5c   0x000000b8   Code   RO          820    i.custom_localtime  main.o
-    0x0800ce14   0x0800ce14   0x00000034   Code   RO          821    i.days_in_month     main.o
-    0x0800ce48   0x0800ce48   0x00000624   Code   RO          822    i.evaluate_commandAM1  main.o
-    0x0800d46c   0x0800d46c   0x000006fc   Code   RO          823    i.evaluate_commandAM2  main.o
-    0x0800db68   0x0800db68   0x0000011c   Code   RO          410    i.extractTcpConnectedChannels  app_cavli.o
-    0x0800dc84   0x0800dc84   0x00000210   Code   RO          825    i.findAndProcessData  main.o
-    0x0800de94   0x0800de94   0x00000244   Code   RO          411    i.findConcatenatedCommands  app_cavli.o
-    0x0800e0d8   0x0800e0d8   0x00000b70   Code   RO          827    i.flag_based_time_counting_funtion  main.o
-    0x0800ec48   0x0800ec48   0x000028b8   Code   RO          828    i.flag_status       main.o
-    0x08011500   0x08011500   0x000005e0   Code   RO          829    i.flash_Information  main.o
-    0x08011ae0   0x08011ae0   0x000001b8   Code   RO          830    i.flashsetfuntion   main.o
-    0x08011c98   0x08011c98   0x00000030   Code   RO          831    i.fputc             main.o
-    0x08011cc8   0x08011cc8   0x00000050   Code   RO         5672    i.free              mc_w.l(malloc.o)
-    0x08011d18   0x08011d18   0x00000040   Code   RO          412    i.getErrorMessage   app_cavli.o
-    0x08011d58   0x08011d58   0x0000016c   Code   RO         5120    i.gfmul             M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08011ec4   0x08011ec4   0x00000026   Code   RO          833    i.is_leap_year      main.o
-    0x08011eea   0x08011eea   0x00000002   PAD
-    0x08011eec   0x08011eec   0x00000864   Code   RO          834    i.main              main.o
-    0x08012750   0x08012750   0x0000006c   Code   RO         5673    i.malloc            mc_w.l(malloc.o)
-    0x080127bc   0x080127bc   0x00000810   Code   RO         5121    i.md5_process       M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x08012fcc   0x08012fcc   0x000000b0   Code   RO          835    i.mktime64          main.o
-    0x0801307c   0x0801307c   0x00000270   Code   RO          836    i.on_Demand_Task_Assembly  main.o
-    0x080132ec   0x080132ec   0x00000054   Code   RO          837    i.parseLength       main.o
-    0x08013340   0x08013340   0x0000008c   Code   RO          413    i.periodicallyCloseClientChannels  app_cavli.o
-    0x080133cc   0x080133cc   0x00000034   Code   RO          839    i.preprocessData    main.o
-    0x08013400   0x08013400   0x00000944   Code   RO          841    i.processCommand    main.o
-    0x08013d44   0x08013d44   0x00000190   Code   RO          842    i.process_uart_data  main.o
-    0x08013ed4   0x08013ed4   0x0000008c   Code   RO          843    i.receive_queue     main.o
-    0x08013f60   0x08013f60   0x000000f0   Code   RO          844    i.register_command  main.o
-    0x08014050   0x08014050   0x00000020   Code   RO          845    i.reset_buffer      main.o
-    0x08014070   0x08014070   0x00000064   Code   RO          846    i.sendAscii         main.o
-    0x080140d4   0x080140d4   0x000000f0   Code   RO           14    i.send_OTARafael_command  ota.o
-    0x080141c4   0x080141c4   0x000000b4   Code   RO          847    i.send_Rafael_command  main.o
-    0x08014278   0x08014278   0x000000c0   Code   RO          848    i.set_Test          main.o
-    0x08014338   0x08014338   0x00000030   Code   RO          849    i.uart_set          main.o
-    0x08014368   0x08014368   0x00000280   Code   RO          850    i.udf_AES_GCM_Decrypt  main.o
-    0x080145e8   0x080145e8   0x00000274   Code   RO          851    i.udf_AES_GCM_Encrypt  main.o
-    0x0801485c   0x0801485c   0x00000378   Code   RO          855    i.udf_Action_Transmit  main.o
-    0x08014bd4   0x08014bd4   0x00000002   Code   RO          856    i.udf_Alarm_Register1  main.o
-    0x08014bd6   0x08014bd6   0x00000002   PAD
-    0x08014bd8   0x08014bd8   0x000000e4   Code   RO          857    i.udf_Broadcast_Rafael_data  main.o
-    0x08014cbc   0x08014cbc   0x0000004c   Code   RO          414    i.udf_CAVLI_CFUN    app_cavli.o
-    0x08014d08   0x08014d08   0x000001f4   Code   RO          415    i.udf_CavliBootSteps_Actions  app_cavli.o
-    0x08014efc   0x08014efc   0x00000210   Code   RO          416    i.udf_Cavli_Arrived_Actions  app_cavli.o
-    0x0801510c   0x0801510c   0x00000078   Code   RO          417    i.udf_Cavli_Bootup  app_cavli.o
-    0x08015184   0x08015184   0x00000890   Code   RO          418    i.udf_Cavli_Command  app_cavli.o
-    0x08015a14   0x08015a14   0x00000084   Code   RO          419    i.udf_Cavli_Send    app_cavli.o
-    0x08015a98   0x08015a98   0x0000003c   Code   RO          420    i.udf_Cavli_atcmd   app_cavli.o
-    0x08015ad4   0x08015ad4   0x00000038   Code   RO          861    i.udf_Check_USART1_IT  main.o
-    0x08015b0c   0x08015b0c   0x00000028   Code   RO          862    i.udf_Check_USART1_MAIN  main.o
-    0x08015b34   0x08015b34   0x00000054   Code   RO          863    i.udf_Check_USART2_IT  main.o
-    0x08015b88   0x08015b88   0x00000028   Code   RO          864    i.udf_Check_USART2_MAIN  main.o
-    0x08015bb0   0x08015bb0   0x000000a8   Code   RO          865    i.udf_Check_USART3_IT  main.o
-    0x08015c58   0x08015c58   0x00000028   Code   RO          866    i.udf_Check_USART3_MAIN  main.o
-    0x08015c80   0x08015c80   0x000001e4   Code   RO          867    i.udf_DAS_Transmit  main.o
-    0x08015e64   0x08015e64   0x00000348   Code   RO          869    i.udf_GetData_Request  main.o
-    0x080161ac   0x080161ac   0x00000038   Code   RO          870    i.udf_Get_ALT       main.o
-    0x080161e4   0x080161e4   0x00000038   Code   RO          872    i.udf_Get_Loadprofile  main.o
-    0x0801621c   0x0801621c   0x00000038   Code   RO          873    i.udf_Get_Midnight  main.o
-    0x08016254   0x08016254   0x00000158   Code   RO          874    i.udf_Get_New_Number_of_pens  main.o
-    0x080163ac   0x080163ac   0x00000154   Code   RO          878    i.udf_Get_continue  main.o
-    0x08016500   0x08016500   0x00000158   Code   RO          880    i.udf_Han_Client    main.o
-    0x08016658   0x08016658   0x00000160   Code   RO          883    i.udf_Management_Client  main.o
-    0x080167b8   0x080167b8   0x000010fc   Code   RO          885    i.udf_Meter_Process  main.o
-    0x080178b4   0x080178b4   0x00000170   Code   RO          887    i.udf_Power_Off_action  main.o
-    0x08017a24   0x08017a24   0x000000dc   Code   RO          889    i.udf_Rafael_Evkdata  main.o
-    0x08017b00   0x08017b00   0x0000036c   Code   RO          890    i.udf_Rafael_data   main.o
-    0x08017e6c   0x08017e6c   0x000000a0   Code   RO          894    i.udf_SMIP_Res      main.o
-    0x08017f0c   0x08017f0c   0x0000026c   Code   RO          900    i.udf_Send_AARQ     main.o
-    0x08018178   0x08018178   0x000000fc   Code   RO          901    i.udf_Send_DISC     main.o
-    0x08018274   0x08018274   0x00000100   Code   RO          902    i.udf_Send_SNRM     main.o
-    0x08018374   0x08018374   0x00000310   Code   RO          905    i.udf_Set_Transmit  main.o
-    0x08018684   0x08018684   0x00000178   Code   RO          906    i.udf_Systick_AMobile2  main.o
-    0x080187fc   0x080187fc   0x000009e0   Code   RO          907    i.udf_UART7_Process  main.o
-    0x080191dc   0x080191dc   0x00000064   Code   RO          908    i.udf_USART1_Process  main.o
-    0x08019240   0x08019240   0x000017ec   Code   RO          909    i.udf_USART2_Process  main.o
-    0x0801aa2c   0x0801aa2c   0x000007d0   Code   RO          910    i.udf_USART3_Process  main.o
-    0x0801b1fc   0x0801b1fc   0x000000d4   Code   RO          913    i.udf_get_noEn      main.o
-    0x0801b2d0   0x0801b2d0   0x00000044   Code   RO          915    i.udf_printf        main.o
-    0x0801b314   0x0801b314   0x00000024   Code   RO          916    i.udf_uart1_disable  main.o
-    0x0801b338   0x0801b338   0x00000188   Data   RO          422    .constdata          app_cavli.o
-    0x0801b4c0   0x0801b4c0   0x00000a7f   Data   RO          927    .constdata          main.o
-    0x0801bf3f   0x0801bf3f   0x00000010   Data   RO         2904    .constdata          at32f4xx_rcc.o
-    0x0801bf4f   0x0801bf4f   0x00000001   PAD
-    0x0801bf50   0x0801bf50   0x00001798   Data   RO         5122    .constdata          M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0801d6e8   0x0801d6e8   0x00000081   Data   RO         5354    .constdata          mc_w.l(ctype_o.o)
-    0x0801d769   0x0801d769   0x00000003   PAD
-    0x0801d76c   0x0801d76c   0x00000004   Data   RO         5355    .constdata          mc_w.l(ctype_o.o)
-    0x0801d770   0x0801d770   0x000006c1   Data   RO          423    .conststring        app_cavli.o
-    0x0801de31   0x0801de31   0x00000003   PAD
-    0x0801de34   0x0801de34   0x00002e44   Data   RO          928    .conststring        main.o
-    0x08020c78   0x08020c78   0x00000020   Data   RO         5784    Region$$Table       anon$$obj.o
+    0x0800bd6c   0x0800bd6c   0x00000638   Code   RO          810    i.basic_settings    main.o
+    0x0800c3a4   0x0800c3a4   0x000000ec   Code   RO          811    i.batch_command_processing  main.o
+    0x0800c490   0x0800c490   0x0000002a   Code   RO          814    i.buffer_read       main.o
+    0x0800c4ba   0x0800c4ba   0x0000001e   Code   RO          815    i.buffer_write      main.o
+    0x0800c4d8   0x0800c4d8   0x000000d4   Code   RO          817    i.calculate_checksum  main.o
+    0x0800c5ac   0x0800c5ac   0x00000180   Code   RO          818    i.change_state      main.o
+    0x0800c72c   0x0800c72c   0x000000a4   Code   RO          403    i.checkCavliBootStepsFlag  app_cavli.o
+    0x0800c7d0   0x0800c7d0   0x00000104   Code   RO          404    i.checkCavliBusyFlag  app_cavli.o
+    0x0800c8d4   0x0800c8d4   0x00000098   Code   RO          405    i.checkCavliClientChannelStatus  app_cavli.o
+    0x0800c96c   0x0800c96c   0x0000002c   Code   RO          406    i.checkCavliSendStatusFlag  app_cavli.o
+    0x0800c998   0x0800c998   0x0000001c   Code   RO          407    i.checkCavliSend_RespondFlag  app_cavli.o
+    0x0800c9b4   0x0800c9b4   0x00000134   Code   RO          408    i.checkIfHESCommandsAreConcatenated  app_cavli.o
+    0x0800cae8   0x0800cae8   0x0000019c   Code   RO          409    i.checkIfSendCommandsAreConcatenated  app_cavli.o
+    0x0800cc84   0x0800cc84   0x000000d8   Code   RO         5115    i.crl_u_MD5_Finish  M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0800cd5c   0x0800cd5c   0x00000096   Code   RO         5117    i.crl_u_MD5_Update  M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0800cdf2   0x0800cdf2   0x00000002   PAD
+    0x0800cdf4   0x0800cdf4   0x000000b8   Code   RO          820    i.custom_localtime  main.o
+    0x0800ceac   0x0800ceac   0x00000034   Code   RO          821    i.days_in_month     main.o
+    0x0800cee0   0x0800cee0   0x00000624   Code   RO          822    i.evaluate_commandAM1  main.o
+    0x0800d504   0x0800d504   0x000006fc   Code   RO          823    i.evaluate_commandAM2  main.o
+    0x0800dc00   0x0800dc00   0x0000011c   Code   RO          410    i.extractTcpConnectedChannels  app_cavli.o
+    0x0800dd1c   0x0800dd1c   0x00000210   Code   RO          825    i.findAndProcessData  main.o
+    0x0800df2c   0x0800df2c   0x00000244   Code   RO          411    i.findConcatenatedCommands  app_cavli.o
+    0x0800e170   0x0800e170   0x00000b70   Code   RO          827    i.flag_based_time_counting_funtion  main.o
+    0x0800ece0   0x0800ece0   0x000028d8   Code   RO          828    i.flag_status       main.o
+    0x080115b8   0x080115b8   0x000005e0   Code   RO          829    i.flash_Information  main.o
+    0x08011b98   0x08011b98   0x000001b8   Code   RO          830    i.flashsetfuntion   main.o
+    0x08011d50   0x08011d50   0x00000030   Code   RO          831    i.fputc             main.o
+    0x08011d80   0x08011d80   0x00000050   Code   RO         5672    i.free              mc_w.l(malloc.o)
+    0x08011dd0   0x08011dd0   0x00000040   Code   RO          412    i.getErrorMessage   app_cavli.o
+    0x08011e10   0x08011e10   0x0000016c   Code   RO         5120    i.gfmul             M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08011f7c   0x08011f7c   0x00000026   Code   RO          833    i.is_leap_year      main.o
+    0x08011fa2   0x08011fa2   0x00000002   PAD
+    0x08011fa4   0x08011fa4   0x00000864   Code   RO          834    i.main              main.o
+    0x08012808   0x08012808   0x0000006c   Code   RO         5673    i.malloc            mc_w.l(malloc.o)
+    0x08012874   0x08012874   0x00000810   Code   RO         5121    i.md5_process       M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x08013084   0x08013084   0x000000b0   Code   RO          835    i.mktime64          main.o
+    0x08013134   0x08013134   0x00000270   Code   RO          836    i.on_Demand_Task_Assembly  main.o
+    0x080133a4   0x080133a4   0x00000054   Code   RO          837    i.parseLength       main.o
+    0x080133f8   0x080133f8   0x0000008c   Code   RO          413    i.periodicallyCloseClientChannels  app_cavli.o
+    0x08013484   0x08013484   0x00000034   Code   RO          839    i.preprocessData    main.o
+    0x080134b8   0x080134b8   0x00000944   Code   RO          841    i.processCommand    main.o
+    0x08013dfc   0x08013dfc   0x00000190   Code   RO          842    i.process_uart_data  main.o
+    0x08013f8c   0x08013f8c   0x0000008c   Code   RO          843    i.receive_queue     main.o
+    0x08014018   0x08014018   0x000000f0   Code   RO          844    i.register_command  main.o
+    0x08014108   0x08014108   0x00000020   Code   RO          845    i.reset_buffer      main.o
+    0x08014128   0x08014128   0x00000064   Code   RO          846    i.sendAscii         main.o
+    0x0801418c   0x0801418c   0x000000f0   Code   RO           14    i.send_OTARafael_command  ota.o
+    0x0801427c   0x0801427c   0x000000b4   Code   RO          847    i.send_Rafael_command  main.o
+    0x08014330   0x08014330   0x000000c0   Code   RO          848    i.set_Test          main.o
+    0x080143f0   0x080143f0   0x00000030   Code   RO          849    i.uart_set          main.o
+    0x08014420   0x08014420   0x00000280   Code   RO          850    i.udf_AES_GCM_Decrypt  main.o
+    0x080146a0   0x080146a0   0x00000274   Code   RO          851    i.udf_AES_GCM_Encrypt  main.o
+    0x08014914   0x08014914   0x00000378   Code   RO          855    i.udf_Action_Transmit  main.o
+    0x08014c8c   0x08014c8c   0x00000002   Code   RO          856    i.udf_Alarm_Register1  main.o
+    0x08014c8e   0x08014c8e   0x00000002   PAD
+    0x08014c90   0x08014c90   0x000000e4   Code   RO          857    i.udf_Broadcast_Rafael_data  main.o
+    0x08014d74   0x08014d74   0x0000004c   Code   RO          414    i.udf_CAVLI_CFUN    app_cavli.o
+    0x08014dc0   0x08014dc0   0x000001f4   Code   RO          415    i.udf_CavliBootSteps_Actions  app_cavli.o
+    0x08014fb4   0x08014fb4   0x00000210   Code   RO          416    i.udf_Cavli_Arrived_Actions  app_cavli.o
+    0x080151c4   0x080151c4   0x00000078   Code   RO          417    i.udf_Cavli_Bootup  app_cavli.o
+    0x0801523c   0x0801523c   0x00000890   Code   RO          418    i.udf_Cavli_Command  app_cavli.o
+    0x08015acc   0x08015acc   0x00000084   Code   RO          419    i.udf_Cavli_Send    app_cavli.o
+    0x08015b50   0x08015b50   0x0000003c   Code   RO          420    i.udf_Cavli_atcmd   app_cavli.o
+    0x08015b8c   0x08015b8c   0x00000038   Code   RO          861    i.udf_Check_USART1_IT  main.o
+    0x08015bc4   0x08015bc4   0x00000028   Code   RO          862    i.udf_Check_USART1_MAIN  main.o
+    0x08015bec   0x08015bec   0x00000054   Code   RO          863    i.udf_Check_USART2_IT  main.o
+    0x08015c40   0x08015c40   0x00000028   Code   RO          864    i.udf_Check_USART2_MAIN  main.o
+    0x08015c68   0x08015c68   0x000000a8   Code   RO          865    i.udf_Check_USART3_IT  main.o
+    0x08015d10   0x08015d10   0x00000028   Code   RO          866    i.udf_Check_USART3_MAIN  main.o
+    0x08015d38   0x08015d38   0x000001e4   Code   RO          867    i.udf_DAS_Transmit  main.o
+    0x08015f1c   0x08015f1c   0x00000348   Code   RO          869    i.udf_GetData_Request  main.o
+    0x08016264   0x08016264   0x00000038   Code   RO          870    i.udf_Get_ALT       main.o
+    0x0801629c   0x0801629c   0x00000038   Code   RO          872    i.udf_Get_Loadprofile  main.o
+    0x080162d4   0x080162d4   0x00000038   Code   RO          873    i.udf_Get_Midnight  main.o
+    0x0801630c   0x0801630c   0x00000158   Code   RO          874    i.udf_Get_New_Number_of_pens  main.o
+    0x08016464   0x08016464   0x00000154   Code   RO          878    i.udf_Get_continue  main.o
+    0x080165b8   0x080165b8   0x00000158   Code   RO          880    i.udf_Han_Client    main.o
+    0x08016710   0x08016710   0x00000160   Code   RO          883    i.udf_Management_Client  main.o
+    0x08016870   0x08016870   0x000010fc   Code   RO          885    i.udf_Meter_Process  main.o
+    0x0801796c   0x0801796c   0x00000170   Code   RO          887    i.udf_Power_Off_action  main.o
+    0x08017adc   0x08017adc   0x000000dc   Code   RO          889    i.udf_Rafael_Evkdata  main.o
+    0x08017bb8   0x08017bb8   0x0000036c   Code   RO          890    i.udf_Rafael_data   main.o
+    0x08017f24   0x08017f24   0x000000a0   Code   RO          894    i.udf_SMIP_Res      main.o
+    0x08017fc4   0x08017fc4   0x0000026c   Code   RO          900    i.udf_Send_AARQ     main.o
+    0x08018230   0x08018230   0x000000fc   Code   RO          901    i.udf_Send_DISC     main.o
+    0x0801832c   0x0801832c   0x00000100   Code   RO          902    i.udf_Send_SNRM     main.o
+    0x0801842c   0x0801842c   0x00000310   Code   RO          905    i.udf_Set_Transmit  main.o
+    0x0801873c   0x0801873c   0x00000194   Code   RO          906    i.udf_Systick_AMobile2  main.o
+    0x080188d0   0x080188d0   0x000009d4   Code   RO          907    i.udf_UART7_Process  main.o
+    0x080192a4   0x080192a4   0x00000064   Code   RO          908    i.udf_USART1_Process  main.o
+    0x08019308   0x08019308   0x000017ec   Code   RO          909    i.udf_USART2_Process  main.o
+    0x0801aaf4   0x0801aaf4   0x000007d0   Code   RO          910    i.udf_USART3_Process  main.o
+    0x0801b2c4   0x0801b2c4   0x000000d4   Code   RO          913    i.udf_get_noEn      main.o
+    0x0801b398   0x0801b398   0x00000044   Code   RO          915    i.udf_printf        main.o
+    0x0801b3dc   0x0801b3dc   0x00000024   Code   RO          916    i.udf_uart1_disable  main.o
+    0x0801b400   0x0801b400   0x00000188   Data   RO          422    .constdata          app_cavli.o
+    0x0801b588   0x0801b588   0x00000a7f   Data   RO          927    .constdata          main.o
+    0x0801c007   0x0801c007   0x00000010   Data   RO         2904    .constdata          at32f4xx_rcc.o
+    0x0801c017   0x0801c017   0x00000001   PAD
+    0x0801c018   0x0801c018   0x00001798   Data   RO         5122    .constdata          M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0801d7b0   0x0801d7b0   0x00000081   Data   RO         5354    .constdata          mc_w.l(ctype_o.o)
+    0x0801d831   0x0801d831   0x00000003   PAD
+    0x0801d834   0x0801d834   0x00000004   Data   RO         5355    .constdata          mc_w.l(ctype_o.o)
+    0x0801d838   0x0801d838   0x000006c1   Data   RO          423    .conststring        app_cavli.o
+    0x0801def9   0x0801def9   0x00000003   PAD
+    0x0801defc   0x0801defc   0x00002e44   Data   RO          928    .conststring        main.o
+    0x08020d40   0x08020d40   0x00000020   Data   RO         5784    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08020c98, Size: 0x00026dd0, Max: 0x00038000, ABSOLUTE, COMPRESSED[0x000001d0])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08020d60, Size: 0x00026dd0, Max: 0x00038000, ABSOLUTE, COMPRESSED[0x000001d0])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4742,7 +4742,7 @@ Image component sizes
         14          0          0          0          0       1428   at32f4xx_tim.o
        422         18          0          0          0       9928   at32f4xx_usart.o
          0          0          0         44          0        901   event.o
-     64016      19106      14531       1186     147384     176978   main.o
+     64216      19250      14531       1186     147384     177018   main.o
        120         14          0          0          0       2027   misc.o
       3612       1110          0         82        148     276220   ota.o
         36          8        380          0       8704        992   startup_at32f403acgt7.o
@@ -4750,7 +4750,7 @@ Image component sizes
        790         58          0          0          0       3707   uart.o
 
     ----------------------------------------------------------------------
-     80316      24204      17084       1396     157772    1121802   Object Totals
+     80516      24348      17084       1396     157772    1121842   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         30          0          4          6          4          0   (incl. Padding)
 
@@ -4839,15 +4839,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     94652      24688      23260       1412     157772    1102934   Grand Totals
-     94652      24688      23260        464     157772    1102934   ELF Image Totals (compressed)
-     94652      24688      23260        464          0          0   ROM Totals
+     94852      24832      23260       1412     157772    1102974   Grand Totals
+     94852      24832      23260        464     157772    1102974   ELF Image Totals (compressed)
+     94852      24832      23260        464          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)               117912 ( 115.15kB)
+    Total RO  Size (Code + RO Data)               118112 ( 115.34kB)
     Total RW  Size (RW Data + ZI Data)            159184 ( 155.45kB)
-    Total ROM Size (Code + RO Data + RW Data)     118376 ( 115.60kB)
+    Total ROM Size (Code + RO Data + RW Data)     118576 ( 115.80kB)
 
 ==============================================================================
 
