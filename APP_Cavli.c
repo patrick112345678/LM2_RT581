@@ -492,6 +492,7 @@ void udf_Cavli_Command(char *recvbuf)
 	char *csqP;
 	char buffer[1];
 	int8_t Cavli_CSQ = 0;
+
 //	sprintf(strbuf,"Original string: '%s'\n", recvbuf);
 //	printf(strbuf);
 	if(_CavliBootSteps == CGPADDR)
@@ -810,6 +811,7 @@ void udf_Cavli_Command(char *recvbuf)
 			Flag_CSQ = 0;
 		}
 	}
+	
 }
 
 void udf_Cavli_Arrived_Actions(void)

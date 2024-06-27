@@ -9,8 +9,8 @@
 #define PRINTFOPEN 1
 #define PRINTFCLOSE 0
 
-#define NETWORKKEY_USE 1//0: NO networkkey 1:use networkkey
-#define NETWORKKEY_GROUP 2//0~4
+#define NETWORKKEY_USE 0//0: NO networkkey 1:use networkkey
+#define NETWORKKEY_GROUP 0//0~4
 #define LineDas 1// 0:基地台:台電 1:基地台:6-5
 #define CLOSEWAIT 1
 

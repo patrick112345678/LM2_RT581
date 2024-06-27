@@ -716,7 +716,7 @@ int main(void)
 	GPIO_Configuration();
 //	TMR_Configuration();
 //	RTC_Configuration();
-	WatchDog1();
+//	WatchDog1();
 	
 	
 	/* DeInitialize STM32 Cryptographic Library */
@@ -758,7 +758,7 @@ int main(void)
 		}
 		if (uart_done_flag2 == 1)
 		{
-		 if (strstr((const char *)uart_read_data2, "OPEN DEBUG") != NULL)
+		 if (strstr((const char *)uart_read_data2, "debug 1") != NULL)
 			{
 				if (printf_off == PRINTFOPEN)
 				{
@@ -2250,21 +2250,8 @@ void udf_Check_USART3_IT(void)
 		if(uart_len3 <= 1500)
 		{
 			uart_read_data3[uart_len3++] = (char)chg &0xff;
-			uart_wait_cnt3=0;
-			//檢查是否已經收到"OK\r\n"或"ERROR\r\n"
-			if ((uart_len3 >= 4 && strncmp((const char *)&uart_read_data3[uart_len3 - 4], "OK\r\n", 4) == 0) ||
-					(uart_len3 >= 7 && strncmp((const char *)&uart_read_data3[uart_len3 - 7], "ERROR\r\n", 7) == 0) )
-			{
-				
-					uart_wait_cnt3 = 0;
-					uart_wait_doneflag3 = 0;
-					uart_done_flag3 = 1;
-			}
-			
-			else 
-			{
-				uart_wait_doneflag3 = 1;
-			}
+			uart_wait_cnt3=0;			
+			uart_wait_doneflag3 = 1;		
 		}
 		
 		else
@@ -2816,7 +2803,7 @@ void udf_USART3_Process(void)
 			}
 			else 
 			{
-				COMMAND_ERROR_COUNT++;
+				COMMAND_ERROR_COUNT++;				
 				printf("Failed to parse the length.\n");
 			}
 				
@@ -2846,7 +2833,9 @@ void udf_USART3_Process(void)
 	
 	
 	else
+	{		
 		udf_Cavli_Command((char *)&uart_read_data3[0]);
+	}
 
 	if (strstr((const char *)uart_read_data3, "^SHUTDOWN") != NULL) // 4G OFF
 	{
@@ -3597,6 +3586,20 @@ void udf_USART2_Process(void)
 	{
 		register_command();
 	}
+	else if(strstr((const char *)uart_read_data2, "OTALM") != NULL)
+	{
+		OTAPackets[0] = 0;
+		OTAPackets[1] = 70;
+		ota_current_packet = 70;
+		OTA_totalPackets =116;
+		finalOtaPacketLength = 500;
+		log_info("OTA_totalPackets: %d", OTA_totalPackets);
+		log_info("finalOtaPacketLength: %d", finalOtaPacketLength);
+		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
+		OTASTART = OTA_DOWNLOAD;
+		OTA_Role = OTA_LM;
+		udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
+	}
 	else if(strstr((const char *)uart_read_data2, "state") != NULL)
 	{
 		send_Rafael_command(0, 0x51, 0);
@@ -4142,28 +4145,6 @@ void udf_USART2_Process(void)
 			printf("AM2 Ver:%dA\n\n",VER);
 			
 		}
-		/*
-		else if(strstr((const char *)uart_read_data2, "SYS_QUEUE") != NULL)
-		{
-			printf("RFin:%d\n\n",RFinPointer);
-			
-			printf("RFout:%d\n\n",RFoutPointer);
-			
-			printf("RF_IO_Dif:%d\n\n",RF_IO_Difference);
-			
-			printf("ELS61in:%d\n\n",ELS61inPointer);
-			
-			printf("ELSout:%d\n\n",ELS61outPointer);
-			
-			printf("ELS_IO_Dif:%d\n\n",ELS61_IO_Difference);
-			
-		}*/
-//		else if(strstr((const char *)uart_read_data2, "RF_INFO") != NULL)
-//		{
-//			printf("RF_NO. = [%d]\n\n",node_address);
-//			
-//		//	RF_INFO(Initial_Value[4]);
-//		}
 	}
 	
 //flash - 接線設定
