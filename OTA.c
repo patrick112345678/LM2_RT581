@@ -34,10 +34,11 @@ uint8_t RT581CRCCHECK = CLOSE;
 uint8_t OTA_RetrySec = 60;
 uint8_t OTATIMEOUT = 6; 
 uint8_t RT581_UNRESPOND_COUNT = 0;
+uint64_t OTA_DelayReset;
 void OTA_RetryCommand(void)
 {
 	unsigned char ReadOTAflashbuff[1030];
-	uint64_t OTA_FCtype_ENDTIME,OTA_ENDTTIME,OTA_CHECK_RT581_IDLE_EndTime,OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
+	uint64_t OTA_FCtype_ENDTIME,OTA_ENDTTIME,OTA_CHECK_RT581_IDLE_EndTime,OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime,OTA_ResetEnd;
 	double hoursElapsed;
 	char check_ota[1]={0};
 	if(OTASTART == OTA_DOWNLOAD)
@@ -70,6 +71,20 @@ void OTA_RetryCommand(void)
 			log_info("Retry OTA Check RT581 IDLE");
 			OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			send_Rafael_command(check_ota, 0xC0, 0);
+		}
+	}
+	else if(OTASTART == OTA_CHECK_RT581_IDLE && OTA_Role == OTA_LM)
+	{
+		OTA_ResetEnd = (uint64_t)now_time + RTC_CNT;
+		hoursElapsed = difftime(OTA_ResetEnd, OTA_DelayReset) / (60);
+		if(hoursElapsed >= 1.0)
+		{
+			FLASH_Unlock();
+			FLASH_ErasePage(APP_UPGRADE_FLAG_ADDR);
+			FLASH_ProgramWord(APP_UPGRADE_FLAG_ADDR, APP_UPGRADE_FLAG);
+			FLASH_Lock();
+			Delay2(100);
+			NVIC_SystemReset(); // Software Reset
 		}
 	}
 	if(OTASTART == OTA_ERASE)
@@ -227,16 +242,11 @@ void OTA_function(void)
 	char check_ota[1]={0};
 	if(OTASTART == OTA_CHECK_RT581_IDLE)
 	{
-		if(OTA_Role == OTA_LM)
-		{
-			FLASH_Unlock();
-			FLASH_ErasePage(APP_UPGRADE_FLAG_ADDR);
-			FLASH_ProgramWord(APP_UPGRADE_FLAG_ADDR, APP_UPGRADE_FLAG);
-			FLASH_Lock();
-			Delay2(100);
-			NVIC_SystemReset(); // Software Reset
-		}
-		else
+//		if(OTA_Role == OTA_LM)
+//		{
+//			OTA_DelayReset = (uint64_t)now_time + RTC_CNT;			
+//		}
+		if(OTA_Role != OTA_LM)
 		{
 //			OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
 			if(OTA_C0COMMAND == 1)
@@ -431,7 +441,7 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 						
 										
 						//write flash
-						log_info("flah save to: %d",wFlashAddr);
+						log_info("flash save to: %d",wFlashAddr);
 						WriteFlashData_Word(wFlashAddr, &recvbuf[OTA_DATA_BYTE + 9] ,ota_len);
 						OTAPackets[0]= 0x00;
 						OTAPackets[1]= 0x02;
@@ -480,13 +490,14 @@ void OTA_SaveFlash(unsigned char *recvbuf)
 							udf_Rafael_data(OTA_TASK_ID,0xFA,checkmd5,3,1);
 							if(OTA_Role == OTA_LM)
 							{
-								// receieve new code write flag
-								FLASH_Unlock();
-								FLASH_ErasePage(APP_UPGRADE_FLAG_ADDR);
-								FLASH_ProgramWord(APP_UPGRADE_FLAG_ADDR, APP_UPGRADE_FLAG);
-								FLASH_Lock();
-								Delay2(100);
-								NVIC_SystemReset(); // Software Reset
+								OTA_DelayReset = (uint64_t)now_time + RTC_CNT;		
+//								// receieve new code write flag
+//								FLASH_Unlock();
+//								FLASH_ErasePage(APP_UPGRADE_FLAG_ADDR);
+//								FLASH_ProgramWord(APP_UPGRADE_FLAG_ADDR, APP_UPGRADE_FLAG);
+//								FLASH_Lock();
+//								Delay2(100);
+//								NVIC_SystemReset(); // Software Reset
 							}
 						}
 						else 

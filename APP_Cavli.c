@@ -495,7 +495,24 @@ void udf_Cavli_Command(char *recvbuf)
 
 //	sprintf(strbuf,"Original string: '%s'\n", recvbuf);
 //	printf(strbuf);
-	if(_CavliBootSteps == CGPADDR)
+	if (strstr((const char *)recvbuf, "+ATREADY") != NULL)
+	{
+		printf("Cavli init start!\r\n");
+		_CavliBootSteps = SIMSWAP;
+		cavli_wait = 3;
+		Hardware4GResetCount = 0;
+    CavliCommandRetryCount = 0;
+		_CavliBootStepsTimeout = 0;
+		Cavli_ResetCount = 0;
+		CavliReady = STATUS_4G_Inactive;
+		_CavliSendStatus = _IDLE;
+		CavliSendStatusCount = 0;
+		CavliSend_Respond = _INIT;
+		CavliCFUNCount = 0;
+		busy_idle = 0;
+		_CavliBootStepsTimeout = 0;
+	}
+	else if(_CavliBootSteps == CGPADDR)
 	{
 		char* ipStart;
 		char* ipEnd;
@@ -647,23 +664,6 @@ void udf_Cavli_Command(char *recvbuf)
 		checkIfHESCommandsAreConcatenated((const char *)recvbuf);
 	}
 	
-	else if (strstr((const char *)recvbuf, "+ATREADY") != NULL)
-	{
-		printf("Cavli init start!\r\n");
-		_CavliBootSteps = SIMSWAP;
-		cavli_wait = 3;
-		Hardware4GResetCount = 0;
-    CavliCommandRetryCount = 0;
-		_CavliBootStepsTimeout = 0;
-		Cavli_ResetCount = 0;
-		CavliReady = STATUS_4G_Inactive;
-		_CavliSendStatus = _IDLE;
-		CavliSendStatusCount = 0;
-		CavliSend_Respond = _INIT;
-		CavliCFUNCount = 0;
-		busy_idle = 0;
-		_CavliBootStepsTimeout = 0;
-	}
 	else if (strstr((const char *)recvbuf, "^SIMSWAP: 1") != NULL)
 	{
 		CavliCommandRetryCount = 0;

@@ -12685,7 +12685,7 @@ void flag_status(void)
 	uint64_t  OTA_CHECK_RT581_IDLE_EndTime,CSQ_Endtime;
 	uint64_t OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
 	uint64_t EVKREADEND;
-	uint64_t EVK_Broadcast_delaysend_end;
+	uint64_t EVK_Broadcast_delaysend_end,OTA_ResetEnd;
 	CustomTm p = {0};
 	double countdown = 0;
 
@@ -13392,6 +13392,13 @@ void flag_status(void)
 			
 			log_info("OTA_INSTALL_RETRY                               :      %-6d      (s)",(int)countdown);
 		}
+		if(OTASTART == OTA_CHECK_RT581_IDLE && OTA_Role == OTA_LM)
+		{
+			OTA_ResetEnd = (uint64_t)now_time + RTC_CNT;
+			countdown = 60 - (OTA_ResetEnd - OTA_DelayReset);
+			countdown = countdown < 0 ? 0 : countdown;
+			log_info("OTA LM update countdown                         :      %-6d      (s)",(int)countdown);
+		}
 		log_info("===================================================\r\n");		
 	}
 	if (EVK_READ_FLAG || EVK_BOARDCAST_READ_FLAG)
@@ -13543,6 +13550,13 @@ void flag_status(void)
 			countdown = (OTA_CHECK_RT581_IDLE_EndTime - OTA_CHECK_RT581_IDLE_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d CHECK_RT581_IDLETimeout   = %d", 60, (int)countdown);
+		}
+		if(OTASTART == OTA_CHECK_RT581_IDLE && OTA_Role == OTA_LM)
+		{
+			OTA_ResetEnd = (uint64_t)now_time + RTC_CNT;
+			countdown = (OTA_ResetEnd - OTA_DelayReset);
+			countdown = countdown < 0 ? 0 : countdown;
+			log_info("OTA_Role                      :OTA_LM                Timeout                = %-10d OTA LM update countdown   = %d", 60, (int)countdown);
 		}
 		if(OTASTART == OTA_ERASE)
 		{
