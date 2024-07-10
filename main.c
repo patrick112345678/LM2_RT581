@@ -716,7 +716,7 @@ int main(void)
 	GPIO_Configuration();
 //	TMR_Configuration();
 //	RTC_Configuration();
-//	WatchDog1();
+	WatchDog1();
 	
 	
 	/* DeInitialize STM32 Cryptographic Library */
