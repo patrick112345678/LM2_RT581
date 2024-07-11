@@ -635,7 +635,8 @@ uint64_t EVK_Broadcast_delaysend_start;
 //////////////////////////////////////////////////
 #define SCB_VTOR_ADDRESS 0xE000ED08  
 #define APP_START_ADDRESS 0x08004000 
-
+void CommandCheck(unsigned char *data);
+void SourceDestinationCheck(unsigned char *data);
 void process_uart_data(void);
   
 CircularBuffer uartBuffer;
@@ -736,10 +737,6 @@ int main(void)
 	now_time = mktime64(&begin); // frank,201810
 	GPIO_SetBits(GPIOB, GPIO_Pins_6);
 	
-	//test
-	Get_Init_METER_ID();//20240422 test 
- 
-	
 	printf("***AM2 Start***\n***Ver = %s***\n***Flash_Config***\n",VERSION);
 	
 #if CLOSEWAIT == 1	
@@ -779,8 +776,9 @@ int main(void)
 	
 	open:	
 #endif
+	
+	Get_Init_METER_ID();//20240422 test 
 	Broadcast_delay();
-
 	led_maa = 1;
 
 	IWDG_ReloadCounter();
@@ -2588,6 +2586,68 @@ void preprocessData(const char* data, int length)
 		
 
 }
+void SourceDestinationCheck(unsigned char *data)
+{
+	uint8_t ipv6check=0;
+	int i = 0;
+	int len = data[0];
+	char hexString[1];
+	uint8_t index = 0;
+	unsigned long long int value;
+	char decimalString[11];
+	log_info("|----------------------------------------------------|");
+	for(i = 0;i < 100; i++)
+	{
+		printf("%02X",data[i]);
+	}
+	printf("\n");
+	for(i = 1; i < 1 + data[0]; i++)
+	{
+		if(data[i] == ipv6_output[i-1])
+		{
+			ipv6check++;
+		}
+	}
+	if(ipv6check == ipv6_length)
+	{
+		log_info("| Destination Number : LM Command                    |");
+		 for (i = 0; i < len; i++) 
+		 {
+					if (data[i] != 0x3A) 
+					{ 
+							sprintf(&hexString[index], "%02x", data[i]);
+							index += 2;
+					}
+		 }
+		 hexString[index] = '\0';
+		 value = strtoull(hexString, NULL, 16);
+		 snprintf(decimalString, sizeof(decimalString), "%llu", value);
+		 decimalString[10] = '\0';
+
+		 printf("Decimal Number: AC%s\n", decimalString);
+		}
+	else
+	{
+		 for (i = 0; i < len; i++) 
+		 {
+					if (data[i] != 0x3A) 
+					{ 
+							sprintf(&hexString[index], "%02x", data[i]);
+							index += 2;
+					}
+		 }
+		 hexString[index] = '\0';
+		 value = strtoull(hexString, NULL, 16);
+		 snprintf(decimalString, sizeof(decimalString), "%llu", value);
+		 decimalString[10] = '\0';
+		 log_info("| Destination Number : AC%-10s                  |", decimalString);
+	}
+}
+void CommandCheck(unsigned char *data)
+{
+	
+	
+}
 void udf_USART3_Process(void)
 {
 	int i=0;
@@ -2600,7 +2660,7 @@ void udf_USART3_Process(void)
 	uint8_t ipv6check=0;
 	char OTAbuffer[2]={0}; 
 	unsigned char timeobis[9] ={8,0,0,1,0,0,255,2,0};
-
+	unsigned int decimal_value;
 	printf("===4G_RECV===\n");
 	for (i=0; i<uart_len3; i++)
 	{
@@ -2644,7 +2704,10 @@ void udf_USART3_Process(void)
 				}
 				printf("\n");
 				log_info("=======================================================================================");
-
+				
+				
+				SourceDestinationCheck((unsigned char *)&recvbuf[11]);
+				CommandCheck((unsigned char *)&recvbuf[recvbuf[11]+ 12]);
 				if(target_pos == 4)
 				{
 					ipv6_len = recvbuf[11];//0617
