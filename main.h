@@ -13,6 +13,9 @@
 #define NETWORKKEY_GROUP 0//0~4
 #define LineDas 1// 0:基地台:台電 1:基地台:6-5
 #define CLOSEWAIT 1
+#define Source_HES 1
+#define Source_RT581 2
+
 
 #define STATUS_NOT_OBTAINED_KEY 0 // Status indicating the key has not been obtained
 #define STATUS_OBTAINED_KEY     1 // Status indicating the key has been obtained
@@ -120,3 +123,4 @@ void ReadFlashData_Word(uint32_t ReadAddress, uint8_t *dest_Data, uint32_t num);
 extern uint8_t ReadFlash_DEBUG ;
 extern uint8_t EVK_READ_FLAG;
 extern uint8_t EVK_BOARDCAST_READ_FLAG;
+extern uint8_t SrtDst_flag;

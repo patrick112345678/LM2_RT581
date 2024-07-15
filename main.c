@@ -635,21 +635,26 @@ uint64_t EVK_Broadcast_delaysend_start;
 //////////////////////////////////////////////////
 #define SCB_VTOR_ADDRESS 0xE000ED08  
 #define APP_START_ADDRESS 0x08004000 
-void CommandCheck(unsigned char *data);
-void SourceDestinationCheck(unsigned char *data);
+void CommandCheck(unsigned char *data, uint8_t Source_TYPE);
+void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE);
+void convertToHex(const char* asciiStr, unsigned char* hexArray, int* hexLen);
+unsigned long long combineHexValues(unsigned char* hexArray, int hexLen);
+void processHexData(const unsigned char* data, int len, unsigned char* hexArray, int* hexLen);
+int isHexDigit(char c);   
 void process_uart_data(void);
   
 CircularBuffer uartBuffer;
 int is_leap_year(int year);
 int days_in_month(int month, int year);
-
+uint8_t SrtDst_flag = CLOSE;
 uint64_t mktime64(CustomTm *timeptr);
 void custom_localtime(uint64_t seconds, CustomTm  *time);
 
 void buffer_init(CircularBuffer *cb) 
 {
     cb->head = 0;
-    cb->tail = 0;
+    cb->tail = 0;;
+	
 }
 
 void buffer_write(CircularBuffer *cb, uint8_t data) 
@@ -2586,67 +2591,476 @@ void preprocessData(const char* data, int length)
 		
 
 }
-void SourceDestinationCheck(unsigned char *data)
-{
-	uint8_t ipv6check=0;
-	int i = 0;
-	int len = data[0];
-	char hexString[1];
-	uint8_t index = 0;
-	unsigned long long int value;
-	char decimalString[11];
-	log_info("|----------------------------------------------------|");
-	for(i = 0;i < 100; i++)
-	{
-		printf("%02X",data[i]);
-	}
-	printf("\n");
-	for(i = 1; i < 1 + data[0]; i++)
-	{
-		if(data[i] == ipv6_output[i-1])
-		{
-			ipv6check++;
-		}
-	}
-	if(ipv6check == ipv6_length)
-	{
-		log_info("| Destination Number : LM Command                    |");
-		 for (i = 0; i < len; i++) 
-		 {
-					if (data[i] != 0x3A) 
-					{ 
-							sprintf(&hexString[index], "%02x", data[i]);
-							index += 2;
-					}
-		 }
-		 hexString[index] = '\0';
-		 value = strtoull(hexString, NULL, 16);
-		 snprintf(decimalString, sizeof(decimalString), "%llu", value);
-		 decimalString[10] = '\0';
+// Function to convert ASCII hex string to actual hex values
+void convertToHex(const char* asciiStr, unsigned char* hexArray, int* hexLen) {
+    int asciiLen;
+    int i;
+    char temp[3];
 
-		 printf("Decimal Number: AC%s\n", decimalString);
-		}
-	else
-	{
-		 for (i = 0; i < len; i++) 
-		 {
-					if (data[i] != 0x3A) 
-					{ 
-							sprintf(&hexString[index], "%02x", data[i]);
-							index += 2;
-					}
-		 }
-		 hexString[index] = '\0';
-		 value = strtoull(hexString, NULL, 16);
-		 snprintf(decimalString, sizeof(decimalString), "%llu", value);
-		 decimalString[10] = '\0';
-		 log_info("| Destination Number : AC%-10s                  |", decimalString);
-	}
+    asciiLen = strlen(asciiStr);
+    *hexLen = asciiLen / 2;
+
+    for (i = 0; i < *hexLen; i++) {
+        temp[0] = asciiStr[i * 2];
+        temp[1] = asciiStr[i * 2 + 1];
+        temp[2] = '\0';
+        hexArray[i] = (unsigned char)strtol(temp, NULL, 16);
+    }
 }
-void CommandCheck(unsigned char *data)
+// Function to remove prefix and colons, and remove leading zeros
+//void processHexData(const unsigned char* data, int len, unsigned char* hexArray, int* hexLen) 
+//{
+//    int i, index = 0;
+//    char temp[3];
+//		unsigned char value;
+//    for (i = 0; i < len; i++) {
+//        if (data[i] != ':') {
+//            temp[0] = data[i];
+//            temp[1] = data[i + 1];
+//            temp[2] = '\0';
+//            value = (unsigned char)strtol(temp, NULL, 16);
+//            if (value != 0 || index > 0) {
+//                hexArray[index++] = value;
+//            }
+//            i++;
+//        }
+//    }
+
+//    *hexLen = index;
+//}
+// Function to check if a character is a valid hexadecimal digit
+int isHexDigit(char c) {
+    return (isdigit(c) || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'));
+}
+// Function to process hex data, starting from the 10th byte
+void processHexData(const unsigned char* data, int len, unsigned char* hexArray, int* hexLen) {
+    int i, index = 0;
+    char temp[3];
+    int nonZeroFound = 0;
+    unsigned char value;
+
+//    printf("len = %d\n", len);
+//    for (i = 0; i < len; i++)
+//        printf("%02X ", data[i]);
+//    printf("\n");
+
+    // Start from the 10th byte
+    for (i = 9; i < len; i++) {
+        if (data[i] == ':') {
+            continue;
+        }
+
+        // Process hex pairs
+        if (i + 1 < len) {
+            temp[0] = data[i];
+            temp[1] = data[i + 1];
+            temp[2] = '\0';
+            value = (unsigned char)strtol(temp, NULL, 16);
+
+            if (value != 0 || nonZeroFound) {
+                hexArray[index++] = value;
+                nonZeroFound = 1;
+            }
+//            printf("Adding value: 0x%02X from %s\n", value, temp);
+//            log_info("data[%d] = %02X", i, data[i]);
+            i++;
+        } else {
+            // Handle last single hex digit if the length is odd
+            temp[0] = '0'; // Assuming single digit is at the end, prepend '0' to make it a valid hex pair
+            temp[1] = data[i];
+            temp[2] = '\0';
+            value = (unsigned char)strtol(temp, NULL, 16);
+
+            if (value != 0 || nonZeroFound) {
+                hexArray[index++] = value;
+                nonZeroFound = 1;
+            }
+//            printf("Adding value: 0x%02X from %s\n", value, temp);
+//            log_info("data[%d] = %02X", i, data[i]);
+        }
+    }
+
+    *hexLen = index;
+//    printf("Final Hex Length: %d\n", *hexLen);
+}
+unsigned long long combineHexValues(unsigned char* hexArray, int hexLen)
 {
+    unsigned long long result = 0;
+    int i;
+    for (i = 0; i < hexLen; i++) {
+        result = (result << 8) | hexArray[i];
+        //printf("Combining value: 0x%02X, Current Result: 0x%llX\n", hexArray[i], result);
+    }
+    return result;
+}
+
+void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE) 
+{
+		unsigned long long combinedHex;
+		unsigned long long decimalValue;
+		int len = data[0],i;
+		unsigned char hexArray[64];
+		int hexLen;
+		char decimalString[21];
+		uint8_t ipv6check = 0;
+  // Process the hex data to remove prefix, colons, and leading zeros
+    processHexData(data + 1, len, hexArray, &hexLen);
+
+    // Print the processed hex values
+//    printf("Processed Hex Array: ");
+//    for (i = 0; i < hexLen; i++) {
+//        printf("0x%02X ", hexArray[i]);
+//    }
+//    printf("\n");
+
+    // Combine hex values into a single large hex value
+    combinedHex = combineHexValues(hexArray, hexLen);
+
+    // Print the combined hex value
+//    printf("Combined Hex Value: 0x%llX\n", combinedHex);
+		decimalValue = combinedHex;
+		// Print the decimal value with leading zeros to make it 10 digits
+    snprintf(decimalString, sizeof(decimalString), "%010llu", decimalValue);
+		log_info("|----------------------------------------------------|");
+//    for(i = 0; i <= len; i++) 
+//		{
+//        printf("%02X ", data[i]);
+//    }
+//    printf("\n");
+
+    
+		if(Source_TYPE == Source_HES)
+		{	
+			for(i = 1; i < 1 + data[0]; i++)
+			{
+					if(data[i] == ipv6_output[i - 1]) 
+					{
+							ipv6check++;
+					}
+			}
+			if(ipv6check == ipv6_length) 
+			{
+				log_info("| Destination Object : LM Command                    |");	
+				
+			}
+			else
+			{
+				log_info("| Destination Object : RM Command                    |");	
+			}
+				log_info("| Destination Number : AC%s                  |", decimalString);
+		}
+		else if(Source_TYPE == Source_RT581)
+		{			
+			log_info("| Source Object      : RM Command                    |");	
+			log_info("| Source Number      : AC%s                  |", decimalString);
+		}
+}
+
+void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
+{
+	if(Source_TYPE == Source_HES)
+	{
+		switch(data[0])
+		{
+			case 0xA1:
+			{
+				 log_info("| HES Command        : Registration Key              |");
+			}
+			break;
+			case 0x17:
+			{
+				 log_info("| HES Command        : Signal Strength               |");
+			}
+			break;
+			case 0x27:
+			{
+				 log_info("| HES Command        : Broadcast signal strength     |");
+			}
+			break;
+			case 0xAC:
+			{
+				 log_info("| HES Command        : Perform a meter reread        |");
+			}
+			break;
+			case 0xA3:
+			{
+				 log_info("| HES Command        : Real-time meter reading       |");
+			}
+			break;
+			case 0xDD:
+			{
+				 log_info("| HES Command        : Get Flash Information         |");
+			}
+			break;
+			case 0x09:
+			{
+				 log_info("| HES Command        : Demand Reset operation        |");
+			}
+			break;
+			case 0x10:
+			{
+				 log_info("| HES Command        : MAA flag value                |");
+			}
+			break;
+			case 0x22:
+			{
+				 log_info("| HES Command        : Broadcast MAA flag value      |");
+			}
+			break;
+			case 0xBB:
+			{
+				 log_info("| HES Command        : Version Number                |");
+			}
+			break;
+			case 0xBC:
+			{
+				 log_info("| HES Command        : Broadcast Version Number      |");
+			}
+			break;
+			case 0xDF:
+			{
+				 log_info("| HES Command        : Reset Moudle                  |");
+			}
+			break;
+			case 0x21:
+			{
+				 log_info("| HES Command        : Broadcast Reset Moudle        |");
+			}
+			break;
+			case 0xC0:
+			{
+				 log_info("| HES Command        : Time Setting                  |");
+			}
+			break;
+			case 0x20:
+			{
+				 log_info("| HES Command        : Broadcast Time Setting        |");
+			}
+			break;
+			case 0xC1:
+			{
+				 log_info("| HES Command        : General Settings              |");
+			}
+			break;
+			case 0xC2:
+			{
+				 log_info("| HES Command        : Tou Setting                   |");
+			}
+			break;
+			case 0xC3:
+			{
+				 log_info("| HES Command        : Resume Settings               |");
+			}
+			break;
+			case 0xC4:
+			{
+				 log_info("| HES Command        : Batch Settings                |");
+			}
+			break;
+			case 0xAA:
+			{
+				 log_info("| HES Command        : Change Meter Key              |");
+			}
+			break;
+			case 0xDC:
+			{
+				 log_info("| HES Command        : Flash Information Setting     |");
+			}
+			break;
+			case 0xFF:
+			{
+				 log_info("| HES Command        : OTA Packet Sending            |");
+			}
+			break;
+			case 0xFE:
+			{
+				 log_info("| HES Command        : OTA Alone(LM:AR8 RM:RT581)    |");
+			}
+			break;
+			case 0xEF:
+			{
+				 log_info("| HES Command        : Broadcast OTA RM              |");
+			}
+			break;
+			case 0xFD:
+			{
+				 log_info("| HES Command        : OTA LM RT581                  |");
+			}
+			break;
+			case 0x30:
+			{
+				 log_info("| HES Command        : OTA Timeout Settings          |");
+			}
+			break;
+			case 0x31:
+			{
+				 log_info("| HES Command        : Read OTA Timeout Settings     |");
+			}
+			break;
+			default:
+			{
+				log_info("| HES Command        : No Related Command             |");
+			}
+			break;
+			
+		}
+		
+	}
+	else if(Source_TYPE == Source_RT581)
+	{
+		switch(data[0])
+		{
+			case 0x02: case 0x01:
+			{
+				 log_info("| Command            : Registration Key              |");
+			}
+			break;
+			case 0x11:
+			{
+				 log_info("| Command            : Registration Status           |");
+			}
+			break;
+			case 0x03:
+			{
+				 log_info("| Command            : Loadprofile Data              |");
+			}
+			break;
+			case 0x04:
+			{
+				 log_info("| Command            : Midnight Data                 |");
+			}
+			break;
+			case 0x05:
+			{
+				 log_info("| Command            : ALT Data                      |");
+			}
+			break;
+			case 0x06:
+			{
+				 log_info("| Command            : Event Data                    |");
+			}
+			break;
+			case 0x07:
+			{
+				 log_info("| Command            : Real-time Reading             |");
+			}
+			break;
+			case 0x08:
+			{
+				 log_info("| Command            : Event Notification            |");
+			}
+			break;
+			case 0x0A:
+			{
+				 log_info("| Command            : Demand Reset Data             |");
+			}
+			break;
+			case 0x0B:
+			{
+				 log_info("| Command            : Special Day Data              |");
+			}
+			break;
+			case 0x0C:
+			{
+				 log_info("| Command            : Activity calendar for you Data|");
+			}
+			break;
+			case 0xDD:
+			{
+				 log_info("| Command            : Get Flash                     |");
+			}
+			break;
+			case 0xDC:
+			{
+				 log_info("| Command            : Set Flash                     |");
+			}
+			break;
+			case 0xF2:
+			{
+				 log_info("| Command            : Ack Reset                     |");
+			}
+			break;
+			case 0x10:
+			{
+				 log_info("| Command            : MAA flag Information          |");
+			}
+			break;
+			case 0xBB:
+			{
+				 log_info("| Command            : Response Version              |");
+			}
+			break;
+			case 0xB0:
+			{
+				 log_info("| Command            : Response Time Setting         |");
+			}
+			break;
+			case 0xB1:
+			{
+				 log_info("| Command            : Response General Settings     |");
+			}
+			break;
+			case 0xB2:
+			{
+				 log_info("| Command            : Response Tou Setting          |");
+			}
+			break;
+			case 0xB3:
+			{
+				 log_info("| Command            : Response Resume Settings      |");
+			}
+			break;
+			case 0xB4:
+			{
+				 log_info("| Command            : Response Batch Settings       |");
+			}
+			break;
+			case 0x1A:
+			{
+				 log_info("| Command            : Response Change Key           |");
+			}
+			break;
+			case 0xFC:
+			{
+				 log_info("| Command            : OTA and HES packet request    |");
+			}
+			break;
+			case 0xFB:
+			{
+				 log_info("| Command            : OTA Packet Accuracy           |");
+			}
+			break;
+			case 0xFA:
+			{
+				 log_info("| Command            : OTA Start                     |");
+			}
+			break;
+			case 0xEE:
+			{
+				 log_info("| Command            : OTA Send Fail to RT581        |");
+			}
+			break;
+			case 0x31:
+			{
+				 log_info("| Command            : Response OTA Timeout Settings |");
+			}
+			break;
+			case 0x1C:
+			{
+				 log_info("| Command            : Last Gasp                     |");
+			}
+			break;
+			default:
+			{
+				 log_info("| Command            : Error Command                 |");
+			}
+			break;
+			
+		}
+		
 	
-	
+	}
+	log_info("|----------------------------------------------------|");
 }
 void udf_USART3_Process(void)
 {
@@ -2660,7 +3074,6 @@ void udf_USART3_Process(void)
 	uint8_t ipv6check=0;
 	char OTAbuffer[2]={0}; 
 	unsigned char timeobis[9] ={8,0,0,1,0,0,255,2,0};
-	unsigned int decimal_value;
 	printf("===4G_RECV===\n");
 	for (i=0; i<uart_len3; i++)
 	{
@@ -2705,16 +3118,19 @@ void udf_USART3_Process(void)
 				printf("\n");
 				log_info("=======================================================================================");
 				
-				
-				SourceDestinationCheck((unsigned char *)&recvbuf[11]);
-				CommandCheck((unsigned char *)&recvbuf[recvbuf[11]+ 12]);
-				if(target_pos == 4)
+				if(recvbuf[(recvbuf[1]*256 + recvbuf[2] + 2 )] == calculate_checksum((char *)&recvbuf[1],(recvbuf[1]*256 + recvbuf[2] + 1)))//checksum
 				{
-					ipv6_len = recvbuf[11];//0617
-					if((recvbuf[ipv6_len + 12]  == 0xC0 || recvbuf[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
+					if(SrtDst_flag == OPEN && printf_off == OPEN)
 					{
-						if(recvbuf[(recvbuf[1]*256 + recvbuf[2] + 2 )] == calculate_checksum((char *)&recvbuf[1],(recvbuf[1]*256 + recvbuf[2] + 1)))//checksum
+						SourceDestinationCheck((unsigned char *)&recvbuf[11],Source_HES);
+						CommandCheck((unsigned char *)&recvbuf[recvbuf[11]+ 12],Source_HES);
+					}
+					if(target_pos == 4)
+					{
+						ipv6_len = recvbuf[11];//0617
+						if((recvbuf[ipv6_len + 12]  == 0xC0 || recvbuf[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
 						{
+							
 							for(i = 12; i < 12 + recvbuf[11]; i++)
 							{
 								if(recvbuf[i] == ipv6_output[i-12])
@@ -2780,13 +3196,11 @@ void udf_USART3_Process(void)
 									log_info("EVK MODE");
 								}
 							}
-						}
 						
-					}
-					else if(recvbuf[ipv6_len + 12]  == 0xFF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFD)
-					{
-						if(recvbuf[(recvbuf[1]*256 + recvbuf[2] + 2 )] == calculate_checksum((char *)&recvbuf[1],(recvbuf[1]*256 + recvbuf[2] + 1)))//checksum
-						{
+						
+						}
+						else if(recvbuf[ipv6_len + 12]  == 0xFF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFD)
+						{						
 							if(recvbuf[ipv6_len + 12]  == 0xEF)//RM Broadcast
 							{
 									log_info("RM OTA Broadcast.");
@@ -2821,48 +3235,50 @@ void udf_USART3_Process(void)
 								OTA_Role = OTA_RT581_LM;
 								log_info("LM RT581 OTA Broadcast.");
 							}
-							OTA_SaveFlash(&recvbuf[0]);							
-						}
-						else
+							OTA_SaveFlash(&recvbuf[0]);												
+						}	
+						else if(recvbuf[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
 						{
-							log_info("CRC ERROR!");
+							OTA_RetrySec = recvbuf[ipv6_len + 15];
+							OTATIMEOUT = recvbuf[ipv6_len + 16];
+							log_info("Set OTA timeout : ");
+							log_info("OTA_RetrySec : %d",OTA_RetrySec);
+							log_info("OTATIMEOUT   : %d",OTATIMEOUT);
+							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
+								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
+							OTAbuffer[0] = OTA_RetrySec;
+							OTAbuffer[1] = OTATIMEOUT;
+							udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
 						}
-					}	
-					else if(recvbuf[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
-					{
-						OTA_RetrySec = recvbuf[ipv6_len + 15];
-						OTATIMEOUT = recvbuf[ipv6_len + 16];
-						log_info("Set OTA timeout : ");
-						log_info("OTA_RetrySec : %d",OTA_RetrySec);
-						log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-						if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-							TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-						OTAbuffer[0] = OTA_RetrySec;
-						OTAbuffer[1] = OTATIMEOUT;
-						udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+						else if(recvbuf[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
+						{
+							log_info("Read OTA timeout : ");
+							log_info("OTA_RetrySec : %d",OTA_RetrySec);
+							log_info("OTATIMEOUT   : %d",OTATIMEOUT);
+							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
+								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
+							OTAbuffer[0] = OTA_RetrySec;
+							OTAbuffer[1] = OTATIMEOUT;
+							udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+						}
+						else 
+						{
+							if(OTASTART == OTA_NOT_STARTED)
+								evaluate_commandAM2(&recvbuf[0]);
+							else
+								log_info("OTA in progress....");
+						}
 					}
-					else if(recvbuf[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
-					{
-						log_info("Read OTA timeout : ");
-						log_info("OTA_RetrySec : %d",OTA_RetrySec);
-						log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-						if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-							TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-						OTAbuffer[0] = OTA_RetrySec;
-						OTAbuffer[1] = OTATIMEOUT;
-						udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
-					}
-					else 
-					{
-						if(OTASTART == OTA_NOT_STARTED)
-							evaluate_commandAM2(&recvbuf[0]);
-						else
-							log_info("OTA in progress....");
-					}
-				}
-			
+				
 
-			
+				
+				
+				}
+				
+				else
+				{
+					log_info("Command CRC ERROR");
+				}
 			}
 			else 
 			{
@@ -3420,6 +3836,11 @@ void udf_UART7_Process(void)
 						{
 							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= 1500)//檢查長度是否有誤
 							{
+								if(SrtDst_flag == OPEN && printf_off == OPEN)
+								{
+									SourceDestinationCheck((unsigned char *)&uart_read_data7[4],Source_RT581);
+									CommandCheck((unsigned char *)&uart_read_data7[uart_read_data7[4] + 5] ,Source_RT581);
+								}
 								if(uart_read_data7[uart_read_data7[4] + 5] != 0x1C)
 								{
 									//printf("========= 93 00 04 03 ==========\n\r");
@@ -3599,6 +4020,7 @@ void udf_USART2_Process(void)
 	char check_ota[1]={0};
 	char version_buffer[300];
 	char otatest[60]={0x8E, 0x00, 0x38, 0x6F, 0x46, 0x27, 0x6C, 0x93, 0x00, 0x30, 0x03, 0x1A, 0x66, 0x64, 0x30, 0x30, 0x3A, 0x64, 0x62, 0x38, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x31, 0x3A, 0x38, 0x64, 0x35, 0x64, 0x3A, 0x34, 0x32, 0x61, 0x61, 0xFE, 0x80, 0xE4, 0x06, 0xF6, 0x80, 0x2C, 0xAB, 0x37, 0x4E, 0xE6, 0x55, 0xFF, 0xA4, 0x08, 0xBA, 0xFC, 0x9F, 0x7C, 0xAD, 0xDA, 0x8E};
+	
 	if(GPIO_30 == 1)
 	{
 		for (i = 0; i < uart_len2; i++) 
@@ -3620,6 +4042,8 @@ void udf_USART2_Process(void)
 		log_info("state             --> RT581 Role");
 		log_info("flash_get         --> Flash configuration status");
 		log_info("FAN_SYS_RESTART   --> Restart module");
+		log_info("SrtDst 1          --> Enable source purpose debug information.");
+		log_info("SrtDst 0          --> Disable source purpose debug information.");
 		log_info("Uart7DEBUG 1      --> Enable debug during UART7 reception.");
 		log_info("Uart7DEBUG 0      --> Disable debug during UART7 reception.");
 		log_info("OTADEBUG 1        --> Turn on debugging for OTA transmission to RT581.");
@@ -4189,6 +4613,19 @@ void udf_USART2_Process(void)
 		{
 			printf("DEBUG CLOSE\n");
 			printf_off = PRINTFCLOSE;
+		}
+	}
+	else if (strstr((const char *)uart_read_data2, "SrtDst 1") != NULL)
+	{
+		SrtDst_flag = OPEN;
+		printf("Enable source purpose debug information.\n");
+	}
+	else if (strstr((const char *)uart_read_data2, "SrtDst 0") != NULL)
+	{
+		if (printf_off == PRINTFOPEN)
+		{
+			printf("Disable source purpose debug information.\n");
+			SrtDst_flag = CLOSE;
 		}
 	}
 	else if (strstr((const char *)uart_read_data2, "AT") != NULL)
@@ -12076,7 +12513,6 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 					{
 						ipv6_len = recvbuf[11];//0617
 							ipv6check = 0;
-							log_info("AM2 command");
 							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
 								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
 							log_info("TASK_ID = %d ",TASK_ID);
@@ -12220,7 +12656,6 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 						
 					else if(ipv6check != ipv6_length)
 					{
-						printf("AM1 command\n\r");
 //							ELS61_Message_Queue(recvbuf,cavli_commandLength+13, 1);
 						Set_IP((char *)&recvbuf[12],recvbuf[11]);
 						
