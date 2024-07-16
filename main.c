@@ -2752,12 +2752,15 @@ void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE)
 		else if(Source_TYPE == Source_RT581)
 		{			
 			log_info("| Source Object      : RM Command                    |");	
+			
 			log_info("| Source Number      : AC%s                  |", decimalString);
 		}
 }
 
 void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 {
+	if(SrtDst_flag == CLOSE)
+		log_info("|----------------------------------------------------|");
 	if(Source_TYPE == Source_HES)
 	{
 		switch(data[0])
@@ -2899,7 +2902,7 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 			break;
 			default:
 			{
-				log_info("| HES Command        : No Related Command             |");
+				 log_info("| HES Command        : No Related Command            |");
 			}
 			break;
 			
@@ -2913,6 +2916,12 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 			case 0x02: case 0x01:
 			{
 				 log_info("| Command            : Registration Key              |");
+			}
+			break;
+			case 0xBF:
+			{
+				 log_info("| Command            : Child / Router Ping Leader    |");
+				 
 			}
 			break;
 			case 0x11:
@@ -3048,6 +3057,7 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 			case 0x1C:
 			{
 				 log_info("| Command            : Last Gasp                     |");
+				 
 			}
 			break;
 			default:
@@ -3122,9 +3132,9 @@ void udf_USART3_Process(void)
 				{
 					if(SrtDst_flag == OPEN && printf_off == OPEN)
 					{
-						SourceDestinationCheck((unsigned char *)&recvbuf[11],Source_HES);
-						CommandCheck((unsigned char *)&recvbuf[recvbuf[11]+ 12],Source_HES);
+						SourceDestinationCheck((unsigned char *)&recvbuf[11],Source_HES);						
 					}
+					CommandCheck((unsigned char *)&recvbuf[recvbuf[11]+ 12],Source_HES);
 					if(target_pos == 4)
 					{
 						ipv6_len = recvbuf[11];//0617
@@ -3838,10 +3848,10 @@ void udf_UART7_Process(void)
 							{
 								if(SrtDst_flag == OPEN && printf_off == OPEN)
 								{
-									SourceDestinationCheck((unsigned char *)&uart_read_data7[4],Source_RT581);
-									CommandCheck((unsigned char *)&uart_read_data7[uart_read_data7[4] + 5] ,Source_RT581);
+									SourceDestinationCheck((unsigned char *)&uart_read_data7[4],Source_RT581);									
 								}
-								if(uart_read_data7[uart_read_data7[4] + 5] != 0x1C)
+								CommandCheck((unsigned char *)&uart_read_data7[uart_read_data7[4] + 5] ,Source_RT581);
+								if(uart_read_data7[uart_read_data7[4] + 5] != 0x1C && uart_read_data7[uart_read_data7[4] + 5] != 0xBF)
 								{
 									//printf("========= 93 00 04 03 ==========\n\r");
 									if (sendIndex >= QUEUE_SIZE) 
@@ -3881,6 +3891,25 @@ void udf_UART7_Process(void)
 										memcpy(RF_Block_Queue[sendIndex], uart_read_data7, uart_len7);
 										//memcpy(RF_Block_Queue[sendIndex], uart_read_data7, (uart_read_data7[1]*256+uart_read_data7[2]+3));
 										sendIndex++;
+									}
+								}
+								else if(uart_read_data7[uart_read_data7[4] + 5] == 0xBF)
+								{
+									Set_IP((char *)&uart_read_data7[5],uart_read_data7[4]);
+									uart_read_data7[3] =0x03;
+									uart_read_data7[uart_len7-1] = calculate_checksum((char *)&uart_read_data7[0],(uart_len7-1));
+									printf("=========== Send Am1 Buff ============\n\r");
+									for(i = 0;i< (uart_read_data7[1]*256 + uart_read_data7[2] + 3);i++)
+									{
+										printf("%02X ",uart_read_data7[i]);
+																				
+									}
+									printf("\n\r=========================================\n\r");
+									for(i = 0;i< (uart_read_data7[1]*256 + uart_read_data7[2] + 3);i++)
+									{			
+										recv_c = uart_read_data7[i];										
+										USART_SendData(UART7, recv_c);
+										while(!(UART7->STS & USART_FLAG_TXE));
 									}
 								}
 							}
