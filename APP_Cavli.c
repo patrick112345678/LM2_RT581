@@ -738,7 +738,34 @@ void udf_Cavli_Command(char *recvbuf)
 			if(_CavliBootSteps == Cavli_Preliminary_Work_Completed)
 					extractTcpConnectedChannels((const char *)recvbuf, Channels, 8, &ChannelCount);
 	}
+	else if (strstr((const char *)recvbuf, "C:0") != NULL)
+	{
+			CAVLISTATUSCHECKSTARTTIME = (uint64_t) now_time + RTC_CNT;
+			if (strstr((const char *)recvbuf, "C:1") != NULL) 
+			if (strstr((const char *)recvbuf, "C:2") != NULL) 
+			if (strstr((const char *)recvbuf, "C:3") != NULL) 
+			if (strstr((const char *)recvbuf, "C:4") != NULL) 
+			if (strstr((const char *)recvbuf, "C:5") != NULL) 
+			if (strstr((const char *)recvbuf, "C:6") != NULL) 
+			if (strstr((const char *)recvbuf, "C:7") != NULL) 
+			{
+					
+        if (strstr((const char *)recvbuf, "S:0") != NULL) 
+				{
+						;
+        }
+				else 
+				{
+					if(_CavliBootSteps == Cavli_Preliminary_Work_Completed)
+					{
+						log_info("Server closed unexpectedly, entering CFUN mode.");
+						udf_CAVLI_CFUN();
+					}
+        }
+    }
 
+			
+	}
 
 	else if(strstr((const char *)recvbuf, "CLIENT NOT EXIST") != NULL)
 	{																			 
