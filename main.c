@@ -2770,6 +2770,11 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 				 log_info("| HES Command        : Registration Key              |");
 			}
 			break;
+			case 0xAF: case 0xAE:
+			{
+				 log_info("| HES Command        : Perform Broadcast Meter Reread|");
+			}
+			break;
 			case 0x17:
 			{
 				 log_info("| HES Command        : Signal Strength               |");
@@ -2921,6 +2926,12 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 			case 0xBF:
 			{
 				 log_info("| Command            : Child / Router Ping Leader    |");
+				 
+			}
+			break;
+			case 0x13:
+			{
+				 log_info("| Command            : Action Command Response       |");
 				 
 			}
 			break;
@@ -3152,13 +3163,11 @@ void udf_USART3_Process(void)
 							{
 								if(recvbuf[ipv6_len + 12]  == 0x20)
 								{
-									printf("broadcast settime\n\r");
 									Set_IP(&Broadcast_ip[0],7);
 									udf_Broadcast_Rafael_data(TASK_ID, 0xC0,(char *)&recvbuf[ipv6_len + 15],3,(recvbuf[8]*256+recvbuf[9] - 2 - ipv6_len - 1 ) );									
 								}
 								if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
 									TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-								printf("TASK_ID = %d ",TASK_ID);
 								
 								begin.tm_year = (recvbuf[ipv6_len+16] * 256 + recvbuf[ipv6_len+17] - 1900); 
 								begin.tm_mon  = recvbuf[ipv6_len+18] - 1;
@@ -3168,8 +3177,6 @@ void udf_USART3_Process(void)
 								begin.tm_sec  = recvbuf[ipv6_len+23];//bob//0614
 								RTC_CNT =0;
 								now_time = mktime64(&begin);//19 
-//								CAVLISTATUSCHECKSTARTTIME = (uint64_t) now_time + RTC_CNT;
-								printf("\n\rSet Time_C0\n");
 								//修改時間 + 時間差  = 現在時間
 								SET_TIME_C0_INDEX = 1;//0714
 								udf_Set_Transmit(timeobis,&recvbuf[ipv6_len+15],13,0,0);		//0617	
@@ -3177,7 +3184,6 @@ void udf_USART3_Process(void)
 							
 							else if(ipv6check != ipv6_length)
 							{
-								printf("AM1 command\n\r");
 //							ELS61_Message_Queue(recvbuf,cavli_commandLength+13, 1);
 								Set_IP((char *)&recvbuf[12],recvbuf[11]);
 								
@@ -12544,7 +12550,7 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 							ipv6check = 0;
 							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
 								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-							log_info("TASK_ID = %d ",TASK_ID);
+							
 							
 							if(recvbuf[ipv6_len + 12] == 0x91 ||	recvbuf[ipv6_len + 12] == 0x92 || recvbuf[ipv6_len + 12]  == 0x94 || recvbuf[ipv6_len + 12]  == 0x95 ||recvbuf[ipv6_len + 12]  == 0x96) // not Decrypt command
 							{
@@ -12552,7 +12558,6 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 							}
 							else if(recvbuf[ipv6_len + 12]  == 0x21 )//broadcast reset
 							{
-								printf("broadcast settime\n\r");
 								Set_IP(&Broadcast_ip[0],7);
 								udf_Broadcast_Rafael_data(TASK_ID, 0xDF,(char *)&recvbuf[ipv6_len + 15],3,(recvbuf[8]*256+recvbuf[9] - 2 - ipv6_len - 1 )  );
 							}
@@ -12561,9 +12566,7 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 								maabuffer[0] = MAA_flag;
 								if(recvbuf[ipv6_len + 12]  == 0x22)
 								{
-									printf("broadcast maa flag\n\r");
 									Set_IP(&Broadcast_ip[0],7);
-									log_info("len = %d ",(recvbuf[8]*256+recvbuf[9] - 2 - ipv6_len - 1 ) );
 									udf_Broadcast_Rafael_data(TASK_ID, 0x10,(char *)&recvbuf[ipv6_len + 15],3,(recvbuf[8]*256+recvbuf[9] - 2 - ipv6_len - 1 ) );
 								}
 								udf_Rafael_data(TASK_ID,0x10,&maabuffer[0],3,1);
@@ -12572,7 +12575,6 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 							{
 								if(recvbuf[ipv6_len + 12]  == 0x27)
 								{
-									printf("broadcast csq\n\r");
 									Set_IP(&Broadcast_ip[0],7);
 									udf_Broadcast_Rafael_data(TASK_ID, 0x17,&csq_command[0],3,0);
 								}
