@@ -14716,21 +14716,24 @@ void Auto_Read_AMobile2(void)
         {
             custom_localtime(now_timer, &p);
             Auto_Reading = 1;
-            printf("Auto Read Loadprofile %d : %d : %d\n", p.tm_hour, p.tm_min, p.tm_sec);
+						log_info("\n=== Automated Scheduling Broadcast to Read LoadProfile ===");
+            printf("%d : %d : %d\n", p.tm_hour, p.tm_min, p.tm_sec);
             
             udf_Get_Loadprofile();
             auto_read_loadprofile = 1;
             flag_loadprofile_it = 0;
             On_Demand_Type = 3;
             Set_IP(&Broadcast_ip[0], 7);
-            printf("broadcast\n");
+            if(SrtDst_flag == OPEN)
+							log_info("|----------------------------------------------------|");
+						CommandCheck((unsigned char *)0x03 ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Loadprofile_obis_data[0], 3, 19);
         }
         
         if (flag_midnight_it == 1)
         {
             Auto_Reading = 1;
-            printf("Auto Read Midnight\n");
+            log_info("\n=== Automated Scheduling Broadcast to Read Midnight ===");
             udf_Get_Midnight();
             auto_read_Midnight = 1;
             flag_midnight_it = 0;
@@ -14738,7 +14741,9 @@ void Auto_Read_AMobile2(void)
             for (i = 0; i <= 5; i++)
                 NOTIFICATION_CODE[i] = 0;
             Set_IP(&Broadcast_ip[0], 7);
-            printf("broadcast\n");
+            if(SrtDst_flag == OPEN)
+							log_info("|----------------------------------------------------|");
+						CommandCheck((unsigned char *)0x03 ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Midnight_obis_data[0], 3, 19);
         }
         
@@ -14746,6 +14751,7 @@ void Auto_Read_AMobile2(void)
         {
             custom_localtime(now_timer, &p);
             Auto_Reading = 1;
+						log_info("\n=== Automated Scheduling Broadcast to Read Alt ===");
             printf("%d : %d : %d\n", p.tm_hour, p.tm_min, p.tm_sec);
             
             udf_Get_ALT();
@@ -14753,7 +14759,9 @@ void Auto_Read_AMobile2(void)
             flag_Alt_it = 0;
             On_Demand_Type = 5;
             Set_IP(&Broadcast_ip[0], 7);
-            printf("broadcast\n");
+           if(SrtDst_flag == OPEN)
+							log_info("|----------------------------------------------------|");
+						CommandCheck((unsigned char *)0x03 ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
         }
         
