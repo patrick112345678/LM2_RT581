@@ -4648,6 +4648,11 @@ void udf_USART2_Process(void)
 		{
 			printf("DEBUG CLOSE\n");
 			printf_off = PRINTFCLOSE;
+			UART7Errordebug = CLOSE;
+			OTADEBUG = CLOSE;
+			ReadFlash_DEBUG = CLOSE;
+			RT581CRCCHECK = CLOSE;
+			SrtDst_flag = CLOSE;
 		}
 	}
 	else if (strstr((const char *)uart_read_data2, "SrtDst 1") != NULL)
@@ -14759,7 +14764,7 @@ void Auto_Read_AMobile2(void)
             flag_Alt_it = 0;
             On_Demand_Type = 5;
             Set_IP(&Broadcast_ip[0], 7);
-           if(SrtDst_flag == OPEN)
+            if(SrtDst_flag == OPEN)
 							log_info("|----------------------------------------------------|");
 						CommandCheck((unsigned char *)0x03 ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
