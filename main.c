@@ -14708,7 +14708,7 @@ void Auto_Read_AMobile2(void)
                                     0x02, 0x06, 0x00, 0x00, 0x00, 0x01, 0x06, 0x00, 0x00, 0x00, 0x01 };
     char Alt_obis_data[20] = { 0x07, 0x00, 0x00, 0x15, 0x00, 0x08, 0xFF, 0x02,
                                0x02, 0x06, 0x00, 0x00, 0x00, 0x01, 0x06, 0x00, 0x00, 0x00, 0x01 };
-    
+    char type_buff[1] ={0x03};
     if (MAA_flag == STATUS_REGISTRATION_COMPLETE && sst_flag == 0 && On_Demand_Reading_Type == 0)
     {
         if (AUTO_AA == 1 && AUTO_AA_FLAG == 1)
@@ -14731,7 +14731,7 @@ void Auto_Read_AMobile2(void)
             Set_IP(&Broadcast_ip[0], 7);
             if(SrtDst_flag == OPEN)
 							log_info("|----------------------------------------------------|");
-						CommandCheck((unsigned char *)0x03 ,Source_HES);
+						CommandCheck((unsigned char *)type_buff ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Loadprofile_obis_data[0], 3, 19);
         }
         
@@ -14748,7 +14748,7 @@ void Auto_Read_AMobile2(void)
             Set_IP(&Broadcast_ip[0], 7);
             if(SrtDst_flag == OPEN)
 							log_info("|----------------------------------------------------|");
-						CommandCheck((unsigned char *)0x03 ,Source_HES);
+						CommandCheck((unsigned char *)type_buff ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Midnight_obis_data[0], 3, 19);
         }
         
@@ -14766,7 +14766,7 @@ void Auto_Read_AMobile2(void)
             Set_IP(&Broadcast_ip[0], 7);
             if(SrtDst_flag == OPEN)
 							log_info("|----------------------------------------------------|");
-						CommandCheck((unsigned char *)0x03 ,Source_HES);
+						CommandCheck((unsigned char *)type_buff ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
         }
         
