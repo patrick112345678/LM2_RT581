@@ -2775,6 +2775,11 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 				 log_info("| HES Command        : Perform Broadcast Meter Reread|");
 			}
 			break;
+			case 0x03:
+			{
+				 log_info("| HES Command        : Perform Broadcast Meter Reread|");
+			}
+			break;
 			case 0x17:
 			{
 				 log_info("| HES Command        : Signal Strength               |");
