@@ -4071,30 +4071,27 @@ void udf_USART2_Process(void)
 	}
 	if(strstr((const char *)uart_read_data2, "help") != NULL)
 	{
-		log_info("\n====================================================================================");
-		log_info("debug 1 / 0       --> debug open  / debug close");
-		log_info("log_level_1       --> disable encryption and decryption, leaving only plaintext");
-		log_info("log_level_2       --> display all encrypted and decrypted content");
-		log_info("loglevel?         --> Check the current log level");
-		log_info("flagstatus        --> flagstatus represents the status of all flags");
-		log_info("MAA_flag?         --> Definitions related to MAA_flag ");
-		log_info("version           --> RT581 version");
-		log_info("state             --> RT581 Role");
-		log_info("flash_get         --> Flash configuration status");
-		log_info("FAN_SYS_RESTART   --> Restart module");
-		log_info("SrtDst 1          --> Enable source purpose debug information.");
-		log_info("SrtDst 0          --> Disable source purpose debug information.");
-		log_info("Uart7DEBUG 1      --> Enable debug during UART7 reception.");
-		log_info("Uart7DEBUG 0      --> Disable debug during UART7 reception.");
-		log_info("OTADEBUG 1        --> Turn on debugging for OTA transmission to RT581.");
-		log_info("OTADEBUG 0        --> Turn off debugging for OTA transmission to RT581.");
-		log_info("ReadFlash 1       --> Enable debug output for flash read operations.");
-		log_info("ReadFlash 0       --> Disable debug output for flash read operations.");
-		log_info("RT581CRCCHECK 1   --> Enable RT581 verification CRC debug");
-		log_info("RT581CRCCHECK 0   --> Disable RT581 verification CRC debug");
-		log_info("otastatus         --> Check OTA status");
-		log_info("OTARMSTART        --> Local OTA RM Start");
+		log_info("\nCommon commands :");
 		log_info("====================================================================================");
+		log_info("debug 1 / 0           --> debug open  / debug close");		
+		log_info("flagstatus            --> flagstatus represents the status of all flags");
+		log_info("FAN_SYS_RESTART       --> Restart module");
+		log_info("flash_get             --> Flash configuration status");
+		log_info("version               --> RT581 version");
+		log_info("state                 --> RT581 Role");
+		log_info("SrtDst 1 / 0          --> Enable / Disable source purpose debug information.");
+		log_info("otastatus             --> Check OTA status");
+		log_info("OTARMSTART            --> Local OTA RM Start");		
+		log_info("====================================================================================");
+		log_info("\nUncommon commands:");
+		log_info("====================================================================================");
+		log_info("log_level_1           --> disable encryption and decryption, leaving only plaintext");
+		log_info("log_level_2           --> display all encrypted and decrypted content");
+		log_info("loglevel?             --> Check the current log level");
+		log_info("MAA_flag?             --> Definitions related to MAA_flag ");
+		log_info("Uart7DEBUG 1 / 0      --> Enable / Disable debug during UART7 reception.");
+		log_info("OTADEBUG 1 / 0        --> Turn on / Turn off on debugging for OTA transmission to RT581.");
+		log_info("ReadFlash 1 / 0       --> Enable / Disable debug output for flash read operations.");
 	}
 
 	if(strstr((const char *)uart_read_data2, "loglevel?") != NULL)
