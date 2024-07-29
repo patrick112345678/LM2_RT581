@@ -4092,6 +4092,8 @@ void udf_USART2_Process(void)
 		log_info("Uart7DEBUG 1 / 0      --> Enable / Disable debug during UART7 reception.");
 		log_info("OTADEBUG 1 / 0        --> Turn on / Turn off on debugging for OTA transmission to RT581.");
 		log_info("ReadFlash 1 / 0       --> Enable / Disable debug output for flash read operations.");
+		log_info("CRCCHECK 1 / 0        --> Enable / Disable verification CRC debug");
+		log_info("====================================================================================");
 	}
 
 	if(strstr((const char *)uart_read_data2, "loglevel?") != NULL)
@@ -4191,15 +4193,15 @@ void udf_USART2_Process(void)
 		log_info("Disable debug output for flash read operations.");
 	
 	}
-	else if(strstr((const char *)uart_read_data2, "RT581CRCCHECK 1") != NULL)
+	else if(strstr((const char *)uart_read_data2, "CRCCHECK 1") != NULL)
 	{
-		RT581CRCCHECK = OPEN;
+		CRCCHECK = OPEN;
 		log_info("Enable RT581 verification CRC debug");
 		
 	}
-	else if(strstr((const char *)uart_read_data2, "RT581CRCCHECK 0") != NULL)
+	else if(strstr((const char *)uart_read_data2, "CRCCHECK 0") != NULL)
 	{
-		RT581CRCCHECK = CLOSE;
+		CRCCHECK = CLOSE;
 		log_info("Disable RT581 verification CRC debug");
 	}
 	else if(strstr((const char *)uart_read_data2, "otastatus") != NULL)
@@ -4653,7 +4655,7 @@ void udf_USART2_Process(void)
 			UART7Errordebug = CLOSE;
 			OTADEBUG = CLOSE;
 			ReadFlash_DEBUG = CLOSE;
-			RT581CRCCHECK = CLOSE;
+			CRCCHECK = CLOSE;
 			SrtDst_flag = CLOSE;
 		}
 	}
@@ -10501,7 +10503,7 @@ unsigned short calculate_checksum(char *data, int len) {
 	/*
 		printf( "len = %d uart_len2 = %d checksum buff:\n\r",len,uart_len2);
 		*/	
-	if(RT581CRCCHECK == OPEN)
+	if(CRCCHECK == OPEN)
 	{
 		log_info("\n========= Verify CRC DATA =========");
     for(i=0;i<len;i++)
@@ -10516,7 +10518,7 @@ unsigned short calculate_checksum(char *data, int len) {
     for(i=0;i<len;i++)
 			sum = sum + data[i];
 		checksum1 = sum%256;
-	if(RT581CRCCHECK == OPEN)
+	if(CRCCHECK == OPEN)
 		printf( "checksum = %02X\n\r",checksum1);
 //		
 		return checksum1;
