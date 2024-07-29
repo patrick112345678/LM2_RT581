@@ -13028,137 +13028,99 @@ void flash_Information(void)
 {
 	
 	int i = 0;
+	char apn[17];
+	
 	log_info("\n\rflash_get_Configuration_Page(200) = ");
 	ReadFlashData_Normal(ConfigurationPage, Configuration_Page, 200);//0615
-	printf("\nFan ID                            : ");
-
+	if(Configuration_Page[33] <= 16)
+		apn[Configuration_Page[33]] = '\0'; 
+	else
+	{
+		log_info("Flash Set Error");
+		return;
+	}
+	log_info("\n|---------------------------------- Flash Information ---------------------------------|");
+	printf("| Fan ID                            : ");
 	for(i=0; i <= 11; i++)
 	{
 		printf("%c ",Configuration_Page[i]);
 		
 	}
-	printf("\n");
+	printf("                         |\n");
 
-	log_info("Leader Weight                     : %02X",Configuration_Page[12]);
+	log_info("| Leader Weight                     : %-10d                                       |",Configuration_Page[12]);
 	
-	printf("Networkid                         : ");
-	for(i=13; i <= 14; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("\n");
-	printf("PANID                             : ");
-	for(i=15; i <= 16; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("\n");	 
-	log_info("Channel                           : %02X",Configuration_Page[17]);
-	printf("send els61 timeout                : ");
-	for(i=18; i <= 19; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("     (10 sec)");
-	printf("\n");
+//	printf("| Networkid                         : ");
+//	for(i=13; i <= 14; i++)
+//	{
+//		printf("%02X ",Configuration_Page[i]);
+//		
+//	}
+//	printf("\n");
 	
-	printf("send rf timeout                   : ");
-	for(i=20; i <= 21; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("     (10 sec)");
-	printf("\n");
- 
-  printf("receive timeout                   : ");
-	for(i=22; i <= 23; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("     (10 sec)");
-	printf("\n");
- 
-	printf("continue timeout                  : ");
-	for(i=24; i <= 25; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("     (10 sec)");
-	printf("\n");
-
-	log_info("A                                 : %02X",Configuration_Page[26]);
-	printf("Server IP                         : ");
-	for(i=27; i <= 30; i++)                       
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("\n");
+  log_info("| Panid                             : %-10d                                       |",(Configuration_Page[15]*256+Configuration_Page[16]));	
+	log_info("| Channel                           : %-4d                                             |",Configuration_Page[17]);
+	log_info("| Send 4G Timeout                   : %-4d         (sec)                               |",(Configuration_Page[18]*256+Configuration_Page[19])*10);
+	log_info("| Send Rf Timeout                   : %-4d         (sec)                               |",(Configuration_Page[20]*256+Configuration_Page[21])*10);
+  log_info("| Receive Timeout                   : %-4d         (sec)                               |",(Configuration_Page[22]*256+Configuration_Page[23])*10);
+	log_info("| Continue Timeout                  : %-4d         (sec)                               |",(Configuration_Page[24]*256+Configuration_Page[25])*10);
+	log_info("| Auto Read Time                    : %-3d          (min)                               |",Configuration_Page[26]);
+//	printf("| Server IP                         : ");
+//	for(i=27; i <= 30; i++)                       
+//	{
+//		printf("%02X ",Configuration_Page[i]);
+//		
+//	}
+//	printf("\n");
   
-	printf("Socket port                       : ");
-	for(i=31; i <= 32; i++)
+	log_info("| Socket port                       : %-4d                                             |",Configuration_Page[31]*256+Configuration_Page[32]);
+	for (i = 34; i < Configuration_Page[33] + 34; i++) 
 	{
-		printf("%02X ",Configuration_Page[i]);
-		
+					apn[i-34] = (char)Configuration_Page[i];
 	}
-	printf("\n");
-	
-	printf("APN                               : ");
-	for(i=33; i <= 47; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("\n");
-
-	printf("tpc guk                           : ");
+//	if(Configuration_Page[33] <= 16)
+//		apn[Configuration_Page[33]] = '\0'; 
+//	else
+//	{
+//		log_info("Flash Set Error");
+//		return;
+//	}
+	log_info("| Apn                               : %-10s                                       |", apn);
+	printf("| TPC GUK                           : ");
 	for(i=48; i <= 63; i++)
 	{
 		printf("%02X ",Configuration_Page[i]);
 		
 	}
-	printf("\n");
+	printf(" |\n");
 	
-	printf("tpc gcm ak                        : ");
+	printf("| TPC GCM AK                        : ");
 	for(i=64; i <= 79; i++)
 	{
 		printf("%02X ",Configuration_Page[i]);
 		
 	}
-	printf("\n");
+	printf(" |\n");
 	
-	printf("tpc mkey                          : ");
+	printf("| TPC MKEY                          : ");
 	for(i=80; i <= 95; i++)
 	{
 		printf("%02X ",Configuration_Page[i]);
 		
 	}
-	printf("\n");
+	printf(" |\n");
 
-	printf("on demandreading timeout          : ");
+	log_info("| on demandreading timeout          : %-3d          (sec)                               |",(Configuration_Page[96]*256 + Configuration_Page[97])*10);
 	
-	for(i=96; i <= 97; i++)
-	{
-		printf("%02X ",Configuration_Page[i]);
-		
-	}
-	printf("     (10 sec)");
-	printf("\n");
-  printf("keyObtainedStatusIncorrecttimeout : %d          (min)\n",Configuration_Page[138]);
+  printf("| keyObtainedStatusIncorrecttimeout : %-3d          (min)                               |\n",Configuration_Page[138]);
 	
-	printf("registerRetrytime                 : %d          (min)\n",Configuration_Page[139]);
-	printf("Rafael_reset                      : %d         (min)\n",Configuration_Page[140]);
-	printf("Broadcastmeterdelay               : %d        (MOD)\n", Configuration_Page[141]);
-	
-	
+	printf("| registerRetrytime                 : %-3d          (min)                               |\n",Configuration_Page[139]);
+	printf("| Rafael_reset                      : %-3d          (min)                               |\n",Configuration_Page[140]);
+	printf("| Broadcastmeterdelay               : %-3d          (MOD)                               |\n", Configuration_Page[141]);
+	log_info("|--------------------------------------------------------------------------------------|\n");
 	
 }
+
 
 void BroadcastsendFuntion(void)
 {
