@@ -4069,7 +4069,7 @@ void udf_USART2_Process(void)
 			while(!(UART7->STS & USART_FLAG_TXE));
 		}
 	}
-	if(strstr((const char *)uart_read_data2, "help") != NULL)
+	else if(strstr((const char *)uart_read_data2, "help") != NULL)
 	{
 		log_info("\nCommon commands :");
 		log_info("====================================================================================");
@@ -4081,10 +4081,14 @@ void udf_USART2_Process(void)
 		log_info("state                 --> RT581 Role");
 		log_info("SrtDst 1 / 0          --> Enable / Disable source purpose debug information.");
 		log_info("otastatus             --> Check OTA status");
-		log_info("OTARMSTART            --> Local OTA RM Start");		
+		log_info("OTARMSTART            --> Local OTA RM Start");	
 		log_info("====================================================================================");
 		log_info("\nUncommon commands:");
 		log_info("====================================================================================");
+		log_info("test1                 --> Broadcast loadprofile Command to RM");		
+		log_info("RT581 pin reset       --> RT581 pin reset");
+		log_info("RT581 Command reset   --> RT581 command reset");
+		log_info("Register test         --> Send register to HES");	
 		log_info("log_level_1           --> disable encryption and decryption, leaving only plaintext");
 		log_info("log_level_2           --> display all encrypted and decrypted content");
 		log_info("loglevel?             --> Check the current log level");
@@ -4130,7 +4134,7 @@ void udf_USART2_Process(void)
 	{
 		send_Rafael_command(0, 0x51, 0);
 	}
-	else if(strstr((const char *)uart_read_data2, "ResetRF") != NULL)
+	else if(strstr((const char *)uart_read_data2, "RT581 Command reset") != NULL)
 	{
 		sendAscii("reset",0xF1);
 	}
@@ -4362,10 +4366,9 @@ void udf_USART2_Process(void)
 	}
 	
 	
-	if(strstr((const char *)uart_read_data2, "test212") != NULL)
+	if(strstr((const char *)uart_read_data2, "Register test") != NULL)
 	{
-			printf("Register !\n");
-		target_pos = 4;
+		printf("Register !\n");
 		register_command();
 		//udf_ELS61_atcmd("\r\nAT^SISC=2\r\n");
 
@@ -4542,7 +4545,7 @@ void udf_USART2_Process(void)
 		GPIO_ResetBits(GPIOB, GPIO_Pins_0);  //GPIO30 =0
 		GPIO_30 = 0;
 	}
-	else if(strstr((const char *)uart_read_data2, "RFRESET") != NULL)
+	else if(strstr((const char *)uart_read_data2, "RT581 pin reset") != NULL)
 	{
 		RFSTART();
 	}
@@ -13113,7 +13116,6 @@ void flash_Information(void)
 	log_info("| on demandreading timeout          : %-3d          (sec)                               |",(Configuration_Page[96]*256 + Configuration_Page[97])*10);
 	
   printf("| keyObtainedStatusIncorrecttimeout : %-3d          (min)                               |\n",Configuration_Page[138]);
-	
 	printf("| registerRetrytime                 : %-3d          (min)                               |\n",Configuration_Page[139]);
 	printf("| Rafael_reset                      : %-3d          (min)                               |\n",Configuration_Page[140]);
 	printf("| Broadcastmeterdelay               : %-3d          (MOD)                               |\n", Configuration_Page[141]);
