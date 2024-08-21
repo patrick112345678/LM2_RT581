@@ -3855,7 +3855,7 @@ void udf_UART7_Process(void)
 					{
 						if(uart_read_data7[3]== 0x30)
 						{
-							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= 1500)//檢查長度是否有誤
+							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= (1500 - 8/*header*/))//檢查長度是否有誤
 							{
 								if(SrtDst_flag == OPEN && printf_off == OPEN)
 								{
@@ -3882,7 +3882,7 @@ void udf_UART7_Process(void)
 									printf("last gasp\n");
 									if(flag_now_time == 1 || flag_Power_Off_fifteen == 1)
 									{
-										if((Power_Off_length + uart_len7) < 1500)
+										if((Power_Off_length + uart_len7) < (1500 - 8/*header*/))
 										{
 											for(i = Power_Off_length,j = 0; i <= Power_Off_length + uart_len7; i++,j++)
 												Power_Off_buff[i] = uart_read_data7[j];
@@ -10558,6 +10558,11 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	char Rafael_data[1500]={0};
 	int i = 0,DAS_len = 0;
 	DAS_len =  RF_len + 5;
+	if((DAS_len + 4) > 1500)
+	{
+		log_info("DAS Length too long");
+		return;
+	}
 	Rafael_data[0] = 0x8E;
 	Rafael_data[1] = DAS_len/256;
 	Rafael_data[2] = DAS_len%256;
