@@ -10560,7 +10560,7 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	DAS_len =  RF_len + 5;
 	if((DAS_len + 4) > 1500)
 	{
-		log_info("DAS Length too long");
+		log_info("DAS Transmit Length too long");
 		return;
 	}
 	Rafael_data[0] = 0x8E;
