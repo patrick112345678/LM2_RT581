@@ -12527,6 +12527,11 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 			
 		}		
 	}
+	else
+	{
+		log_info("evaluate_commandAM2 length error");
+		return;
+	}
 	CAVLI_RX_DATA = CAVLI_RX_DATA + cavli_commandLength + 4;		
 	if(cavli_commandLength <= 1500)
 	{
