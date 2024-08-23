@@ -3221,25 +3221,34 @@ void udf_USART3_Process(void)
 						
 						}
 						else if(recvbuf[ipv6_len + 12]  == 0xFF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFD)
-						{						
+						{
+							for(i = 12; i < 12 + recvbuf[11]; i++)
+							{
+								if(recvbuf[i] == ipv6_output[i-12])
+								{
+									ipv6check++;
+								}
+							}
 							if(recvbuf[ipv6_len + 12]  == 0xEF)//RM Broadcast
 							{
+								if(ipv6check == ipv6_length)
+								{
 									log_info("RM OTA Broadcast.");
 									OTA_Role = OTA_Broadcast_RM;
+									OTA_SaveFlash(&recvbuf[0]);
+								}
+								else
+								{
+									log_info("Not my Command.");
+								}
 							}
 							else if(recvbuf[ipv6_len + 12]  == 0xFE)//OTA Alone
 							{
-								for(i = 12; i < 12 + recvbuf[11]; i++)
-								{
-									if(recvbuf[i] == ipv6_output[i-12])
-									{
-										ipv6check++;
-									}
-								}
 								if(ipv6check == ipv6_length)
 								{
 									log_info("LM OTA");
 									OTA_Role = OTA_LM;
+									OTA_SaveFlash(&recvbuf[0]);
 								}
 								else
 								{
@@ -3249,38 +3258,75 @@ void udf_USART3_Process(void)
 									log_info("OTA IPv6 len : %d",OTA_IPv6_len);
 									memcpy(OTA_IPv6,&recvbuf[12],OTA_IPv6_len);
 									log_info("OTA Alone RM ipv6 : %s",OTA_IPv6);
+									OTA_SaveFlash(&recvbuf[0]);
 								}
 							}														
 							else if(recvbuf[ipv6_len + 12]  == 0xFD)//OTA LM RT581
 							{
-								OTA_Role = OTA_RT581_LM;
-								log_info("LM RT581 OTA Broadcast.");
-							}
-							OTA_SaveFlash(&recvbuf[0]);												
+								if(ipv6check == ipv6_length)
+								{
+									OTA_Role = OTA_RT581_LM;
+									log_info("LM RT581 OTA Broadcast.");
+									OTA_SaveFlash(&recvbuf[0]);
+								}
+								else
+								{
+									log_info("Not my Command.");
+								}
+
+							}											
 						}	
 						else if(recvbuf[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
 						{
-							OTA_RetrySec = recvbuf[ipv6_len + 15];
-							OTATIMEOUT = recvbuf[ipv6_len + 16];
-							log_info("Set OTA timeout : ");
-							log_info("OTA_RetrySec : %d",OTA_RetrySec);
-							log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-							OTAbuffer[0] = OTA_RetrySec;
-							OTAbuffer[1] = OTATIMEOUT;
-							udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+							for(i = 12; i < 12 + recvbuf[11]; i++)
+							{
+								if(recvbuf[i] == ipv6_output[i-12])
+								{
+									ipv6check++;
+								}
+							}
+							if(ipv6check == ipv6_length)
+							{	
+								OTA_RetrySec = recvbuf[ipv6_len + 15];
+								OTATIMEOUT = recvbuf[ipv6_len + 16];
+								log_info("Set OTA timeout : ");
+								log_info("OTA_RetrySec : %d",OTA_RetrySec);
+								log_info("OTATIMEOUT   : %d",OTATIMEOUT);
+								if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
+									TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
+								OTAbuffer[0] = OTA_RetrySec;
+								OTAbuffer[1] = OTATIMEOUT;
+								udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+							}
+							else
+							{
+								log_info("Not my Command.");
+							}
 						}
 						else if(recvbuf[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
 						{
-							log_info("Read OTA timeout : ");
-							log_info("OTA_RetrySec : %d",OTA_RetrySec);
-							log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-							OTAbuffer[0] = OTA_RetrySec;
-							OTAbuffer[1] = OTATIMEOUT;
-							udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+							for(i = 12; i < 12 + recvbuf[11]; i++)
+							{
+								if(recvbuf[i] == ipv6_output[i-12])
+								{
+									ipv6check++;
+								}
+							}
+							if(ipv6check == ipv6_length)
+							{	
+								log_info("Read OTA timeout : ");
+								log_info("OTA_RetrySec : %d",OTA_RetrySec);
+								log_info("OTATIMEOUT   : %d",OTATIMEOUT);
+								if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
+									TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
+								OTAbuffer[0] = OTA_RetrySec;
+								OTAbuffer[1] = OTATIMEOUT;
+								udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+							}
+							else
+							{
+								log_info("Not my Command.");
+							}
 						}
 						else 
 						{

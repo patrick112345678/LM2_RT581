@@ -1190,8 +1190,8 @@ Section Cross References
     main.o(i.udf_USART3_Process) refers to main.o(i.mktime64) for mktime64
     main.o(i.udf_USART3_Process) refers to main.o(i.udf_Set_Transmit) for udf_Set_Transmit
     main.o(i.udf_USART3_Process) refers to memseta.o(.text) for __aeabi_memclr4
-    main.o(i.udf_USART3_Process) refers to memcpya.o(.text) for __aeabi_memcpy
     main.o(i.udf_USART3_Process) refers to ota.o(i.OTA_SaveFlash) for OTA_SaveFlash
+    main.o(i.udf_USART3_Process) refers to memcpya.o(.text) for __aeabi_memcpy
     main.o(i.udf_USART3_Process) refers to main.o(.data) for .data
     main.o(i.udf_USART3_Process) refers to main.o(.bss) for .bss
     main.o(i.udf_USART3_Process) refers to app_cavli.o(.data) for Cavli_Send
@@ -3507,23 +3507,23 @@ Image Symbol Table
     i.udf_USART1_Process                     0x0801a6f4   Section        0  main.o(i.udf_USART1_Process)
     i.udf_USART2_Process                     0x0801a758   Section        0  main.o(i.udf_USART2_Process)
     i.udf_USART3_Process                     0x0801c108   Section        0  main.o(i.udf_USART3_Process)
-    i.udf_get_noEn                           0x0801c880   Section        0  main.o(i.udf_get_noEn)
-    i.udf_printf                             0x0801c954   Section        0  main.o(i.udf_printf)
-    i.udf_uart1_disable                      0x0801c998   Section        0  main.o(i.udf_uart1_disable)
-    .constdata                               0x0801c9bc   Section      392  app_cavli.o(.constdata)
-    .constdata                               0x0801cb44   Section     2687  main.o(.constdata)
-    .constdata                               0x0801d5c3   Section       16  at32f4xx_rcc.o(.constdata)
-    APBAHBPscTable                           0x0801d5c3   Data           8  at32f4xx_rcc.o(.constdata)
-    ADCPscTable                              0x0801d5cb   Data           8  at32f4xx_rcc.o(.constdata)
-    .constdata                               0x0801d5d4   Section     6040  crypto.o(.constdata)
-    table_reduction8                         0x0801dffc   Data         512  crypto.o(.constdata)
-    table_reduction4                         0x0801e1fc   Data          32  crypto.o(.constdata)
-    pad                                      0x0801eb8c   Data          64  crypto.o(.constdata)
-    .constdata                               0x0801ed6c   Section      129  ctype_o.o(.constdata)
-    .constdata                               0x0801edf0   Section        4  ctype_o.o(.constdata)
-    table                                    0x0801edf0   Data           4  ctype_o.o(.constdata)
-    .conststring                             0x0801edf4   Section     1729  app_cavli.o(.conststring)
-    .conststring                             0x0801f4b8   Section    13620  main.o(.conststring)
+    i.udf_get_noEn                           0x0801c910   Section        0  main.o(i.udf_get_noEn)
+    i.udf_printf                             0x0801c9e4   Section        0  main.o(i.udf_printf)
+    i.udf_uart1_disable                      0x0801ca28   Section        0  main.o(i.udf_uart1_disable)
+    .constdata                               0x0801ca4c   Section      392  app_cavli.o(.constdata)
+    .constdata                               0x0801cbd4   Section     2687  main.o(.constdata)
+    .constdata                               0x0801d653   Section       16  at32f4xx_rcc.o(.constdata)
+    APBAHBPscTable                           0x0801d653   Data           8  at32f4xx_rcc.o(.constdata)
+    ADCPscTable                              0x0801d65b   Data           8  at32f4xx_rcc.o(.constdata)
+    .constdata                               0x0801d664   Section     6040  crypto.o(.constdata)
+    table_reduction8                         0x0801e08c   Data         512  crypto.o(.constdata)
+    table_reduction4                         0x0801e28c   Data          32  crypto.o(.constdata)
+    pad                                      0x0801ec1c   Data          64  crypto.o(.constdata)
+    .constdata                               0x0801edfc   Section      129  ctype_o.o(.constdata)
+    .constdata                               0x0801ee80   Section        4  ctype_o.o(.constdata)
+    table                                    0x0801ee80   Data           4  ctype_o.o(.constdata)
+    .conststring                             0x0801ee84   Section     1729  app_cavli.o(.conststring)
+    .conststring                             0x0801f548   Section    13620  main.o(.conststring)
     .data                                    0x20000000   Section       88  ota.o(.data)
     .data                                    0x20000058   Section        1  ota.o(.data)
     .data                                    0x20000059   Section        1  ota.o(.data)
@@ -3995,27 +3995,27 @@ Image Symbol Table
     udf_UART7_Process                        0x08019bdd   Thumb Code  2832  main.o(i.udf_UART7_Process)
     udf_USART1_Process                       0x0801a6f5   Thumb Code    90  main.o(i.udf_USART1_Process)
     udf_USART2_Process                       0x0801a759   Thumb Code  6318  main.o(i.udf_USART2_Process)
-    udf_USART3_Process                       0x0801c109   Thumb Code  1774  main.o(i.udf_USART3_Process)
-    udf_get_noEn                             0x0801c881   Thumb Code   146  main.o(i.udf_get_noEn)
-    udf_printf                               0x0801c955   Thumb Code    58  main.o(i.udf_printf)
-    udf_uart1_disable                        0x0801c999   Thumb Code    32  main.o(i.udf_uart1_disable)
-    Sbox                                     0x0801d5d4   Data         256  crypto.o(.constdata)
-    InvSbox                                  0x0801d6d4   Data         256  crypto.o(.constdata)
-    rcon                                     0x0801d7d4   Data          40  crypto.o(.constdata)
-    enc_table                                0x0801d7fc   Data        1024  crypto.o(.constdata)
-    dec_table                                0x0801dbfc   Data        1024  crypto.o(.constdata)
-    SP1                                      0x0801e21c   Data         256  crypto.o(.constdata)
-    SP2                                      0x0801e31c   Data         256  crypto.o(.constdata)
-    SP3                                      0x0801e41c   Data         256  crypto.o(.constdata)
-    SP4                                      0x0801e51c   Data         256  crypto.o(.constdata)
-    SP5                                      0x0801e61c   Data         256  crypto.o(.constdata)
-    SP6                                      0x0801e71c   Data         256  crypto.o(.constdata)
-    SP7                                      0x0801e81c   Data         256  crypto.o(.constdata)
-    SP8                                      0x0801e91c   Data         256  crypto.o(.constdata)
-    K256                                     0x0801ea1c   Data         256  crypto.o(.constdata)
-    __ctype_table                            0x0801ed6c   Data         129  ctype_o.o(.constdata)
-    Region$$Table$$Base                      0x080229ec   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08022a0c   Number         0  anon$$obj.o(Region$$Table)
+    udf_USART3_Process                       0x0801c109   Thumb Code  1846  main.o(i.udf_USART3_Process)
+    udf_get_noEn                             0x0801c911   Thumb Code   146  main.o(i.udf_get_noEn)
+    udf_printf                               0x0801c9e5   Thumb Code    58  main.o(i.udf_printf)
+    udf_uart1_disable                        0x0801ca29   Thumb Code    32  main.o(i.udf_uart1_disable)
+    Sbox                                     0x0801d664   Data         256  crypto.o(.constdata)
+    InvSbox                                  0x0801d764   Data         256  crypto.o(.constdata)
+    rcon                                     0x0801d864   Data          40  crypto.o(.constdata)
+    enc_table                                0x0801d88c   Data        1024  crypto.o(.constdata)
+    dec_table                                0x0801dc8c   Data        1024  crypto.o(.constdata)
+    SP1                                      0x0801e2ac   Data         256  crypto.o(.constdata)
+    SP2                                      0x0801e3ac   Data         256  crypto.o(.constdata)
+    SP3                                      0x0801e4ac   Data         256  crypto.o(.constdata)
+    SP4                                      0x0801e5ac   Data         256  crypto.o(.constdata)
+    SP5                                      0x0801e6ac   Data         256  crypto.o(.constdata)
+    SP6                                      0x0801e7ac   Data         256  crypto.o(.constdata)
+    SP7                                      0x0801e8ac   Data         256  crypto.o(.constdata)
+    SP8                                      0x0801e9ac   Data         256  crypto.o(.constdata)
+    K256                                     0x0801eaac   Data         256  crypto.o(.constdata)
+    __ctype_table                            0x0801edfc   Data         129  ctype_o.o(.constdata)
+    Region$$Table$$Base                      0x08022a7c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08022a9c   Number         0  anon$$obj.o(Region$$Table)
     OTASTART                                 0x20000000   Data           1  ota.o(.data)
     OTA_Role                                 0x20000001   Data           1  ota.o(.data)
     OTADEBUG                                 0x20000002   Data           1  ota.o(.data)
@@ -4368,9 +4368,9 @@ Memory Map of the image
 
   Image Entry point : 0x0800417d
 
-  Load Region LR_IROM1 (Base: 0x08004000, Size: 0x0001ef98, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0001ebdc])
+  Load Region LR_IROM1 (Base: 0x08004000, Size: 0x0001f028, Max: 0x00080000, ABSOLUTE, COMPRESSED[0x0001ec6c])
 
-    Execution Region ER_IROM1 (Exec base: 0x08004000, Load base: 0x08004000, Size: 0x0001ea0c, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08004000, Load base: 0x08004000, Size: 0x0001ea9c, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4714,25 +4714,25 @@ Memory Map of the image
     0x08019bdc   0x08019bdc   0x00000b18   Code   RO          908    i.udf_UART7_Process  main.o
     0x0801a6f4   0x0801a6f4   0x00000064   Code   RO          909    i.udf_USART1_Process  main.o
     0x0801a758   0x0801a758   0x000019b0   Code   RO          910    i.udf_USART2_Process  main.o
-    0x0801c108   0x0801c108   0x00000778   Code   RO          911    i.udf_USART3_Process  main.o
-    0x0801c880   0x0801c880   0x000000d4   Code   RO          914    i.udf_get_noEn      main.o
-    0x0801c954   0x0801c954   0x00000044   Code   RO          916    i.udf_printf        main.o
-    0x0801c998   0x0801c998   0x00000024   Code   RO          917    i.udf_uart1_disable  main.o
-    0x0801c9bc   0x0801c9bc   0x00000188   Data   RO          417    .constdata          app_cavli.o
-    0x0801cb44   0x0801cb44   0x00000a7f   Data   RO          928    .constdata          main.o
-    0x0801d5c3   0x0801d5c3   0x00000010   Data   RO         2935    .constdata          at32f4xx_rcc.o
-    0x0801d5d3   0x0801d5d3   0x00000001   PAD
-    0x0801d5d4   0x0801d5d4   0x00001798   Data   RO         5153    .constdata          M3_CryptoFW_2_0_6.lib(crypto.o)
-    0x0801ed6c   0x0801ed6c   0x00000081   Data   RO         5385    .constdata          mc_w.l(ctype_o.o)
-    0x0801eded   0x0801eded   0x00000003   PAD
-    0x0801edf0   0x0801edf0   0x00000004   Data   RO         5386    .constdata          mc_w.l(ctype_o.o)
-    0x0801edf4   0x0801edf4   0x000006c1   Data   RO          418    .conststring        app_cavli.o
-    0x0801f4b5   0x0801f4b5   0x00000003   PAD
-    0x0801f4b8   0x0801f4b8   0x00003534   Data   RO          929    .conststring        main.o
-    0x080229ec   0x080229ec   0x00000020   Data   RO         5815    Region$$Table       anon$$obj.o
+    0x0801c108   0x0801c108   0x00000808   Code   RO          911    i.udf_USART3_Process  main.o
+    0x0801c910   0x0801c910   0x000000d4   Code   RO          914    i.udf_get_noEn      main.o
+    0x0801c9e4   0x0801c9e4   0x00000044   Code   RO          916    i.udf_printf        main.o
+    0x0801ca28   0x0801ca28   0x00000024   Code   RO          917    i.udf_uart1_disable  main.o
+    0x0801ca4c   0x0801ca4c   0x00000188   Data   RO          417    .constdata          app_cavli.o
+    0x0801cbd4   0x0801cbd4   0x00000a7f   Data   RO          928    .constdata          main.o
+    0x0801d653   0x0801d653   0x00000010   Data   RO         2935    .constdata          at32f4xx_rcc.o
+    0x0801d663   0x0801d663   0x00000001   PAD
+    0x0801d664   0x0801d664   0x00001798   Data   RO         5153    .constdata          M3_CryptoFW_2_0_6.lib(crypto.o)
+    0x0801edfc   0x0801edfc   0x00000081   Data   RO         5385    .constdata          mc_w.l(ctype_o.o)
+    0x0801ee7d   0x0801ee7d   0x00000003   PAD
+    0x0801ee80   0x0801ee80   0x00000004   Data   RO         5386    .constdata          mc_w.l(ctype_o.o)
+    0x0801ee84   0x0801ee84   0x000006c1   Data   RO          418    .conststring        app_cavli.o
+    0x0801f545   0x0801f545   0x00000003   PAD
+    0x0801f548   0x0801f548   0x00003534   Data   RO          929    .conststring        main.o
+    0x08022a7c   0x08022a7c   0x00000020   Data   RO         5815    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08022a0c, Size: 0x00026dd8, Max: 0x00038000, ABSOLUTE, COMPRESSED[0x000001d0])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08022a9c, Size: 0x00026dd8, Max: 0x00038000, ABSOLUTE, COMPRESSED[0x000001d0])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4777,7 +4777,7 @@ Image component sizes
         14          0          0          0          0       1428   at32f4xx_tim.o
        422         18          0          0          0       9928   at32f4xx_usart.o
          0          0          0         44          0        901   event.o
-     69472      22914      16307       1186     147384     181774   main.o
+     69616      22936      16307       1186     147384     181962   main.o
        120         14          0          0          0       2027   misc.o
       3612       1078          0         90        148     275902   ota.o
         36          8        380          0       8704        992   startup_at32f403acgt7.o
@@ -4785,7 +4785,7 @@ Image component sizes
        790         58          0          0          0       3707   uart.o
 
     ----------------------------------------------------------------------
-     86004      28062      18860       1404     157772    1126340   Object Totals
+     86148      28084      18860       1404     157772    1126528   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         34          0          4          6          4          0   (incl. Padding)
 
@@ -4874,15 +4874,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-    100416      28550      25036       1420     157772    1107224   Grand Totals
-    100416      28550      25036        464     157772    1107224   ELF Image Totals (compressed)
-    100416      28550      25036        464          0          0   ROM Totals
+    100560      28572      25036       1420     157772    1107412   Grand Totals
+    100560      28572      25036        464     157772    1107412   ELF Image Totals (compressed)
+    100560      28572      25036        464          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)               125452 ( 122.51kB)
+    Total RO  Size (Code + RO Data)               125596 ( 122.65kB)
     Total RW  Size (RW Data + ZI Data)            159192 ( 155.46kB)
-    Total ROM Size (Code + RO Data + RW Data)     125916 ( 122.96kB)
+    Total ROM Size (Code + RO Data + RW Data)     126060 ( 123.11kB)
 
 ==============================================================================
 
