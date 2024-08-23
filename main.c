@@ -4106,7 +4106,7 @@ void udf_USART2_Process(void)
 	char check_ota[1]={0};
 	char version_buffer[300];
 	char otatest[60]={0x8E, 0x00, 0x38, 0x6F, 0x46, 0x27, 0x6C, 0x93, 0x00, 0x30, 0x03, 0x1A, 0x66, 0x64, 0x30, 0x30, 0x3A, 0x64, 0x62, 0x38, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x31, 0x3A, 0x38, 0x64, 0x35, 0x64, 0x3A, 0x34, 0x32, 0x61, 0x61, 0xFE, 0x80, 0xE4, 0x06, 0xF6, 0x80, 0x2C, 0xAB, 0x37, 0x4E, 0xE6, 0x55, 0xFF, 0xA4, 0x08, 0xBA, 0xFC, 0x9F, 0x7C, 0xAD, 0xDA, 0x8E};
-	
+	int j;
 	if(GPIO_30 == 1)
 	{
 		for (i = 0; i < uart_len2; i++) 
@@ -4114,6 +4114,17 @@ void udf_USART2_Process(void)
 			USART_SendData(UART7, uart_read_data2[i]);
 			while(!(UART7->STS & USART_FLAG_TXE));
 		}
+	}
+	if (strstr((const char *)uart_read_data2, "QueueBuffer") != NULL)
+	{
+			for(i=0; i< sendIndex; i++)
+			{
+				IWDG_ReloadCounter();
+				printf("%d.RF_Block_Queue[ %d ]: ",i,i);
+				for(j=0; j< (RF_Block_Queue[i][2]+2);j++)
+					printf("%02X " ,RF_Block_Queue[i][j]);
+				printf("\n");
+			}
 	}
 	else if(strstr((const char *)uart_read_data2, "help") != NULL)
 	{
@@ -4143,6 +4154,7 @@ void udf_USART2_Process(void)
 		log_info("OTADEBUG 1 / 0        --> Turn on / Turn off on debugging for OTA transmission to RT581.");
 		log_info("ReadFlash 1 / 0       --> Enable / Disable debug output for flash read operations.");
 		log_info("CRCCHECK 1 / 0        --> Enable / Disable verification CRC debug");
+		log_info("QueueBuffer           --> Check what commands are in the queue.");
 		log_info("====================================================================================");
 	}
 
