@@ -3268,6 +3268,10 @@ void udf_USART3_Process(void)
 								}
 
 							}											
+							else if(recvbuf[ipv6_len + 12]  == 0xFF)
+							{
+								OTA_SaveFlash(&recvbuf[0]);
+							}
 						}	
 						else if(recvbuf[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
 						{							
@@ -10613,13 +10617,34 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	Rafael_data[RF_len + 8] = 0x8E;
 	
 
-//	printf("DAS DATA:\n\r");
-//	for(i= 0; i < (RF_len + 9); i++)
-//	{
-//		printf( "%02X ", Rafael_data[i]);
-//		
-//	}
-//	printf("\n\r");
+	if(OTASTART == OTA_DOWNLOAD)
+	{
+		if((uint8_t)Rafael_data[Rafael_data[11]+12] == 0xFC)
+		{
+			for(i=0; i<sendIndex; i++)
+			{
+				if(memcmp(RF_Block_Queue[i],Rafael_data,(DAS_len + 4)) == 0)
+				{
+					log_info("Confirming that there is already a 0xFC OTA command packet in the queue, do not add a new command.");
+					return;
+				}				
+			}
+		}
+	}
+	if(MAA_flag != STATUS_REGISTRATION_COMPLETE)
+	{
+		if((uint8_t)Rafael_data[Rafael_data[11]+12] == 0x02)
+		{
+			for(i=0; i<sendIndex; i++)
+			{
+				if(memcmp(RF_Block_Queue[i],Rafael_data,(DAS_len + 4)) == 0)
+				{
+					log_info("Confirming that there is already a 0x02 Register command packet in the queue, do not add a new command.");
+					return;
+				}				
+			}
+		}
+	}
 	IWDG_ReloadCounter();
 	
 	if(Assemble_RF_flag == 0 && target_pos == 4)
