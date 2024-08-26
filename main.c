@@ -3154,16 +3154,15 @@ void udf_USART3_Process(void)
 					if(target_pos == 4)
 					{
 						ipv6_len = recvbuf[11];//0617
-						if((recvbuf[ipv6_len + 12]  == 0xC0 || recvbuf[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
+						for(i = 12; i < 12 + recvbuf[11]; i++)
 						{
-							
-							for(i = 12; i < 12 + recvbuf[11]; i++)
+							if(recvbuf[i] == ipv6_output[i-12])
 							{
-								if(recvbuf[i] == ipv6_output[i-12])
-								{
-									ipv6check++;
-								}
+								ipv6check++;
 							}
+						}
+						if((recvbuf[ipv6_len + 12]  == 0xC0 || recvbuf[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
+						{				
 							if(ipv6check == ipv6_length && EVK_READ_FLAG != EVK_READ_START)//§PÂ_ipv6¬O§_¥¿½T
 							{
 								if(recvbuf[ipv6_len + 12]  == 0x20)
@@ -3222,13 +3221,7 @@ void udf_USART3_Process(void)
 						}
 						else if(recvbuf[ipv6_len + 12]  == 0xFF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFD)
 						{
-							for(i = 12; i < 12 + recvbuf[11]; i++)
-							{
-								if(recvbuf[i] == ipv6_output[i-12])
-								{
-									ipv6check++;
-								}
-							}
+							
 							if(recvbuf[ipv6_len + 12]  == 0xEF)//RM Broadcast
 							{
 								if(ipv6check == ipv6_length)
@@ -3277,14 +3270,7 @@ void udf_USART3_Process(void)
 							}											
 						}	
 						else if(recvbuf[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
-						{
-							for(i = 12; i < 12 + recvbuf[11]; i++)
-							{
-								if(recvbuf[i] == ipv6_output[i-12])
-								{
-									ipv6check++;
-								}
-							}
+						{							
 							if(ipv6check == ipv6_length)
 							{	
 								OTA_RetrySec = recvbuf[ipv6_len + 15];
@@ -3305,13 +3291,6 @@ void udf_USART3_Process(void)
 						}
 						else if(recvbuf[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
 						{
-							for(i = 12; i < 12 + recvbuf[11]; i++)
-							{
-								if(recvbuf[i] == ipv6_output[i-12])
-								{
-									ipv6check++;
-								}
-							}
 							if(ipv6check == ipv6_length)
 							{	
 								log_info("Read OTA timeout : ");
